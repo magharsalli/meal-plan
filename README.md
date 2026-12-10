@@ -10,3 +10,6 @@ Super U Paris Clichy (prices scraped once, see `data/prices.db`).
 - Translations: `data/i18n/fr.json`, `data/i18n/ar.json`
 
 Local preview: `python -m http.server` then open http://localhost:8000
+
+Acid reflux: spicy/tomato/citrus dishes are planned at lunch, dinners stay mild. Any plan slot can be swapped
+for a "world dish" (stored per week in localStorage); the batch guide and shopping list follow the swaps.

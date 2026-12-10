@@ -35,3 +35,14 @@ for mode in ("asian", "superu"):
             avg = [a + b / 7 for a, b in zip(avg, tot)]
             print(mode, season, d, [round(x) for x in tot])
         print("AVG", mode, season, [round(x) for x in avg], "eggs/wk", round(eggs, 1))
+
+
+# per-portion macros of the swappable world dishes (target ~550-650 kcal, 40-50 g protein)
+for mode in ("asian", "superu"):
+    for r in s["recipes"]:
+        if r["kind"] == "world":
+            tot = [0] * 5
+            for ing, g in expand(r["id"], 1, mode).items():
+                for j, k in enumerate(["kcal", "p", "c", "f", "fib"]):
+                    tot[j] += I[ing][k] * g / 100
+            print("WORLD", mode, r["season"], r["id"], ",".join(r.get("reflux", [])) or "mild", [round(x) for x in tot])

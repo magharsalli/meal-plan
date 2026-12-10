@@ -94,6 +94,17 @@ ESTIMATES = [  # not on sale on scrape day (out of season)
     ("apricot", "Abricot — estimation (hors saison le 10/12/2026)", 2.49, 500, 1),
     ("watermelon", "Pastèque entière ~3 kg — estimation (hors saison)", 4.50, 3000, 1),
 ]
+# World-dish ingredients added after the scrape: NOT re-scraped, typical Paris supermarket
+# shelf prices (store brand), marked estimated=1 on the site.
+WORLD_ESTIMATES = [
+    ("red_lentil", "Lentilles corail 500 g — estimation", 2.29, 500, None),
+    ("kidney_bean", "Haricots rouges en conserve 400 g (250 g égouttés) — estimation", 0.99, 250, None),
+    ("white_bean", "Haricots blancs au naturel 400 g (250 g égouttés) — estimation", 0.95, 250, None),
+    ("peanut_butter", "Beurre de cacahuète 100 % 350 g — estimation", 3.29, 350, None),
+    ("soy_sauce", "Sauce soja salée 250 ml — estimation", 1.99, 250, None),
+    ("curry", "Curry en poudre 40 g — estimation", 1.79, 40, None),
+    ("ginger", "Gingembre moulu 30 g — estimation", 1.89, 30, None),
+]
 OTHER = [
     dict(ingredient="tofu", source="superu", estimated=1,
          name="Tofu nature végétal Bio BJORG - 2x200g",
@@ -118,6 +129,9 @@ for ing, (key, pack_g, shelf) in SUPERU.items():
 for ing, name, price, pack_g, shelf in ESTIMATES:
     rows.append(dict(ingredient=ing, source="superu", estimated=1, name=name, url=None, price=price,
                      pack_g=pack_g, shelf_weeks=shelf, note="summer price estimate"))
+for ing, name, price, pack_g, shelf in WORLD_ESTIMATES:
+    rows.append(dict(ingredient=ing, source="superu", estimated=1, name=name, url=None, price=price,
+                     pack_g=pack_g, shelf_weeks=shelf, note="estimated Paris supermarket price (not scraped)"))
 rows += OTHER
 
 db = os.path.join(ROOT, "data", "prices.db")

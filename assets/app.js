@@ -19,11 +19,25 @@
     const n = (navigator.language || "fr").slice(0, 2);
     return LANGS[n] ? n : "fr";
   }
+  // weeks run Sunday..Saturday (Sunday = batch day); a week is identified by its Sunday (YYYY-MM-DD)
+  const pad2 = (n) => String(n).padStart(2, "0");
+  const isoDay = (d) => d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  const parseDay = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const sundayOf = (d) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - x.getDay()); return x; };
+  const addWeeks = (s, n) => { const d = parseDay(s); d.setDate(d.getDate() + 7 * n); return isoDay(d); };
+  const weeksBetween = (a, b) => Math.round((parseDay(b) - parseDay(a)) / (7 * 864e5));
+  const THIS_WEEK = isoDay(sundayOf(new Date()));
+  const validWeek = (s) => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) ? isoDay(sundayOf(parseDay(s))) : null;
+  function initialWeek() {
+    const w = validWeek(qs.get("week")) || validWeek(store.get("week", null));
+    return w && w >= THIS_WEEK ? w : THIS_WEEK;   // past weeks are not restored on a new visit
+  }
   const state = {
     season: qs.get("season") || store.get("season", defaultSeason()),
     lang: qs.get("lang") || store.get("lang", defaultLang()),
     src: qs.get("src") || store.get("src2", "superu"),
     batch: store.get("batch", true),
+    week: initialWeek(),
   };
 
   let DATA, PRICES, STR = {}, STR_EN = {};
@@ -110,9 +124,35 @@
     for (const ing in map) { const n = DATA.ingredients[ing]; for (const k of NUTR) t[k] += n[k] * map[ing] / 100; }
     return t;
   }
+  // ------------------------------------------------------------------ world-dish swaps (per season + week)
+  // localStorage mp.swaps = { winter: { "2026-12-06": { "1.1": "w_mapo" } } }  (key = day.meal)
+  function swapsFor(season, week) {
+    const all = store.get("swaps", {}), w = (all[season] && all[season][week || state.week]) || {};
+    const ok = {};
+    for (const k in w) { const r = R(w[k]); if (r && r.kind === "world" && (r.season === "both" || r.season === season)) ok[k] = w[k]; }
+    return ok;
+  }
+  function setSwap(season, week, d, m, id) {
+    const all = store.get("swaps", {});
+    const s = all[season] = all[season] || {};
+    const w = s[week] = s[week] || {};
+    if (id) w[d + "." + m] = id; else delete w[d + "." + m];
+    if (!Object.keys(w).length) delete s[week];
+    store.set("swaps", all);
+  }
+  function clearSwaps(season, week) { const all = store.get("swaps", {}); if (all[season]) delete all[season][week]; store.set("swaps", all); }
+  // the plan actually eaten that week: base plan with the world-dish swaps applied
+  function effPlan(season, week) {
+    const sw = swapsFor(season, week);
+    return DATA.plan[season].map((day, d) => day.map((rid, m) => sw[d + "." + m] || rid));
+  }
+  const FLAG_IC = { spicy: "🌶️", acidic: "🍅", rich: "🧈" };
+  const flagIcons = (r) => (r.reflux || []).map((f) => FLAG_IC[f]).join("");
+  const flagNames = (r) => (r.reflux || []).map((f) => T("flag." + f)).join(state.lang === "ar" ? "، " : ", ");
+
   function dayNutrition(season, d) {
     const map = {};
-    for (const rid of DATA.plan[season][d]) { const e = expand(rid, 1); for (const k in e) map[k] = (map[k] || 0) + e[k]; }
+    for (const rid of effPlan(season)[d]) { const e = expand(rid, 1); for (const k in e) map[k] = (map[k] || 0) + e[k]; }
     return nutrition(map);
   }
   function weekAverage(season) {
@@ -121,9 +161,9 @@
     return a;
   }
   // base id -> [{day, meal}] for the season's plan
-  function baseUses(season) {
+  function baseUses(season, week) {
     const uses = {};
-    DATA.plan[season].forEach((day, d) => day.forEach((rid) => {
+    effPlan(season, week).forEach((day, d) => day.forEach((rid) => {
       for (const [b, n] of R(rid).uses) for (let i = 0; i < n; i++) (uses[b] = uses[b] || []).push({ day: d, meal: rid });
     }));
     return uses;
@@ -182,24 +222,48 @@
       <div class="cards">
         <div class="card"><h2>${esc(T("home.targets"))}</h2><p>${esc(T("home.targets.text"))}</p>
           <p class="muted">${esc(T("plan.avg"))} — ${state.season === "winter" ? "❄️" : "☀️"} ${state.src === "asian" ? "🥢" : "🛒"}</p>${nutrRow(a)}</div>
-        <div class="card"><h2>${esc(T("home.how"))}</h2><ol>${[1, 2, 3, 4].map((i) => `<li>${esc(T("home.how." + i))}</li>`).join("")}</ol>
+        <div class="card"><h2>${esc(T("home.how"))}</h2><ol>${[1, 2, 3, 4, 5].map((i) => `<li>${esc(T("home.how." + i))}</li>`).join("")}</ol>
           <p><a class="cta" href="plan.html">${esc(T("nav.plan"))} →</a> <a class="cta" href="batch.html">${esc(T("nav.batch"))} →</a> <a class="cta" href="shopping.html">${esc(T("nav.shopping"))} →</a></p></div>
         <div class="card"><h2>${esc(T("home.move"))}</h2><p>${esc(T("home.move.text"))}</p></div>
+        <div class="card"><h2>🔥 ${esc(T("home.reflux"))}</h2><p>${esc(T("home.reflux.text"))}</p></div>
         <div class="card"><h2>${esc(T("home.safety"))}</h2><p>${esc(T("home.safety.text"))}</p></div>
         <div class="card"><h2>${esc(T("home.gaps"))}</h2><p>${esc(T("home.gaps.text"))}</p></div>
         <div class="card"><h2>${esc(T("src.label"))}</h2><p>🥢 ${esc(T("src.help.asian"))}</p><p>🛒 ${esc(T("src.help.superu"))}</p></div>
       </div>`;
   }
 
+  // week navigator shared by the plan and batch pages
+  function weekNav(withReset) {
+    const sw = swapsFor(state.season), n = Object.keys(sw).length;
+    return `<div class="weeknav noprint">
+      <button type="button" class="tg" data-wk="-1" aria-label="${esc(T("plan.prev"))}" title="${esc(T("plan.prev"))}">${state.lang === "ar" ? "▶" : "◀"}</button>
+      <b>${esc(T("plan.week_of", { date: fmtDate(state.week) }))}</b>${state.week === THIS_WEEK ? ` <span class="pill">${esc(T("plan.this_week"))}</span>` : ""}
+      <button type="button" class="tg" data-wk="1" aria-label="${esc(T("plan.next"))}" title="${esc(T("plan.next"))}">${state.lang === "ar" ? "◀" : "▶"}</button>
+      ${withReset && n ? `<button type="button" class="tg" id="resetSwaps">↩ ${esc(T("world.reset"))} (${n})</button>` : ""}</div>`;
+  }
+  function bindWeekNav() {
+    document.querySelectorAll("[data-wk]").forEach((b) => b.addEventListener("click", () => {
+      state.week = addWeeks(state.week, +b.dataset.wk); store.set("week", state.week); render();
+    }));
+    const rs = $("#resetSwaps");
+    if (rs) rs.addEventListener("click", () => { clearSwaps(state.season, state.week); render(); });
+  }
+
   function pagePlan() {
-    const s = state.season, uses = baseUses(s);
-    const rows = DATA.plan[s].map((day, d) => {
+    const s = state.season, plan = effPlan(s);
+    const worlds = DATA.recipes.filter((r) => r.kind === "world" && inSeason(r));
+    const rows = plan.map((day, d) => {
       const n = dayNutrition(s, d);
-      const cells = day.map((rid) => {
-        const r = R(rid);
+      const cells = day.map((rid, m) => {
+        const r = R(rid), orig = DATA.plan[s][d][m], swapped = rid !== orig;
         const icons = r.uses.map(([b]) => storagePlace(R(b), d) === "freezer" ? "🧊" : "🍲");
         const ic = icons.length ? (icons.includes("🧊") ? "🧊" : "🍲") : "⚡";
-        return `<td><a href="${link("recipe.html", { id: rid })}">${esc(T(r.name))}</a> <span class="ic" title="${ic === "⚡" ? "fresh" : ic === "🧊" ? "freezer" : "batch"}">${ic}</span></td>`;
+        const warn = m === 3 && (r.reflux || []).length
+          ? `<div class="rwarn" role="note">⚠️ ${esc(T("world.warn_dinner", { flags: flagNames(r) }))}</div>` : "";
+        const opts = `<option value="">↩ ${esc(T("world.planned"))}: ${esc(T(R(orig).name))}</option>` +
+          worlds.map((w) => `<option value="${w.id}"${w.id === rid ? " selected" : ""}>🌍 ${esc(T(w.name))}${w.reflux ? " " + flagIcons(w) : ""}</option>`).join("");
+        return `<td class="${swapped ? "swapped" : ""}">${swapped ? `<span class="wbadge">🌍 ${esc(T("world.badge"))}</span> ` : ""}<a href="${link("recipe.html", { id: rid })}">${esc(T(r.name))}</a> <span class="ic" title="${ic === "⚡" ? "fresh" : ic === "🧊" ? "freezer" : "batch"}">${ic}</span>${r.reflux && m !== 3 ? ` <span class="ic" title="${esc(flagNames(r))}">${flagIcons(r)}</span>` : ""}
+          ${warn}<select class="wsel noprint" data-d="${d}" data-m="${m}" aria-label="${esc(T("world.swap") + " — " + T("day." + d) + ", " + T("meal." + m))}" title="${esc(T("world.swap"))}">${opts}</select></td>`;
       }).join("");
       const mv = DATA.move[d];
       return `<tr><th>${esc(T("day." + d))}${d === 0 ? ` <span class="pill">🍲 ${esc(T("nav.batch"))}</span>` : ""}</th>${cells}
@@ -207,8 +271,17 @@
         <td class="num"><b>${fmtN(n.kcal)}</b><br><span class="muted">${fmtN(n.p)} g P</span></td></tr>`;
     }).join("");
     const a = weekAverage(s);
+    setTimeout(() => {
+      bindWeekNav();
+      document.querySelectorAll("select.wsel").forEach((el) => el.addEventListener("change", () => {
+        setSwap(s, state.week, +el.dataset.d, +el.dataset.m, el.value); render();
+      }));
+    });
     return `<h1>${esc(T("plan.title"))} ${s === "winter" ? "❄️" : "☀️"}</h1><p>${esc(T("plan.intro"))}</p>
+      <p class="note reflux">🔥 ${esc(T("plan.reflux"))}</p>
+      ${weekNav(true)}
       <p class="legend">🍲 ${esc(T("legend.batch"))} · 🧊 ${esc(T("legend.freezer"))} · ⚡ ${esc(T("legend.fresh"))}</p>
+      <p class="legend">🌍 ${esc(T("world.legend"))} ${esc(T("world.flags"))}</p>
       <div class="tablewrap"><table class="plan"><thead><tr><th></th>${[0, 1, 2, 3].map((i) => `<th>${esc(T("meal." + i))}</th>`).join("")}<th>${esc(T("plan.move"))}</th><th>${esc(T("n.kcal"))}</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
       <h2>${esc(T("plan.avg"))}</h2>${nutrRow(a)}`;
@@ -217,14 +290,14 @@
   function recipeCard(r) {
     const n = nutrition(expand(r.id, 1));
     return `<a class="rcard" href="${link("recipe.html", { id: r.id })}">
-      <h3>${esc(T(r.name))}</h3><p>${esc(T(r.desc))}</p>
+      <h3>${esc(T(r.name))}${r.reflux ? ` <span title="${esc(flagNames(r))}">${flagIcons(r)}</span>` : ""}</h3><p>${esc(T(r.desc))}</p>
       <p class="muted">⏱ ${r.time} ${esc(T("r.min"))} · ${fmtN(n.kcal)} ${esc(T("n.kcal"))} · ${fmtN(n.p)} g ${esc(T("n.protein"))}${r.kind === "base" ? " / " + esc(T("r.portion")) : ""}</p></a>`;
   }
   function pageRecipes() {
-    const kinds = ["breakfast", "lunch", "snack", "dinner", "base"];
+    const kinds = ["breakfast", "lunch", "snack", "dinner", "world", "base"];
     return `<h1>${esc(T("nav.recipes"))} ${state.season === "winter" ? "❄️" : "☀️"}</h1>` + kinds.map((k) => {
-      const list = DATA.recipes.filter((r) => r.kind === k && inSeason(r));
-      return `<h2>${esc(T("kind." + k))}</h2><div class="grid">${list.map(recipeCard).join("")}</div>`;
+      const list = DATA.recipes.filter((r) => r.kind === k && inSeason(r) && !(k === "base" && r.world));
+      return `<h2 id="kind-${k}">${k === "world" ? "🌍 " : ""}${esc(T("kind." + k))}</h2>${k === "world" ? `<p class="muted">${esc(T("world.intro"))} ${esc(T("world.flags"))}</p>` : ""}<div class="grid">${list.map(recipeCard).join("")}</div>`;
     }).join("");
   }
 
@@ -244,6 +317,8 @@
     const on = state.batch && hasBatch;
     let html = `<p><a href="recipes.html">← ${esc(T("r.back"))}</a></p>
       <h1>${esc(T(r.name))}</h1><p class="lead">${esc(T(r.desc))}</p>`;
+    if (r.reflux) html += `<p class="rwarn">${flagIcons(r)} ${esc(flagNames(r))} — ${esc(T("world.flags"))}</p>`;
+    if (r.kind === "world") html += `<p class="muted">🌍 ${esc(T("world.legend"))} <a href="plan.html">${esc(T("nav.plan"))} →</a></p>`;
     if (!inSeason(r)) html += `<p class="warn">${r.season === "winter" ? "❄️ " + esc(T("season.winter")) : "☀️ " + esc(T("season.summer"))}</p>`;
     if (hasBatch) {
       html += `<label class="switch"><input type="checkbox" id="batchT" ${on ? "checked" : ""}> <span>${esc(T("batch.toggle"))}</span></label>
@@ -288,23 +363,39 @@
   }
 
   function pageBatch() {
-    const s = state.season, uses = baseUses(s), key = "ticks." + s;
+    const s = state.season, uses = baseUses(s), key = "ticks." + s + "." + state.week;
     const ticks = store.get(key, {});
-    const steps = DATA.guide[s].map((g, i) => {
+    const used = (id) => !!uses[id];
+    const li = (tk, clock, text, chips, extra) => `<li class="${ticks[tk] ? "done" : ""}"><label><input type="checkbox" data-i="${tk}" ${ticks[tk] ? "checked" : ""}>
+        <span class="clock">${esc(clock)}</span> <span>${text}</span></label>${extra || ""}${chips ? `<div class="chips">${chips}</div>` : ""}</li>`;
+    const chip = (id) => `<a class="chip" href="${link("recipe.html", { id })}">${esc(T(R(id).name))}</a>`;
+    // steps of the fixed timeline whose components are no longer eaten this week are hidden
+    const fixed = DATA.guide[s].map((g, i) => ({ g, i })).filter(({ g }) => !g.recipes.length || g.recipes.some(used));
+    const html = fixed.map(({ g, i }) => {
       const txt = (state.src === "superu" && g.text_superu) ? g.text_superu : g.text;
-      const chips = g.recipes.map((id) => `<a class="chip" href="${link("recipe.html", { id })}">${esc(T(R(id).name))}</a>`).join(" ");
-      return `<li class="${ticks[i] ? "done" : ""}"><label><input type="checkbox" data-i="${i}" ${ticks[i] ? "checked" : ""}>
-        <span class="clock">${esc(g.clock)}</span> <span>${esc(T(txt))}</span></label>${chips ? `<div class="chips">${chips}</div>` : ""}</li>`;
-    }).join("");
+      return li("g" + i, g.clock, esc(T(txt)), g.recipes.filter(used).map(chip).join(" "));
+    });
+    // world dishes swapped into this week: their batch base is cooked on Sunday too
+    const worldBases = [];
+    effPlan(s).forEach((day) => day.forEach((rid) => { for (const [b] of R(rid).uses) if (R(b).world && !worldBases.includes(b)) worldBases.push(b); }));
+    const wsteps = worldBases.map((b) => {
+      const br = R(b), n = uses[b].length;
+      return li("w:" + b, "🌍", esc(T("batch.world_step", { name: T(br.name), n: fmtN(n) })), chip(b),
+        `<ol class="substeps">${stepsOf(br).map((k) => `<li>${esc(T(k))}</li>`).join("")}</ol>`);
+    });
+    const cut = Math.max(0, html.length - 2);   // before "let everything cool / portion"
+    const steps = html.slice(0, cut).concat(wsteps, html.slice(cut)).join("");
     const order = DATA.recipes.filter((r) => r.kind === "base" && uses[r.id]);
     const rows = order.map((b) => {
       const byPlace = { fridge: [], freezer: [], cupboard: [], midweek: [] };
       for (const u of uses[b.id]) byPlace[storagePlace(b, u.day)].push(T("day." + u.day));
       const cell = (k) => byPlace[k].join(", ");
       const fr = [cell("fridge"), cell("cupboard") && "🗄️ " + cell("cupboard"), cell("midweek") && "⚠️ " + cell("midweek")].filter(Boolean).join(" · ");
-      return `<tr><td><a href="${link("recipe.html", { id: b.id })}">${esc(T(b.name))}</a></td><td class="num">${uses[b.id].length}</td><td>${esc(fr)}</td><td>${esc(cell("freezer"))}</td></tr>`;
+      return `<tr><td>${b.world ? "🌍 " : ""}<a href="${link("recipe.html", { id: b.id })}">${esc(T(b.name))}</a></td><td class="num">${uses[b.id].length}</td><td>${esc(fr)}</td><td>${esc(cell("freezer"))}</td></tr>`;
     }).join("");
+    const nsw = Object.keys(swapsFor(s)).length;
     setTimeout(() => {
+      bindWeekNav();
       document.querySelectorAll(".guide input[type=checkbox]").forEach((c) => c.addEventListener("change", () => {
         const t = store.get(key, {}); t[c.dataset.i] = c.checked; store.set(key, t);
         c.closest("li").classList.toggle("done", c.checked);
@@ -312,6 +403,7 @@
       const rb = $("#resetTicks"); if (rb) rb.addEventListener("click", () => { store.set(key, {}); render(); });
     });
     return `<h1>${esc(T("batch.title"))} ${s === "winter" ? "❄️" : "☀️"}</h1><p>${esc(T("batch.intro"))}</p>
+      ${weekNav(false)}${nsw ? `<p class="note">🌍 ${esc(T("batch.swaps"))} (${nsw})</p>` : ""}
       <ol class="guide">${steps}</ol><p><button type="button" class="tg" id="resetTicks">${esc(T("batch.reset"))}</button></p>
       <h2>${esc(T("batch.where"))}</h2>
       <p class="legend">🗄️ ${esc(T("batch.cupboard"))} · ⚠️ ${esc(T("batch.midweek"))}</p>
@@ -325,15 +417,23 @@
     if (ing === "tofu" || ing === "tvp") return list.find((p) => p.source === state.src) || list[0];
     return list.find((p) => p.source === "superu") || list[0];
   }
-  function weeklyNeed(season) {
+  function weeklyNeed(season, week) {
     const map = {};
-    for (const day of DATA.plan[season]) for (const rid of day) { const e = expand(rid, 1); for (const k in e) map[k] = (map[k] || 0) + e[k]; }
+    for (const day of effPlan(season, week)) for (const rid of day) { const e = expand(rid, 1); for (const k in e) map[k] = (map[k] || 0) + e[k]; }
     return map;
   }
-  function simulate(season) {
-    const need = weeklyNeed(season), lots = {}, weeks = [];
+  // The shopping cycle is anchored on a calendar week (mp.cycleStart, set on the first visit) and repeats
+  // every CYCLE_WEEKS weeks. Each simulated week uses that calendar week's plan, world-dish swaps included.
+  function cycleFor(week) {
+    let cs = validWeek(store.get("cycleStart", null));
+    if (!cs) { cs = THIS_WEEK; store.set("cycleStart", cs); }
+    const diff = weeksBetween(cs, week), k = Math.floor(diff / CYCLE_WEEKS);
+    return { start: addWeeks(cs, k * CYCLE_WEEKS), index: diff - k * CYCLE_WEEKS };
+  }
+  function simulate(season, start) {
+    const lots = {}, weeks = [];
     for (let w = 0; w < CYCLE_WEEKS; w++) {
-      const items = [];
+      const need = weeklyNeed(season, addWeeks(start, w)), items = [];
       for (const ing in need) {
         const p = productFor(ing); if (!p) continue;
         lots[ing] = (lots[ing] || []).filter((l) => l.exp >= w && l.qty > 0.01);
@@ -352,8 +452,8 @@
     return weeks;
   }
   function pageShopping() {
-    const s = state.season, weeks = simulate(s);
-    let w = Math.min(CYCLE_WEEKS, Math.max(1, parseInt(store.get("shopweek", 1), 10) || 1));
+    const s = state.season, cyc = cycleFor(state.week), weeks = simulate(s, cyc.start);
+    const w = cyc.index + 1;
     const items = weeks[w - 1];
     const total = items.reduce((a, x) => a + x.cost, 0);
     const avg = weeks.reduce((a, it) => a + it.reduce((b, x) => b + x.cost, 0), 0) / CYCLE_WEEKS;
@@ -364,25 +464,31 @@
       const p = x.product;
       const flags = [p.estimated ? `<span class="flag">${esc(T("shop.estimated"))}</span>` : "", p.source !== "superu" ? `<span class="flag alt">${esc(T("shop.other_shop"))}</span>` : ""].join(" ");
       const name = p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name);
-      return `<tr><td><label><input type="checkbox"> <b>${esc(T("i." + x.ing))}</b></label><br><span class="muted small">${name} ${flags}</span></td>
+      return `<tr data-ing="${x.ing}"><td><label><input type="checkbox"> <b>${esc(T("i." + x.ing))}</b></label><br><span class="muted small">${name} ${flags}</span></td>
         <td class="num">${fmtQty(x.ing, x.need)}${fmtPieces(x.ing, x.need) ? `<br><span class="pc">${esc(fmtPieces(x.ing, x.need))}</span>` : ""}</td><td class="num">${x.packs} × ${fmtEur(p.price_eur)}<br><span class="muted small">${esc(T("shop.pack"))} ${fmtQty(x.ing, p.pack_g)}${lasts(x)}</span></td><td class="num"><b>${fmtEur(x.cost)}</b></td></tr>`;
     };
     const body = aisles.map((a) => {
       const list = buy.filter((x) => DATA.ingredients[x.ing].aisle === a);
       return list.length ? `<tr class="aisle"><th colspan="4">${esc(T("aisle." + a))}</th></tr>` + list.map(row).join("") : "";
     }).join("");
+    const short = (iso) => parseDay(iso).toLocaleDateString(locale(), { day: "numeric", month: "short" });
     const tabs = Array.from({ length: CYCLE_WEEKS }, (_, i) => {
-      const t = weeks[i].reduce((a, x) => a + x.cost, 0);
-      return `<button type="button" class="tg ${i + 1 === w ? "on" : ""}" data-week="${i + 1}">${esc(T("shop.week"))} ${i + 1}<br><small>${fmtEur(t)}</small></button>`;
+      const t = weeks[i].reduce((a, x) => a + x.cost, 0), wk = addWeeks(cyc.start, i);
+      const nsw = Object.keys(swapsFor(s, wk)).length;
+      return `<button type="button" class="tg ${i + 1 === w ? "on" : ""}" data-week="${wk}">${esc(T("shop.week"))} ${i + 1}${wk === THIS_WEEK ? " •" : ""}${nsw ? " 🌍" : ""}<br><small>${esc(short(wk))} · ${fmtEur(t)}</small></button>`;
     }).join("");
+    const nsw = Object.keys(swapsFor(s)).length;
     setTimeout(() => {
-      document.querySelectorAll("[data-week]").forEach((b) => b.addEventListener("click", () => { store.set("shopweek", +b.dataset.week); render(); }));
+      document.querySelectorAll("[data-week]").forEach((b) => b.addEventListener("click", () => { state.week = b.dataset.week; store.set("week", state.week); render(); }));
       const pb = $("#printBtn"); if (pb) pb.addEventListener("click", () => window.print());
+      const rc = $("#restartCycle"); if (rc) rc.addEventListener("click", () => { store.set("cycleStart", THIS_WEEK); state.week = THIS_WEEK; store.set("week", THIS_WEEK); render(); });
     });
     return `<h1>${esc(T("shop.title"))} ${s === "winter" ? "❄️" : "☀️"} ${state.src === "asian" ? "🥢" : "🛒"}</h1>
-      <p>${esc(T("shop.intro", { date: fmtDate(PRICES.scraped_at) }))}</p><p class="muted">${esc(T("shop.cycle", { n: CYCLE_WEEKS }))}</p>
+      <p>${esc(T("shop.intro", { date: fmtDate(PRICES.scraped_at) }))}</p><p class="muted">${esc(T("shop.cycle", { n: CYCLE_WEEKS }))}
+      <button type="button" class="tg noprint" id="restartCycle">${esc(T("shop.restart"))}</button></p>
+      <p><b>${esc(T("plan.week_of", { date: fmtDate(state.week) }))}</b>${nsw ? ` — 🌍 ${esc(T("batch.swaps"))} (${nsw})` : ""}</p>
       <div class="weeks">${tabs}</div>
-      <div class="totals"><div><span>${esc(T("shop.total"))}</span><b>${fmtEur(total)}</b></div>
+      <div class="totals"><div><span>${esc(T("shop.total"))}</span><b id="shopTotal">${fmtEur(total)}</b></div>
         <div><span>${esc(T("shop.avg", { n: CYCLE_WEEKS }))}</span><b>${fmtEur(avg)}</b></div>
         <button type="button" class="tg noprint" id="printBtn">🖨️ ${esc(T("shop.print"))}</button></div>
       <div class="tablewrap"><table class="shop"><thead><tr><th></th><th>${esc(T("shop.need"))}</th><th>${esc(T("shop.buy"))}</th><th>${esc(T("shop.price"))}</th></tr></thead>
@@ -417,6 +523,6 @@
       $("#main").innerHTML = `<p class="warn">Could not load data: ${esc(e.message)}</p>`;
     }
   }
-  window.MP = { state, expand, nutrition, weekAverage, simulate, dayNutrition };
+  window.MP = { state, expand, nutrition, weekAverage, simulate, dayNutrition, effPlan, setSwap, swapsFor, baseUses, weeklyNeed, render };
   boot();
 })();
