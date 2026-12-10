@@ -32,6 +32,46 @@
    "f": 10,
    "fib": 0
   },
+  "baby_spinach": {
+   "aisle": "produce",
+   "kcal": 23,
+   "p": 2.9,
+   "c": 1.5,
+   "f": 0.4,
+   "fib": 2.2
+  },
+  "shallot": {
+   "aisle": "produce",
+   "kcal": 72,
+   "p": 2.5,
+   "c": 14,
+   "f": 0.1,
+   "fib": 3.2
+  },
+  "pepitas": {
+   "aisle": "pantry",
+   "kcal": 560,
+   "p": 30,
+   "c": 5,
+   "f": 49,
+   "fib": 6
+  },
+  "vinegar": {
+   "aisle": "pantry",
+   "kcal": 20,
+   "p": 0,
+   "c": 0.3,
+   "f": 0,
+   "fib": 0
+  },
+  "mustard": {
+   "aisle": "pantry",
+   "kcal": 150,
+   "p": 7,
+   "c": 4,
+   "f": 11,
+   "fib": 4
+  },
   "skyr": {
    "aisle": "dairy",
    "kcal": 60,
@@ -4202,6 +4242,191 @@
    ],
    "world": true,
    "fresh_only": false
+  },
+  {
+   "id": "wb_spinach_salad",
+   "season": "both",
+   "kind": "base",
+   "ingredients": [
+    [
+     "shallot",
+     15
+    ],
+    [
+     "oil",
+     7
+    ],
+    [
+     "vinegar",
+     8
+    ],
+    [
+     "mustard",
+     3
+    ]
+   ],
+   "uses": [],
+   "time": 5,
+   "name": "r.wb_spinach_salad.name",
+   "desc": "r.wb_spinach_salad.desc",
+   "steps": [
+    "r.wb_spinach_salad.s1",
+    "r.wb_spinach_salad.s2"
+   ],
+   "world": true,
+   "storage": "r.wb_spinach_salad.storage",
+   "keeps_days": 7,
+   "freezes": false,
+   "fresh_only": false
+  },
+  {
+   "id": "w_spinach_salad",
+   "season": "both",
+   "kind": "world",
+   "ingredients": [
+    [
+     "baby_spinach",
+     80
+    ],
+    [
+     "pepitas",
+     20
+    ],
+    [
+     "radish",
+     60
+    ],
+    [
+     "chickpea",
+     150
+    ],
+    [
+     "tofu",
+     150
+    ],
+    [
+     "lemon",
+     5
+    ],
+    [
+     "oregano",
+     0.3
+    ]
+   ],
+   "uses": [
+    [
+     "wb_spinach_salad",
+     1
+    ]
+   ],
+   "time": 8,
+   "name": "r.w_spinach_salad.name",
+   "desc": "r.w_spinach_salad.desc",
+   "steps": [
+    "r.w_spinach_salad.s1",
+    "r.w_spinach_salad.s2",
+    "r.w_spinach_salad.s3",
+    "r.w_spinach_salad.s4"
+   ],
+   "reflux": [
+    "acidic"
+   ],
+   "world": true,
+   "fresh_only": false
+  },
+  {
+   "id": "wb_quiche",
+   "season": "both",
+   "kind": "base",
+   "ingredients": [
+    [
+     "brick",
+     25
+    ],
+    [
+     "egg",
+     82.5
+    ],
+    [
+     "cottage",
+     120
+    ],
+    [
+     "spinach_frozen",
+     150
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "emmental",
+     15
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "garlic",
+     2
+    ]
+   ],
+   "uses": [],
+   "time": 45,
+   "name": "r.wb_quiche.name",
+   "desc": "r.wb_quiche.desc",
+   "steps": [
+    "r.wb_quiche.s1",
+    "r.wb_quiche.s2",
+    "r.wb_quiche.s3",
+    "r.wb_quiche.s4",
+    "r.wb_quiche.s5"
+   ],
+   "world": true,
+   "storage": "r.wb_quiche.storage",
+   "keeps_days": 4,
+   "freezes": true,
+   "fresh_only": false
+  },
+  {
+   "id": "w_quiche",
+   "season": "both",
+   "kind": "world",
+   "ingredients": [
+    [
+     "baby_spinach",
+     60
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "fromage_blanc",
+     150
+    ],
+    [
+     "cinnamon",
+     0.3
+    ]
+   ],
+   "uses": [
+    [
+     "wb_quiche",
+     1
+    ]
+   ],
+   "time": 5,
+   "name": "r.w_quiche.name",
+   "desc": "r.w_quiche.desc",
+   "steps": [
+    "r.w_quiche.s1",
+    "r.w_quiche.s2",
+    "r.w_quiche.s3"
+   ],
+   "world": true,
+   "fresh_only": false
   }
  ],
  "plan": {
@@ -4707,6 +4932,14 @@
     8
    ]
   ],
+  "shallot": [
+   30,
+   [
+    2,
+    3,
+    4
+   ]
+  ],
   "apple": [
    150,
    [
@@ -4839,6 +5072,44 @@
      "id": "fromage_blanc",
      "to": "fromage_blanc",
      "f": 1
+    },
+    {
+     "id": "tofu_cream",
+     "to": [
+      [
+       "tofu",
+       0.8
+      ]
+     ],
+     "name": "isw.opt.cottage.tofu_cream",
+     "note": "isw.note.cottage.tofu_cream"
+    }
+   ]
+  },
+  {
+   "ing": "pepitas",
+   "options": [
+    {
+     "id": "pepitas"
+    },
+    {
+     "id": "walnut",
+     "to": "walnut",
+     "f": 1
+    }
+   ]
+  },
+  {
+   "ing": "walnut",
+   "options": [
+    {
+     "id": "walnut"
+    },
+    {
+     "id": "pepitas",
+     "to": "pepitas",
+     "f": 1,
+     "note": "isw.note.walnut.pepitas"
     }
    ]
   },

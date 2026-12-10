@@ -111,10 +111,15 @@
     const sl = iswSlot(ing); if (!sl) return null;
     return sl.options.find((o) => o.id === state.isw[ing]) || sl.options[0];
   }
-  function iswResolve(ing, g, out, depth) {
-    const o = depth < 3 && iswChoice(ing);
-    if (o && Array.isArray(o.to)) { for (const [t, f] of o.to) iswResolve(t, g * f, out, depth + 1); return; }
-    if (o && o.to) return iswResolve(o.to, g * (o.f || 1), out, depth + 1);
+  // follows switches (A -> B), never back to an ingredient already visited (pepitas <-> walnuts)
+  function iswResolve(ing, g, out, seen) {
+    seen = Array.isArray(seen) ? seen : [];
+    const o = seen.length < 4 && iswChoice(ing);
+    const targets = o && o.to ? (Array.isArray(o.to) ? o.to : [[o.to, o.f || 1]]) : null;
+    if (targets && targets.every(([t]) => !seen.includes(t) && t !== ing)) {
+      for (const [t, f] of targets) iswResolve(t, g * f, out, seen.concat(ing));
+      return;
+    }
     out[ing] = (out[ing] || 0) + g;
   }
   // recipes/guide steps written for "TVP replaced by lentils + tofu"
@@ -292,8 +297,8 @@
         const warn = m === 3 && (r.reflux || []).length
           ? `<div class="rwarn" role="note">⚠️ ${esc(T("world.warn_dinner", { flags: flagNames(r) }))}</div>` : "";
         const opts = `<option value="">↩ ${esc(T("world.planned"))}: ${esc(T(R(orig).name))}</option>` +
-          worlds.map((w) => `<option value="${w.id}"${w.id === rid ? " selected" : ""}>🌍 ${esc(T(w.name))}${w.reflux ? " " + flagIcons(w) : ""}</option>`).join("");
-        return `<td class="${swapped ? "swapped" : ""}">${swapped ? `<span class="wbadge">🌍 ${esc(T("world.badge"))}</span> ` : ""}<a href="${link("recipe.html", { id: rid })}">${esc(T(r.name))}</a> <span class="ic" title="${ic === "⚡" ? "fresh" : ic === "🧊" ? "freezer" : "batch"}">${ic}</span>${r.reflux && m !== 3 ? ` <span class="ic" title="${esc(flagNames(r))}">${flagIcons(r)}</span>` : ""}
+          worlds.map((w) => `<option value="${w.id}"${w.id === rid ? " selected" : ""}>⭐ ${esc(T(w.name))}${w.reflux ? " " + flagIcons(w) : ""}</option>`).join("");
+        return `<td class="${swapped ? "swapped" : ""}">${swapped ? `<span class="wbadge">⭐ ${esc(T("world.badge"))}</span> ` : ""}<a href="${link("recipe.html", { id: rid })}">${esc(T(r.name))}</a> <span class="ic" title="${ic === "⚡" ? "fresh" : ic === "🧊" ? "freezer" : "batch"}">${ic}</span>${r.reflux && m !== 3 ? ` <span class="ic" title="${esc(flagNames(r))}">${flagIcons(r)}</span>` : ""}
           ${warn}<select class="wsel noprint" data-d="${d}" data-m="${m}" aria-label="${esc(T("world.swap") + " — " + T("day." + d) + ", " + T("meal." + m))}" title="${esc(T("world.swap"))}">${opts}</select></td>`;
       }).join("");
       const mv = DATA.move[d];
@@ -312,7 +317,7 @@
       <p class="note reflux">🔥 ${esc(T("plan.reflux"))}</p>
       ${weekNav(true)}
       <p class="legend">🍲 ${esc(T("legend.batch"))} · 🧊 ${esc(T("legend.freezer"))} · ⚡ ${esc(T("legend.fresh"))}</p>
-      <p class="legend">🌍 ${esc(T("world.legend"))} ${esc(T("world.flags"))}</p>
+      <p class="legend">⭐ ${esc(T("world.legend"))} ${esc(T("world.flags"))}</p>
       <div class="tablewrap"><table class="plan"><thead><tr><th></th>${[0, 1, 2, 3].map((i) => `<th>${esc(T("meal." + i))}</th>`).join("")}<th>${esc(T("plan.move"))}</th><th>${esc(T("n.kcal"))}</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
       <h2>${esc(T("plan.avg"))}</h2>${nutrRow(a)}`;
@@ -328,7 +333,7 @@
     const kinds = ["breakfast", "lunch", "snack", "dinner", "world", "base"];
     return `<h1>${esc(T("nav.recipes"))} ${state.season === "winter" ? "❄️" : "☀️"}</h1>` + kinds.map((k) => {
       const list = DATA.recipes.filter((r) => r.kind === k && inSeason(r) && !(k === "base" && r.world));
-      return `<h2 id="kind-${k}">${k === "world" ? "🌍 " : ""}${esc(T("kind." + k))}</h2>${k === "world" ? `<p class="muted">${esc(T("world.intro"))} ${esc(T("world.flags"))}</p>` : ""}<div class="grid">${list.map(recipeCard).join("")}</div>`;
+      return `<h2 id="kind-${k}">${k === "world" ? "⭐ " : ""}${esc(T("kind." + k))}</h2>${k === "world" ? `<p class="muted">${esc(T("world.intro"))} ${esc(T("world.flags"))}</p>` : ""}<div class="grid">${list.map(recipeCard).join("")}</div>`;
     }).join("");
   }
 
@@ -349,7 +354,7 @@
     let html = `<p><a href="recipes.html">← ${esc(T("r.back"))}</a></p>
       <h1>${esc(T(r.name))}</h1><p class="lead">${esc(T(r.desc))}</p>`;
     if (r.reflux) html += `<p class="rwarn">${flagIcons(r)} ${esc(flagNames(r))} — ${esc(T("world.flags"))}</p>`;
-    if (r.kind === "world") html += `<p class="muted">🌍 ${esc(T("world.legend"))} <a href="plan.html">${esc(T("nav.plan"))} →</a></p>`;
+    if (r.kind === "world") html += `<p class="muted">⭐ ${esc(T("world.legend"))} <a href="plan.html">${esc(T("nav.plan"))} →</a></p>`;
     if (!inSeason(r)) html += `<p class="warn">${r.season === "winter" ? "❄️ " + esc(T("season.winter")) : "☀️ " + esc(T("season.summer"))}</p>`;
     if (hasBatch) {
       html += `<label class="switch"><input type="checkbox" id="batchT" ${on ? "checked" : ""}> <span>${esc(T("batch.toggle"))}</span></label>
@@ -413,7 +418,7 @@
     effPlan(s).forEach((day) => day.forEach((rid) => { for (const [b] of R(rid).uses) if (R(b).world && !worldBases.includes(b)) worldBases.push(b); }));
     const wsteps = worldBases.map((b) => {
       const br = R(b), n = uses[b].length;
-      return li("w:" + b, "🌍", esc(T("batch.world_step", { name: T(br.name), n: fmtN(n) })), chip(b),
+      return li("w:" + b, "⭐", esc(T("batch.world_step", { name: T(br.name), n: fmtN(n) })), chip(b),
         `<ol class="substeps">${stepsOf(br).map((k) => `<li>${esc(T(k))}</li>`).join("")}</ol>`);
     });
     const cut = Math.max(0, html.length - 2);   // before "let everything cool / portion"
@@ -424,7 +429,7 @@
       for (const u of uses[b.id]) byPlace[storagePlace(b, u.day)].push(T("day." + u.day));
       const cell = (k) => byPlace[k].join(", ");
       const fr = [cell("fridge"), cell("cupboard") && "🗄️ " + cell("cupboard"), cell("midweek") && "⚠️ " + cell("midweek")].filter(Boolean).join(" · ");
-      return `<tr><td>${b.world ? "🌍 " : ""}<a href="${link("recipe.html", { id: b.id })}">${esc(T(b.name))}</a></td><td class="num">${uses[b.id].length}</td><td>${esc(fr)}</td><td>${esc(cell("freezer"))}</td></tr>`;
+      return `<tr><td>${b.world ? "⭐ " : ""}<a href="${link("recipe.html", { id: b.id })}">${esc(T(b.name))}</a></td><td class="num">${uses[b.id].length}</td><td>${esc(fr)}</td><td>${esc(cell("freezer"))}</td></tr>`;
     }).join("");
     const nsw = Object.keys(swapsFor(s)).length;
     setTimeout(() => {
@@ -436,7 +441,7 @@
       const rb = $("#resetTicks"); if (rb) rb.addEventListener("click", () => { store.set(key, {}); render(); });
     });
     return `<h1>${esc(T("batch.title"))} ${s === "winter" ? "❄️" : "☀️"}</h1><p>${esc(T("batch.intro"))}</p>
-      ${weekNav(false)}${nsw ? `<p class="note">🌍 ${esc(T("batch.swaps"))} (${nsw})</p>` : ""}
+      ${weekNav(false)}${nsw ? `<p class="note">⭐ ${esc(T("batch.swaps"))} (${nsw})</p>` : ""}
       <ol class="guide">${steps}</ol><p><button type="button" class="tg" id="resetTicks">${esc(T("batch.reset"))}</button></p>
       <h2>${esc(T("batch.where"))}</h2>
       <p class="legend">🗄️ ${esc(T("batch.cupboard"))} · ⚠️ ${esc(T("batch.midweek"))}</p>
@@ -516,7 +521,7 @@
     const tabs = Array.from({ length: CYCLE_WEEKS }, (_, i) => {
       const t = weeks[i].reduce((a, x) => a + x.cost, 0), wk = addWeeks(cyc.start, i);
       const nsw = Object.keys(swapsFor(s, wk)).length;
-      return `<button type="button" class="tg ${i + 1 === w ? "on" : ""}" data-week="${wk}">${esc(T("shop.week"))} ${i + 1}${wk === THIS_WEEK ? " •" : ""}${nsw ? " 🌍" : ""}<br><small>${esc(short(wk))} · ${fmtEur(t)}</small></button>`;
+      return `<button type="button" class="tg ${i + 1 === w ? "on" : ""}" data-week="${wk}">${esc(T("shop.week"))} ${i + 1}${wk === THIS_WEEK ? " •" : ""}${nsw ? " ⭐" : ""}<br><small>${esc(short(wk))} · ${fmtEur(t)}</small></button>`;
     }).join("");
     const nsw = Object.keys(swapsFor(s)).length;
     setTimeout(() => {
@@ -527,7 +532,7 @@
     return `<h1>${esc(T("shop.title"))} ${s === "winter" ? "❄️" : "☀️"}</h1>
       <p>${esc(T("shop.intro", { date: fmtDate(PRICES.scraped_at) }))}</p><p class="muted">${esc(T("shop.cycle", { n: CYCLE_WEEKS }))}
       <button type="button" class="tg noprint" id="restartCycle">${esc(T("shop.restart"))}</button></p>
-      <p><b>${esc(T("plan.week_of", { date: fmtDate(state.week) }))}</b>${nsw ? ` — 🌍 ${esc(T("batch.swaps"))} (${nsw})` : ""}</p>
+      <p><b>${esc(T("plan.week_of", { date: fmtDate(state.week) }))}</b>${nsw ? ` — ⭐ ${esc(T("batch.swaps"))} (${nsw})` : ""}</p>
       <div class="weeks">${tabs}</div>
       <div class="totals"><div><span>${esc(T("shop.total"))}</span><b id="shopTotal">${fmtEur(total)}</b></div>
         <div><span>${esc(T("shop.avg", { n: CYCLE_WEEKS }))}</span><b>${fmtEur(avg)}</b></div>
