@@ -652,11 +652,11 @@
  "plan.this_week": "cette semaine",
  "plan.prev": "Semaine précédente",
  "plan.next": "Semaine suivante",
- "world.swap": "Remplacer par un plat favori",
+ "world.swap": "Remplacer ce repas",
  "world.planned": "Plat prévu",
  "world.badge": "Plat favori",
  "world.reset": "Annuler les remplacements de la semaine",
- "world.legend": "Chaque repas, chaque jour, peut être remplacé par un plat favori grâce au menu sous le plat. Le choix est enregistré pour cette semaine, et le guide du batch cooking et la liste de courses suivent.",
+ "world.legend": "Le déjeuner et le dîner, chaque jour, peuvent être remplacés grâce au menu sous le plat : par un plat favori, ou par un autre plat du menu pour changer l'ordre (par exemple le couscous le lundi et l'ojja le samedi). Le choix est enregistré pour cette semaine, et le guide du batch cooking et la liste de courses suivent.",
  "world.flags": "🌶️ épicé · 🍅 acide (tomate, agrumes, ail) · 🧈 riche : à garder pour le déjeuner.",
  "world.warn_dinner": "Attention reflux : ce plat est {flags}. Mieux au déjeuner qu'au dîner.",
  "flag.spicy": "épicé",
@@ -761,5 +761,7 @@
  "i.shallot": "Échalotes",
  "i.pepitas": "Graines de courge",
  "i.vinegar": "Vinaigre de vin rouge",
- "i.mustard": "Moutarde de Dijon"
+ "i.mustard": "Moutarde de Dijon",
+ "plan.group_regular": "Plats du menu",
+ "plan.moved": "Déplacé ici"
 }

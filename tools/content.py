@@ -869,9 +869,9 @@ UI = {
     "plan.reflux": "Acid reflux: dinners are kept mild (no harissa or chilli, little tomato, garlic or citrus, low fat); the spicy Tunisian dishes are at lunch. Finish eating 3 hours before going to bed.",
     "plan.week_of": "Week of {date}", "plan.this_week": "this week",
     "plan.prev": "Previous week", "plan.next": "Next week",
-    "world.swap": "Swap for a favourite dish", "world.planned": "Planned dish",
+    "world.swap": "Replace this meal", "world.planned": "Planned dish",
     "world.badge": "Favourite dish", "world.reset": "Undo this week's swaps",
-    "world.legend": "Any meal, any day, can be swapped for a favourite dish with the selector under it. The choice is saved for that week, and the batch-cooking guide and shopping list follow it.",
+    "world.legend": "Lunch and dinner, any day, can be replaced with the selector under them: by a favourite dish, or by another dish of the plan to change the order (say couscous on Monday and the ojja on Saturday). The choice is saved for that week, and the batch-cooking guide and shopping list follow it.",
     "world.flags": "🌶️ spicy · 🍅 acidic (tomato, citrus, garlic) · 🧈 rich: keep these for lunch.",
     "world.warn_dinner": "Reflux warning: this dish is {flags}. Better at lunch than at dinner.",
     "flag.spicy": "spicy", "flag.acidic": "acidic", "flag.rich": "rich",
@@ -1020,6 +1020,8 @@ ISW_UI = {
     "shop.store.asian": ("Asian grocery", "Épicerie asiatique", "محل آسيوي"),
     "shop.store.online": ("Organic shop / online", "Magasin bio / en ligne", "محل عضوي / عبر الإنترنت"),
     "shop.subtotal": ("Subtotal", "Sous-total", "المجموع الفرعي"),
+    "plan.group_regular": ("Dishes of this plan", "Plats du menu", "أطباق البرنامج"),
+    "plan.moved": ("Moved here", "Déplacé ici", "نُقل إلى هنا"),
 
     "nav.swaps": ("My ingredients", "Mes ingrédients", "مكوّناتي"),
     "isw.title": ("My ingredients", "Mes ingrédients", "مكوّناتي"),
@@ -1128,6 +1130,12 @@ EXTRA['ar'].update({
  "i.vinegar": "خل العنب الأحمر",
  "i.mustard": "خردل ديجون"
 })
+
+
+EXTRA["fr"].update({"world.swap": "Remplacer ce repas",
+    "world.legend": "Le déjeuner et le dîner, chaque jour, peuvent être remplacés grâce au menu sous le plat : par un plat favori, ou par un autre plat du menu pour changer l'ordre (par exemple le couscous le lundi et l'ojja le samedi). Le choix est enregistré pour cette semaine, et le guide du batch cooking et la liste de courses suivent."})
+EXTRA["ar"].update({"world.swap": "استبدل هذه الوجبة",
+    "world.legend": "يمكن استبدال الغداء والعشاء في أي يوم عبر القائمة تحتهما: بطبق مفضّل، أو بطبق آخر من البرنامج لتغيير الترتيب (مثلًا الكسكسي يوم الاثنين والعجة يوم السبت). يُحفظ الاختيار لذلك الأسبوع، ويتحدّث دليل الطبخ المسبق وقائمة التسوق تلقائيًا."})
 
 # ---------------------------------------------------------------- write
 os.makedirs(os.path.join(ROOT, "data", "i18n"), exist_ok=True)

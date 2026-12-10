@@ -164,10 +164,20 @@
   }
   // ------------------------------------------------------------------ world-dish swaps (per season + week)
   // localStorage mp.swaps = { winter: { "2026-12-06": { "1.1": "w_mapo" } } }  (key = day.meal)
+  // only lunch (1) and dinner (3) can be replaced: by a favourite dish or by another lunch/dinner of the plan
+  const SWAP_MEALS = [1, 3];
+  function regularFor(season) {
+    const out = [];
+    DATA.plan[season].forEach((day) => SWAP_MEALS.forEach((m) => { if (!out.includes(day[m])) out.push(day[m]); }));
+    return out;
+  }
   function swapsFor(season, week) {
     const all = store.get("swaps", {}), w = (all[season] && all[season][week || state.week]) || {};
     const ok = {};
-    for (const k in w) { const r = R(w[k]); if (r && r.kind === "world" && (r.season === "both" || r.season === season)) ok[k] = w[k]; }
+    for (const k in w) {
+      const m = +k.split(".")[1], r = R(w[k]);
+      if (r && SWAP_MEALS.includes(m) && (r.kind === "world" ? (r.season === "both" || r.season === season) : regularFor(season).includes(w[k]))) ok[k] = w[k];
+    }
     return ok;
   }
   function setSwap(season, week, d, m, id) {
@@ -296,10 +306,12 @@
         const ic = icons.length ? (icons.includes("🧊") ? "🧊" : "🍲") : "⚡";
         const warn = m === 3 && (r.reflux || []).length
           ? `<div class="rwarn" role="note">⚠️ ${esc(T("world.warn_dinner", { flags: flagNames(r) }))}</div>` : "";
-        const opts = `<option value="">↩ ${esc(T("world.planned"))}: ${esc(T(R(orig).name))}</option>` +
-          worlds.map((w) => `<option value="${w.id}"${w.id === rid ? " selected" : ""}>⭐ ${esc(T(w.name))}${w.reflux ? " " + flagIcons(w) : ""}</option>`).join("");
-        return `<td class="${swapped ? "swapped" : ""}">${swapped ? `<span class="wbadge">⭐ ${esc(T("world.badge"))}</span> ` : ""}<a href="${link("recipe.html", { id: rid })}">${esc(T(r.name))}</a> <span class="ic" title="${ic === "⚡" ? "fresh" : ic === "🧊" ? "freezer" : "batch"}">${ic}</span>${r.reflux && m !== 3 ? ` <span class="ic" title="${esc(flagNames(r))}">${flagIcons(r)}</span>` : ""}
-          ${warn}<select class="wsel noprint" data-d="${d}" data-m="${m}" aria-label="${esc(T("world.swap") + " — " + T("day." + d) + ", " + T("meal." + m))}" title="${esc(T("world.swap"))}">${opts}</select></td>`;
+        const opt = (x, star) => `<option value="${x.id}"${swapped && x.id === rid ? " selected" : ""}>${star ? "⭐ " : ""}${esc(T(x.name))}${x.reflux ? " " + flagIcons(x) : ""}${x.id === orig ? " · " + esc(T("world.planned")) : ""}</option>`;
+        const opts = `<option value=""${swapped ? "" : " selected"}>↩ ${esc(T("world.planned"))}: ${esc(T(R(orig).name))}</option>` +
+          `<optgroup label="⭐ ${esc(T("kind.world"))}">${worlds.map((w) => opt(w, true)).join("")}</optgroup>` +
+          `<optgroup label="🍽️ ${esc(T("plan.group_regular"))}">${regularFor(s).map((id) => opt(R(id), false)).join("")}</optgroup>`;
+        return `<td class="${swapped ? "swapped" : ""}">${swapped ? (r.kind === "world" ? `<span class="wbadge">⭐ ${esc(T("world.badge"))}</span> ` : `<span class="wbadge">↔ ${esc(T("plan.moved"))}</span> `) : ""}<a href="${link("recipe.html", { id: rid })}">${esc(T(r.name))}</a> <span class="ic" title="${ic === "⚡" ? "fresh" : ic === "🧊" ? "freezer" : "batch"}">${ic}</span>${r.reflux && m !== 3 ? ` <span class="ic" title="${esc(flagNames(r))}">${flagIcons(r)}</span>` : ""}
+          ${warn}${SWAP_MEALS.includes(m) ? `<select class="wsel noprint" data-d="${d}" data-m="${m}" aria-label="${esc(T("world.swap") + " — " + T("day." + d) + ", " + T("meal." + m))}" title="${esc(T("world.swap"))}">${opts}</select>` : ""}</td>`;
       }).join("");
       const mv = DATA.move[d];
       return `<tr><th>${esc(T("day." + d))}${d === 0 ? ` <span class="pill">🍲 ${esc(T("nav.batch"))}</span>` : ""}</th>${cells}
@@ -310,7 +322,8 @@
     setTimeout(() => {
       bindWeekNav();
       document.querySelectorAll("select.wsel").forEach((el) => el.addEventListener("change", () => {
-        setSwap(s, state.week, +el.dataset.d, +el.dataset.m, el.value); render();
+        const orig = DATA.plan[s][+el.dataset.d][+el.dataset.m];
+        setSwap(s, state.week, +el.dataset.d, +el.dataset.m, el.value === orig ? "" : el.value); render();
       }));
     });
     return `<h1>${esc(T("plan.title"))} ${s === "winter" ? "❄️" : "☀️"}</h1><p>${esc(T("plan.intro"))}</p>
