@@ -3,8 +3,18 @@
   --accent:#c0392b; --accent2:#e67e22; --ok:#2e7d32; --chip:#f3ece1;
   --radius:12px; --shadow:0 1px 3px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.04);
 }
+:root{--btn:var(--accent);--warnbg:#fff3cd;--warnfg:#664d03;--infobg:#e3f2fd;--infofg:#0d47a1}
+/* Dark mode follows the system/browser setting; palette depends on the season shown */
 @media (prefers-color-scheme:dark){
-  :root{--bg:#16130f;--fg:#f1ebe2;--muted:#a99f92;--card:#211d18;--line:#3a332b;--chip:#2c261f;--shadow:none}
+  /* winter: olive grove */
+  :root{--bg:#0e1411;--fg:#e8efe9;--muted:#93a497;--card:#17201b;--line:#2a3a30;--chip:#1f2b24;
+    --accent:#ef6a3a;--accent2:#d9a441;--btn:#ef6a3a;--ok:#7cc48a;--shadow:none;
+    --warnbg:#35300f;--warnfg:#eed27a;--infobg:#16303a;--infofg:#9fd3ea}
+  /* summer: Sidi Bou Said blue (blue links, chilli-red buttons) */
+  :root[data-season=summer]{--bg:#0a1622;--fg:#e6eef5;--muted:#8fa6ba;--card:#11222f;--line:#22394c;--chip:#183041;
+    --accent:#4fb0e0;--accent2:#e5a23d;--btn:#e5533d;--warnbg:#36300f;--warnfg:#f4d06f;--infobg:#123247;--infofg:#a8d8f0}
+  .warn,.flag,.rwarn{background:var(--warnbg)!important;color:var(--warnfg)!important}
+  .flag.alt,.wbadge{background:var(--infobg)!important;color:var(--infofg)!important}
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -28,7 +38,7 @@ nav a.cur,nav a:hover{background:var(--chip);color:var(--accent)}
 .grp{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .lbl{font-size:.85rem;color:var(--muted);margin-inline-end:2px}
 .tg{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:5px 10px;border-radius:999px;cursor:pointer;font:inherit;font-size:.9rem}
-.tg.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tg.on{background:var(--btn);border-color:var(--btn);color:#fff}
 .tg:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
 
 /* home */

@@ -373,7 +373,8 @@
     const fixed = DATA.guide[s].map((g, i) => ({ g, i })).filter(({ g }) => !g.recipes.length || g.recipes.some(used));
     const html = fixed.map(({ g, i }) => {
       const txt = (state.src === "superu" && g.text_superu) ? g.text_superu : g.text;
-      return li("g" + i, g.clock, esc(T(txt)), g.recipes.filter(used).map(chip).join(" "));
+      const ck = (weeklyNeed(s, state.week).chickpea || 0), yf = (productFor("chickpea") || {}).yield_factor || 1;
+      return li("g" + i, g.clock, esc(T(txt, { chickpeas: fmtQty("chickpea", ck / yf), cooked: fmtQty("chickpea", ck) })), g.recipes.filter(used).map(chip).join(" "));
     });
     // world dishes swapped into this week: their batch base is cooked on Sunday too
     const worldBases = [];
@@ -437,7 +438,8 @@
       for (const ing in need) {
         const p = productFor(ing); if (!p) continue;
         lots[ing] = (lots[ing] || []).filter((l) => l.exp >= w && l.qty > 0.01);
-        let rem = need[ing];
+        const yf = p.yield_factor || 1;   // e.g. dry chickpeas: recipes count cooked grams
+        let rem = need[ing] / yf;
         for (const l of lots[ing]) { const take = Math.min(l.qty, rem); l.qty -= take; rem -= take; if (rem <= 0.01) break; }
         let packs = 0;
         if (rem > 0.01) {
@@ -445,7 +447,7 @@
           const left = packs * p.pack_g - rem;
           lots[ing].push({ qty: left, exp: p.shelf_weeks ? w + p.shelf_weeks - 1 : 1e9 });
         }
-        items.push({ ing, need: need[ing], packs, product: p, cost: packs * p.price_eur });
+        items.push({ ing, need: need[ing] / yf, cooked: yf > 1 ? need[ing] : 0, packs, product: p, cost: packs * p.price_eur });
       }
       weeks.push(items);
     }
@@ -465,7 +467,7 @@
       const flags = [p.estimated ? `<span class="flag">${esc(T("shop.estimated"))}</span>` : "", p.source !== "superu" ? `<span class="flag alt">${esc(T("shop.other_shop"))}</span>` : ""].join(" ");
       const name = p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name);
       return `<tr data-ing="${x.ing}"><td><label><input type="checkbox"> <b>${esc(T("i." + x.ing))}</b></label><br><span class="muted small">${name} ${flags}</span></td>
-        <td class="num">${fmtQty(x.ing, x.need)}${fmtPieces(x.ing, x.need) ? `<br><span class="pc">${esc(fmtPieces(x.ing, x.need))}</span>` : ""}</td><td class="num">${x.packs} × ${fmtEur(p.price_eur)}<br><span class="muted small">${esc(T("shop.pack"))} ${fmtQty(x.ing, p.pack_g)}${lasts(x)}</span></td><td class="num"><b>${fmtEur(x.cost)}</b></td></tr>`;
+        <td class="num">${fmtQty(x.ing, x.need)}${x.cooked ? `<br><span class="muted small">${esc(T("shop.dry", { n: fmtQty(x.ing, x.cooked) }))}</span>` : ""}${fmtPieces(x.ing, x.need) ? `<br><span class="pc">${esc(fmtPieces(x.ing, x.need))}</span>` : ""}</td><td class="num">${x.packs} × ${fmtEur(p.price_eur)}<br><span class="muted small">${esc(T("shop.pack"))} ${fmtQty(x.ing, p.pack_g)}${lasts(x)}</span></td><td class="num"><b>${fmtEur(x.cost)}</b></td></tr>`;
     };
     const body = aisles.map((a) => {
       const list = buy.filter((x) => DATA.ingredients[x.ing].aisle === a);
@@ -505,6 +507,7 @@
   function render() {
     document.documentElement.lang = state.lang;
     document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+    document.documentElement.dataset.season = state.season;   // picks the dark-mode palette
     header();
     const page = document.body.dataset.page;
     const fn = { home: pageHome, plan: pagePlan, recipes: pageRecipes, recipe: pageRecipe, batch: pageBatch, shopping: pageShopping }[page];
