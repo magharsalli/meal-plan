@@ -123,3 +123,19 @@ td.swapped{background:rgba(230,126,34,.08)}
 .substeps{margin:6px 0 0;padding-inline-start:48px;font-size:.92rem}
 .substeps li{margin:.2em 0}
 .guide .substeps li{background:none;border:none;padding:0;margin:.2em 0;list-style:decimal}
+
+/* ingredient switches */
+.isw{display:inline-block;position:relative;margin-inline-start:6px}
+.isw summary{list-style:none;cursor:pointer;display:inline-block;padding:0 7px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--accent);font-size:.85rem;line-height:1.5}
+.isw summary::-webkit-details-marker{display:none}
+.isw[open] summary{background:var(--btn);color:#fff;border-color:var(--btn)}
+.iswpop{position:absolute;z-index:20;inset-inline-start:0;top:1.9em;min-width:230px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:.9rem;font-weight:400}
+.iswpop fieldset{border:none;margin:0 0 6px;padding:0}
+.iswpop legend{font-weight:700;font-size:.8rem;color:var(--muted);padding:0}
+.iswpop label{display:block;padding:3px 0;cursor:pointer}
+.iswpop a{font-size:.85rem}
+.iswopt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer}
+.iswopt.on{border-color:var(--btn)}
+.iswopt input{margin-top:4px;accent-color:var(--btn)}
+.dc{font-size:.85rem;font-weight:600}
+.dc.save{color:var(--ok)} .dc.more{color:#d9534f}

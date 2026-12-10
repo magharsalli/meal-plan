@@ -20,12 +20,15 @@ ING = {
     "fromage_blanc": ("dairy", 46, 7.5, 4, 0.2, 0, "Fromage blanc 0%"),
     "egg": ("dairy", 140, 12.5, 0.5, 10, 0, "Eggs"),
     "cottage": ("dairy", 100, 11, 3, 4.5, 0, "Cottage cheese"),
+    "ricotta": ("dairy", 140, 9.5, 3, 10, 0, "Ricotta"),
+    "skyr": ("dairy", 60, 10, 4, 0.2, 0, "Skyr 0%"),
+    "apple": ("produce", 52, 0.3, 12, 0.2, 2.4, "Apples"),
     "grana": ("dairy", 390, 33, 0, 28, 0, "Grated Grana Padano"),
     "emmental": ("dairy", 380, 28, 0, 30, 0, "Grated emmental"),
     "tofu": ("protein", 125, 13, 1.5, 7.5, 1, "Firm tofu"),
     "tvp": ("protein", 340, 50, 15, 1.5, 17, "Textured soy protein (TVP), dry"),
     "lentil": ("protein", 340, 24, 46, 1.5, 12, "Green lentils, dry"),
-    "chickpea": ("protein", 130, 7.5, 17, 2.5, 7, "Chickpeas, canned (drained)"),
+    "chickpea": ("protein", 130, 7.5, 17, 2.5, 7, "Chickpeas, cooked"),
     "oats": ("grains", 370, 13, 58, 7, 10, "Rolled oats"),
     "bulgur": ("grains", 350, 12, 64, 1.5, 10, "Bulgur, dry"),
     "pasta": ("grains", 350, 13, 62, 2.5, 8, "Wholewheat pasta, dry"),
@@ -702,18 +705,36 @@ GUIDE = {}
 
 
 def guide(season, steps):
-    out = []
-    for i, st in enumerate(steps):
+    """Steps are tuples (clock, text, recipes, superu_text) or dicts with an explicit 'key'
+    (explicit keys keep existing translation keys stable when steps are inserted)."""
+    out, n = [], 0
+    for st in steps:
+        if isinstance(st, dict):
+            key = f"g.{st['key']}"
+            g = {"clock": st["clock"], "text": t(key, st["text"]), "recipes": st.get("recipes", [])}
+            if st.get("requires"):
+                g["requires"] = st["requires"]
+            out.append(g)
+            continue
+        n += 1
         clock, text = st[0], st[1]
-        g = {"clock": clock, "text": t(f"g.{season}.{i+1}", text), "recipes": list(st[2]) if len(st) > 2 else []}
+        g = {"clock": clock, "text": t(f"g.{season}.{n}", text), "recipes": list(st[2]) if len(st) > 2 else []}
         if len(st) > 3 and st[3]:
-            g["text_superu"] = t(f"g.{season}.{i+1}.su", st[3])
+            g["text_superu"] = t(f"g.{season}.{n}.su", st[3])
         out.append(g)
     GUIDE[season] = out
 
 
+CHICK_SOAK = {"key": "chick.soak", "clock": "-12 h", "requires": "chickpea:dry",
+              "text": "Saturday evening: soak {chickpeas} of dry chickpeas in 3 times their volume of cold water."}
+CHICK_COOK = {"key": "chick.cook", "clock": "0:02", "requires": "chickpea:dry",
+              "text": "Drain the chickpeas, cover with fresh water (no salt) and pressure-cook 25 min, or simmer 1 h 30 until tender. Drain, keep in boxes: fridge for Sunday-Wednesday, freezer for Thursday-Saturday. They give {cooked} cooked."}
+
+
 guide("winter", [
+    CHICK_SOAK,
     ("0:00", "Get out: 2 pots, 1 small saucepan, 1 large frying pan, 1 baking tray, 1 small oven dish, boxes and freezer bags with labels. Heat the oven to 220 °C and boil a full kettle."),
+    CHICK_COOK,
     ("0:05", "Pour boiling stock over the TVP and leave it to soak.", ["tvp_mince"],
      "Start the lentils for the mince and the markat: one pot, plenty of water, 20 min."),
     ("0:08", "Peel and dice the butternut (all of it: some goes on the tray, some in the couscous broth). Toss the tray part with the frozen cauliflower, harissa and cumin. Roast 30 min.", ["roast_veg", "couscous_broth"]),
@@ -734,7 +755,9 @@ guide("winter", [
     ("1:30", "Fridge: everything eaten Sunday to Wednesday. Freezer: everything for Thursday to Saturday (see the table below). The night before, move the next day's box from freezer to fridge."),
 ])
 guide("summer", [
+    CHICK_SOAK,
     ("0:00", "Get out: 2 pots, 1 large frying pan, 1 baking tray, 2 oven dishes, boxes and freezer bags with labels. Turn the oven grill to 250 °C and boil a full kettle."),
+    CHICK_COOK,
     ("0:05", "Mechouia: peppers, tomatoes, onion and garlic under the grill 25 min, turn once.", ["mechouia"]),
     ("0:07", "Pour boiling stock over the TVP for the mince, and boiling water over the TVP + bulgur for the stuffed peppers.", ["tvp_mince", "felfel_mahchi"],
      "Lentils for the mince and the stuffed peppers: one pot, plenty of water, 20 min. Bulgur for the peppers: soak in boiling water."),
@@ -803,6 +826,7 @@ UI = {
     "home.disclaimer": "Nutrition values are estimates from standard food tables. This is not medical advice.",
     "footer.prices": "Prices scraped once from coursesu.com on {date}; they will drift.",
     "batch.cupboard": "Cupboard (dry mix)",
+    "shop.dry": "dry weight (≈ {n} once cooked)",
     "batch.midweek": "Doesn't keep that long and doesn't freeze: make this portion on Wednesday evening (3 min).",
     "legend.batch": "from the Sunday batch (fridge)",
     "legend.freezer": "from the freezer: move it to the fridge the night before",
@@ -854,6 +878,7 @@ PIECES = {
     "apricot": (40, ("apricot", "apricots"), ("abricot", "abricots"), ("hab", "مشمش")),
     "watermelon": (250, ("slice of watermelon", "slices of watermelon"), ("tranche de pastèque", "tranches de pastèque"), ("shariha", "دلاع")),
     "butternut": (1200, ("butternut squash", "butternut squashes"), ("courge butternut", "courges butternut"), ("hab", "قرع")),
+    "apple": (150, ("apple", "apples"), ("pomme", "pommes"), ("hab", "تفاح")),
     "turnip": (150, ("turnip", "turnips"), ("navet", "navets"), ("hab", "لفت")),
     "strawberry_frozen": (12, ("strawberry", "strawberries"), ("fraise", "fraises"), ("hab", "فراولة")),
 }
@@ -870,7 +895,91 @@ for k, (g, en, fr, ar) in PIECES.items():
         EXTRA["ar"][f"pc.{k}.{form}"] = f"{word} {ar[1]}"
 
 EXTRA["fr"]["src.superu"] = "Supermarché uniquement"
+EXTRA["fr"]["g.chick.soak"] = "Samedi soir : faites tremper {chickpeas} de pois chiches secs dans 3 fois leur volume d'eau froide."
+EXTRA["ar"]["g.chick.soak"] = "مساء السبت: انقع {chickpeas} من الحمص الجاف في ثلاثة أضعاف حجمه من الماء البارد."
+EXTRA["fr"]["g.chick.cook"] = "Égouttez les pois chiches, couvrez d'eau fraîche (sans sel) et faites cuire 25 min à l'autocuiseur, ou 1 h 30 à petit feu jusqu'à ce qu'ils soient tendres. Égouttez et mettez en boîtes : réfrigérateur pour dimanche-mercredi, congélateur pour jeudi-samedi. Cela donne {cooked} de pois chiches cuits."
+EXTRA["ar"]["g.chick.cook"] = "صفّ الحمص وغطّه بماء جديد (بدون ملح) واطبخه 25 دقيقة في طنجرة الضغط، أو ساعة ونصف على نار هادئة حتى ينضج. صفّه ووزّعه في علب: الثلاجة من الأحد إلى الأربعاء، والمجمّد من الخميس إلى السبت. ستحصل على {cooked} من الحمص المطبوخ."
+EXTRA["fr"]["shop.dry"] = "poids sec (≈ {n} une fois cuits)"
+EXTRA["ar"]["shop.dry"] = "الوزن الجاف (≈ {n} بعد الطبخ)"
 EXTRA["ar"]["src.superu"] = "السوبرماركت فقط"
+
+
+# ---------------------------------------------------------------- ingredient switches ("My ingredients")
+# One switch per ingredient. Option kinds: original (first), "to" = replace by another ingredient
+# (factor f on the quantity), "variant" = same ingredient, different product (e.g. dry vs canned).
+ISW = [
+    {"ing": "chickpea", "options": [
+        {"id": "dry", "variant": "dry", "name": "Dry, cooked on batch day", "note": "Soak on Saturday evening, 25 min in the pressure cooker on Sunday. Cheapest."},
+        {"id": "canned", "variant": "canned", "name": "Canned", "note": "No soaking or cooking; just rinse."}]},
+    {"ing": "tomato_pulp", "options": [
+        {"id": "diced", "variant": "", "name": "Canned diced tomatoes", "note": "Keeps some texture in sauces."},
+        {"id": "puree", "variant": "puree", "name": "Tomato purée (carton)", "note": "Smoother sauces, about half the price."}]},
+    {"ing": "parsley", "options": [
+        {"id": "fresh", "variant": "", "name": "Fresh bunch", "note": "Cheapest per gram, but keeps about a week."},
+        {"id": "frozen", "variant": "frozen", "name": "Frozen chopped", "note": "No waste, keeps for months; more expensive per gram."}]},
+    {"ing": "cottage", "options": [{"id": "cottage"}, {"id": "ricotta", "to": "ricotta", "f": 1},
+                                   {"id": "fromage_blanc", "to": "fromage_blanc", "f": 1}]},
+    {"ing": "strawberry_frozen", "options": [{"id": "strawberry_frozen"}, {"id": "clementine", "to": "clementine", "f": 1},
+                                             {"id": "apple", "to": "apple", "f": 1}]},
+    {"ing": "fennel", "options": [{"id": "fennel"}, {"id": "carrot", "to": "carrot", "f": 1},
+                                  {"id": "cabbage", "to": "cabbage", "f": 1}]},
+    {"ing": "radish", "options": [{"id": "radish"}, {"id": "celery", "to": "celery", "f": 1},
+                                  {"id": "pepper", "to": "pepper", "f": 1}]},
+    {"ing": "fromage_blanc", "options": [{"id": "fromage_blanc"},
+        {"id": "skyr", "to": "skyr", "f": 0.75, "note": "Three quarters of the quantity gives the same protein; thicker."}]},
+]
+ISW_FR = {"chickpea.dry": ("Secs, cuits le jour du batch", "Trempage le samedi soir, 25 min à l'autocuiseur le dimanche. Le moins cher."),
+          "chickpea.canned": ("En conserve", "Ni trempage ni cuisson : il suffit de rincer."),
+          "tomato_pulp.diced": ("Tomates en dés en conserve", "Garde un peu de texture dans les sauces."),
+          "tomato_pulp.puree": ("Purée de tomates (brique)", "Sauces plus lisses, environ moitié prix."),
+          "parsley.fresh": ("Botte fraîche", "Le moins cher au gramme, mais se garde environ une semaine."),
+          "parsley.frozen": ("Surgelé haché", "Aucun gaspillage, se garde des mois ; plus cher au gramme."),
+          "fromage_blanc.skyr": (None, "Les trois quarts de la quantité donnent autant de protéines ; plus épais.")}
+ISW_AR = {"chickpea.dry": ("جاف، يُطبخ يوم التحضير", "انقعه مساء السبت، و25 دقيقة في طنجرة الضغط يوم الأحد. الأرخص."),
+          "chickpea.canned": ("معلّب", "بلا نقع ولا طبخ: يكفي شطفه."),
+          "tomato_pulp.diced": ("طماطم مقطّعة معلّبة", "تحافظ على بعض القوام في الصلصات."),
+          "tomato_pulp.puree": ("طماطم مهروسة (علبة كرتون)", "صلصات أنعم، بنحو نصف السعر."),
+          "parsley.fresh": ("حزمة طازجة", "الأرخص للغرام، لكنها تدوم نحو أسبوع."),
+          "parsley.frozen": ("مفروم مجمّد", "بلا هدر ويدوم أشهرًا؛ أغلى للغرام."),
+          "fromage_blanc.skyr": (None, "ثلاثة أرباع الكمية تعطي البروتين نفسه؛ أكثف قوامًا.")}
+for sw in ISW:
+    for o in sw["options"]:
+        k = f'{sw["ing"]}.{o["id"]}'
+        if o.get("name"):
+            o["name"] = t(f"isw.opt.{k}", o["name"])
+        if o.get("note"):
+            o["note"] = t(f"isw.note.{k}", o["note"])
+        if k in ISW_FR:
+            if ISW_FR[k][0]:
+                EXTRA["fr"][f"isw.opt.{k}"] = ISW_FR[k][0]; EXTRA["ar"][f"isw.opt.{k}"] = ISW_AR[k][0]
+            EXTRA["fr"][f"isw.note.{k}"] = ISW_FR[k][1]; EXTRA["ar"][f"isw.note.{k}"] = ISW_AR[k][1]
+ISW_UI = {
+    "nav.swaps": ("My ingredients", "Mes ingrédients", "مكوّناتي"),
+    "isw.title": ("My ingredients", "Mes ingrédients", "مكوّناتي"),
+    "isw.intro": ("Choose an alternative for any of these ingredients. Your choice applies everywhere: recipes, batch guide, shopping list, prices and nutrition, and is saved on this device. You can also switch from the ⇄ button next to an ingredient.",
+                  "Choisissez une alternative pour chacun de ces ingrédients. Votre choix s'applique partout : recettes, guide du batch, liste de courses, prix et valeurs nutritionnelles, et il est enregistré sur cet appareil. Vous pouvez aussi changer depuis le bouton ⇄ à côté d'un ingrédient.",
+                  "اختر بديلًا لأيّ من هذه المكوّنات. يُطبَّق اختيارك في كل مكان: الوصفات ودليل التحضير وقائمة المشتريات والأسعار والقيم الغذائية، ويُحفظ على هذا الجهاز. يمكنك أيضًا التبديل من زر ⇄ بجانب المكوّن."),
+    "isw.vs": ("Differences are per week, compared with your current choice ({season}, average over {n} weeks).",
+               "Les écarts sont par semaine, par rapport à votre choix actuel ({season}, moyenne sur {n} semaines).",
+               "الفروق أسبوعية، مقارنةً باختيارك الحالي ({season}، المعدّل على {n} أسابيع)."),
+    "isw.current": ("current", "actuel", "الحالي"),
+    "isw.same": ("same cost", "même coût", "التكلفة نفسها"),
+    "isw.week": ("/ week", "/ semaine", "/ أسبوع"),
+    "isw.day": ("/ day", "/ jour", "/ يوم"),
+    "isw.unused": ("Not used in this season's plan.", "Pas utilisé dans le menu de cette saison.", "غير مستعمل في قائمة هذا الموسم."),
+    "isw.reset": ("Back to defaults", "Revenir aux choix par défaut", "العودة إلى الاختيارات الافتراضية"),
+    "isw.switch": ("Switch ingredient", "Changer d'ingrédient", "تبديل المكوّن"),
+    "isw.compare": ("Compare prices and nutrition", "Comparer prix et nutrition", "قارن الأسعار والقيم الغذائية"),
+    "isw.changed": ("{n} ingredient(s) switched", "{n} ingrédient(s) changé(s)", "عدد المكوّنات المبدّلة: {n}"),
+    "i.ricotta": (None, "Ricotta", "ريكوتا"),
+    "i.skyr": (None, "Skyr 0 %", "سكير 0%"),
+    "i.apple": (None, "Pommes", "تفاح"),
+    "i.chickpea": (None, "Pois chiches cuits", "حمص مطبوخ"),
+}
+for k, (en, fr, ar) in ISW_UI.items():
+    if en:
+        t(k, en)
+    EXTRA["fr"][k] = fr; EXTRA["ar"][k] = ar
 
 # ---------------------------------------------------------------- write
 os.makedirs(os.path.join(ROOT, "data", "i18n"), exist_ok=True)
@@ -882,6 +991,7 @@ site = {
     "move": MOVE,
     "guide": GUIDE,
     "pieces": {k: [v[0], DIVIDE.get(k, [2, 3, 4])] for k, v in PIECES.items()},
+    "ingredient_switches": ISW,
 }
 json.dump(site, open(os.path.join(ROOT, "data", "site.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump(S, open(os.path.join(ROOT, "data", "i18n", "en.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

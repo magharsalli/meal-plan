@@ -38,6 +38,7 @@
     src: qs.get("src") || store.get("src2", "superu"),
     batch: store.get("batch", true),
     week: initialWeek(),
+    isw: store.get("isw", {}),      // ingredient switches: { ingredient: optionId }
   };
 
   let DATA, PRICES, STR = {}, STR_EN = {};
@@ -100,12 +101,41 @@
   };
 
   // Ingredient expansion (handles Super U substitution and base components)
+  // ------------------------------------------------------------------ ingredient switches
+  const iswSlot = (ing) => (DATA.ingredient_switches || []).find((x) => x.ing === ing);
+  function iswChoice(ing) {
+    const sl = iswSlot(ing); if (!sl) return null;
+    return sl.options.find((o) => o.id === state.isw[ing]) || sl.options[0];
+  }
+  function iswResolve(ing, g, out, depth) {
+    const o = depth < 3 && iswChoice(ing);
+    if (o && o.to) return iswResolve(o.to, g * (o.f || 1), out, depth + 1);
+    out[ing] = (out[ing] || 0) + g;
+  }
+  const iswOptName = (sl, o) => o.name ? T(o.name) : T("i." + (o.to || sl.ing));
+  // ingredient shown on screen -> switch slots that control it
+  function iswSlotsFor(shown) {
+    return (DATA.ingredient_switches || []).filter((sl) => { const m = {}; iswResolve(sl.ing, 1, m, 0); return m[shown] !== undefined; });
+  }
+  function iswButton(shown) {
+    const slots = iswSlotsFor(shown); if (!slots.length) return "";
+    const body = slots.map((sl) => `<fieldset><legend>${esc(T("i." + sl.ing))}</legend>${sl.options.map((o) =>
+      `<label><input type="radio" name="isw-${sl.ing}-${shown}" data-isw="${sl.ing}" value="${o.id}" ${iswChoice(sl.ing).id === o.id ? "checked" : ""}> ${esc(iswOptName(sl, o))}</label>`).join("")}</fieldset>`).join("");
+    return ` <details class="isw noprint"><summary title="${esc(T("isw.switch"))}" aria-label="${esc(T("isw.switch"))}">⇄</summary><div class="iswpop">${body}<a href="ingredients.html">${esc(T("isw.compare"))} →</a></div></details>`;
+  }
+  function bindIsw() {
+    document.querySelectorAll("input[data-isw]").forEach((el) => el.addEventListener("change", () => {
+      const sl = iswSlot(el.dataset.isw);
+      if (el.value === sl.options[0].id) delete state.isw[el.dataset.isw]; else state.isw[el.dataset.isw] = el.value;
+      store.set("isw", state.isw); render();
+    }));
+  }
   function ownIngredients(r) {
     const out = {};
     for (const [ing, g] of r.ingredients) {
       const subs = state.src === "superu" && DATA.subs_superu[ing];
-      if (subs) for (const [s, f] of subs) out[s] = (out[s] || 0) + g * f;
-      else out[ing] = (out[ing] || 0) + g;
+      if (subs) for (const [s, f] of subs) iswResolve(s, g * f, out, 0);
+      else iswResolve(ing, g, out, 0);
     }
     return out;
   }
@@ -188,7 +218,7 @@
   // ------------------------------------------------------------------ header / footer
   function header() {
     const page = document.body.dataset.page;
-    const nav = [["index.html", "home"], ["plan.html", "plan"], ["recipes.html", "recipes"], ["batch.html", "batch"], ["shopping.html", "shopping"]];
+    const nav = [["index.html", "home"], ["plan.html", "plan"], ["recipes.html", "recipes"], ["batch.html", "batch"], ["shopping.html", "shopping"], ["ingredients.html", "swaps"]];
     const btn = (group, val, label, extra) =>
       `<button type="button" class="tg ${state[group] === val ? "on" : ""}" data-set="${group}" data-val="${val}" aria-pressed="${state[group] === val}" ${extra || ""}>${label}</button>`;
     $("#hdr").innerHTML = `
@@ -304,7 +334,7 @@
   function ingList(map, mult) {
     const aisles = ["protein", "dairy", "grains", "produce", "frozen", "pantry", "spices"];
     const ids = Object.keys(map).sort((a, b) => aisles.indexOf(DATA.ingredients[a].aisle) - aisles.indexOf(DATA.ingredients[b].aisle));
-    return `<ul class="ings">${ids.map((i) => `<li><span class="q">${fmtQty(i, map[i] * (mult || 1))}</span> ${esc(T("i." + i))}${pcBadge(i, map[i] * (mult || 1))}</li>`).join("")}</ul>`;
+    return `<ul class="ings">${ids.map((i) => `<li><span class="q">${fmtQty(i, map[i] * (mult || 1))}</span> ${esc(T("i." + i))}${pcBadge(i, map[i] * (mult || 1))}${iswButton(i)}</li>`).join("")}</ul>`;
   }
   function pageRecipe() {
     const r = R(qs.get("id"));
@@ -370,7 +400,8 @@
         <span class="clock">${esc(clock)}</span> <span>${text}</span></label>${extra || ""}${chips ? `<div class="chips">${chips}</div>` : ""}</li>`;
     const chip = (id) => `<a class="chip" href="${link("recipe.html", { id })}">${esc(T(R(id).name))}</a>`;
     // steps of the fixed timeline whose components are no longer eaten this week are hidden
-    const fixed = DATA.guide[s].map((g, i) => ({ g, i })).filter(({ g }) => !g.recipes.length || g.recipes.some(used));
+    const reqOk = (g) => { if (!g.requires) return true; const [ing, id] = g.requires.split(":"); const o = iswChoice(ing); return o && o.id === id; };
+    const fixed = DATA.guide[s].map((g, i) => ({ g, i })).filter(({ g }) => reqOk(g) && (!g.recipes.length || g.recipes.some(used)));
     const html = fixed.map(({ g, i }) => {
       const txt = (state.src === "superu" && g.text_superu) ? g.text_superu : g.text;
       const ck = (weeklyNeed(s, state.week).chickpea || 0), yf = (productFor("chickpea") || {}).yield_factor || 1;
@@ -416,7 +447,9 @@
     const list = PRICES.products.filter((p) => p.ingredient === ing);
     if (!list.length) return null;
     if (ing === "tofu" || ing === "tvp") return list.find((p) => p.source === state.src) || list[0];
-    return list.find((p) => p.source === "superu") || list[0];
+    const o = iswChoice(ing), v = (o && o.variant) || "";
+    const su = list.filter((p) => p.source === "superu");
+    return su.find((p) => (p.variant || "") === v) || su.find((p) => !p.variant) || su[0] || list[0];
   }
   function weeklyNeed(season, week) {
     const map = {};
@@ -466,7 +499,7 @@
       const p = x.product;
       const flags = [p.estimated ? `<span class="flag">${esc(T("shop.estimated"))}</span>` : "", p.source !== "superu" ? `<span class="flag alt">${esc(T("shop.other_shop"))}</span>` : ""].join(" ");
       const name = p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name);
-      return `<tr data-ing="${x.ing}"><td><label><input type="checkbox"> <b>${esc(T("i." + x.ing))}</b></label><br><span class="muted small">${name} ${flags}</span></td>
+      return `<tr data-ing="${x.ing}"><td><label><input type="checkbox"> <b>${esc(T("i." + x.ing))}</b></label>${iswButton(x.ing)}<br><span class="muted small">${name} ${flags}</span></td>
         <td class="num">${fmtQty(x.ing, x.need)}${x.cooked ? `<br><span class="muted small">${esc(T("shop.dry", { n: fmtQty(x.ing, x.cooked) }))}</span>` : ""}${fmtPieces(x.ing, x.need) ? `<br><span class="pc">${esc(fmtPieces(x.ing, x.need))}</span>` : ""}</td><td class="num">${x.packs} × ${fmtEur(p.price_eur)}<br><span class="muted small">${esc(T("shop.pack"))} ${fmtQty(x.ing, p.pack_g)}${lasts(x)}</span></td><td class="num"><b>${fmtEur(x.cost)}</b></td></tr>`;
     };
     const body = aisles.map((a) => {
@@ -498,6 +531,43 @@
       ${stock.length ? `<h2>${esc(T("shop.stock"))}</h2><p class="muted">${stock.map((x) => esc(T("i." + x.ing))).join(" · ")}</p>` : ""}`;
   }
 
+  // ------------------------------------------------------------------ "My ingredients" page
+  function avgCost(season) {
+    const weeks = simulate(season, cycleFor(state.week).start);
+    return weeks.reduce((a, it) => a + it.reduce((b, x) => b + x.cost, 0), 0) / CYCLE_WEEKS;
+  }
+  function withChoice(ing, id, fn) {
+    const saved = state.isw[ing]; state.isw[ing] = id;
+    try { return fn(); } finally { if (saved === undefined) delete state.isw[ing]; else state.isw[ing] = saved; }
+  }
+  function pageSwaps() {
+    const s = state.season, base = avgCost(s), baseN = weekAverage(s);
+    const sign = (v, f) => (v > 0 ? "+" : v < 0 ? "−" : "") + f(Math.abs(v));
+    const cards = (DATA.ingredient_switches || []).map((sl) => {
+      const used = withChoice(sl.ing, sl.options[0].id, () => { const m = weeklyNeed(s, state.week); const r = {}; iswResolve(sl.ing, 1, r, 0); return Object.keys(r).some((k) => m[k]); });
+      const cur = iswChoice(sl.ing).id;
+      const opts = sl.options.map((o) => {
+        let delta = "";
+        if (used) {
+          const c = withChoice(sl.ing, o.id, () => avgCost(s)), n = withChoice(sl.ing, o.id, () => weekAverage(s));
+          const dc = c - base, dp = n.p - baseN.p, dk = n.kcal - baseN.kcal;
+          delta = o.id === cur ? `<span class="pill">${esc(T("isw.current"))}</span>` :
+            `<span class="dc ${dc < -0.05 ? "save" : dc > 0.05 ? "more" : ""}">${Math.abs(dc) < 0.05 ? esc(T("isw.same")) : sign(dc, fmtEur) + " " + esc(T("isw.week"))}</span>` +
+            (Math.abs(dp) >= 0.5 || Math.abs(dk) >= 5 ? ` <span class="muted small">${[Math.abs(dk) >= 5 ? sign(dk, (v) => fmtN(v)) + " " + esc(T("n.kcal")) : "", Math.abs(dp) >= 0.5 ? sign(dp, (v) => fmtN(v, 1)) + " g " + esc(T("n.protein")) : ""].filter(Boolean).join(", ")} ${esc(T("isw.day"))}</span>` : "");
+        }
+        return `<label class="iswopt ${o.id === cur ? "on" : ""}"><input type="radio" name="sw-${sl.ing}" data-isw="${sl.ing}" value="${o.id}" ${o.id === cur ? "checked" : ""}>
+          <span><b>${esc(iswOptName(sl, o))}</b>${o.id === sl.options[0].id ? "" : ""} ${delta}${o.note ? `<br><span class="muted small">${esc(T(o.note))}</span>` : ""}</span></label>`;
+      }).join("");
+      return `<div class="card" id="isw-${sl.ing}"><h2>${esc(T("i." + sl.ing))}</h2>${used ? "" : `<p class="muted small">${esc(T("isw.unused"))}</p>`}${opts}</div>`;
+    }).join("");
+    const n = Object.keys(state.isw).length;
+    setTimeout(() => { const b = $("#iswReset"); if (b) b.addEventListener("click", () => { state.isw = {}; store.set("isw", {}); render(); }); });
+    return `<h1>${esc(T("isw.title"))} ${s === "winter" ? "❄️" : "☀️"}</h1><p>${esc(T("isw.intro"))}</p>
+      <p class="muted">${esc(T("isw.vs", { season: T("season." + s), n: CYCLE_WEEKS }))}</p>
+      ${n ? `<p><button type="button" class="tg" id="iswReset">↩ ${esc(T("isw.reset"))}</button> <span class="muted">${esc(T("isw.changed", { n }))}</span></p>` : ""}
+      <div class="cards">${cards}</div>`;
+  }
+
   // ------------------------------------------------------------------ boot
   async function getJSON(u) { const r = await fetch(u, { cache: "no-cache" }); if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }
   async function loadLang() {
@@ -510,8 +580,9 @@
     document.documentElement.dataset.season = state.season;   // picks the dark-mode palette
     header();
     const page = document.body.dataset.page;
-    const fn = { home: pageHome, plan: pagePlan, recipes: pageRecipes, recipe: pageRecipe, batch: pageBatch, shopping: pageShopping }[page];
+    const fn = { home: pageHome, plan: pagePlan, recipes: pageRecipes, recipe: pageRecipe, batch: pageBatch, shopping: pageShopping, swaps: pageSwaps }[page];
     $("#main").innerHTML = fn();
+    bindIsw();
     const h1 = $("#main h1");
     document.title = (h1 ? h1.textContent + " · " : "") + T("site.title");
     footer();

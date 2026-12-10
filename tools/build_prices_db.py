@@ -34,12 +34,11 @@ def num(s):
 # ingredient: (super U item id or name regex, grams per unit, shelf weeks)
 SUPERU = {
     "fromage_blanc": ("3746245", 1000, 2),
-    "egg": (r"^U Oeufs Plein Air Bleu Blanc Coeur - Boîte de 12", 660, 4),
+    "egg": ("1950155", 825, 4),          # organic: BIO_U plein air BBC, box of 15
     "cottage": (r"Cottage cheese nature DANONE", 360, 2),
     "grana": (r"^U Fromage râpé italien Grana", 100, 8),
     "emmental": (r"Emmental râpé pasteurisé 30%MG PRIX MINI", 200, 4),
     "lentil": (r"^BIO_U Lentilles vertes", 500, None),
-    "chickpea": ("2389797", 530, None),
     "oats": (r"^BIO_U Flocons d'avoine", 500, None),
     "bulgur": (r"^BIO_U Boulgour", 500, None),
     "pasta": (r"^U Pâtes Torsades au blé complet", 500, None),
@@ -121,11 +120,30 @@ OTHER = [
          price=10.95, pack_g=1000, shelf_weeks=None, note="Not sold at Super U"),
 ]
 
+# Ingredient-switch variants (the site's "My ingredients" page picks one per ingredient).
+# ingredient, variant, super U id, grams per unit, shelf weeks, yield (cooked g per bought g)
+VARIANTS = [
+    ("chickpea", "dry", "5924331", 500, None, 2.2),
+    ("chickpea", "canned", "2389797", 530, None, 1),
+    ("tomato_pulp", "puree", "2015373", 500, None, 1),
+    ("parsley", "frozen", "5203672", 50, None, 1),
+    ("ricotta", "", "5548326", 250, 2, 1),
+    ("apple", "", "1837378", 150, 3, 1),
+    ("skyr", "", "6554754", 850, 2, 1),
+]
+YIELD = {}
+
 rows = []
 for ing, (key, pack_g, shelf) in SUPERU.items():
     r = byid[key] if key in byid else find(key)
     rows.append(dict(ingredient=ing, source="superu", estimated=0, name=r["name"].strip(), url=r["url"],
-                     price=num(r["price"]), pack_g=pack_g, shelf_weeks=shelf, note=r["unit"]))
+                     price=num(r["price"]), pack_g=pack_g, shelf_weeks=shelf, note=r["unit"],
+                     yield_factor=YIELD.get(ing, 1), variant=""))
+for ing, variant, key, pack_g, shelf, yf in VARIANTS:
+    r = byid[key]
+    rows.append(dict(ingredient=ing, source="superu", estimated=0, name=r["name"].strip(), url=r["url"],
+                     price=num(r["price"]), pack_g=pack_g, shelf_weeks=shelf, note=r["unit"],
+                     yield_factor=yf, variant=variant))
 for ing, name, price, pack_g, shelf in ESTIMATES:
     rows.append(dict(ingredient=ing, source="superu", estimated=1, name=name, url=None, price=price,
                      pack_g=pack_g, shelf_weeks=shelf, note="summer price estimate"))
@@ -140,11 +158,12 @@ if os.path.exists(db):
 con = sqlite3.connect(db)
 con.execute("""create table products(
   ingredient text, source text, estimated int, name text, url text,
-  price_eur real, pack_g real, shelf_weeks int, note text, scraped_at text)""")
+  price_eur real, pack_g real, shelf_weeks int, note text, scraped_at text,
+  yield_factor real default 1, variant text default '')""")
 for r in rows:
-    con.execute("insert into products values(?,?,?,?,?,?,?,?,?,?)",
+    con.execute("insert into products values(?,?,?,?,?,?,?,?,?,?,?,?)",
                 (r["ingredient"], r["source"], r["estimated"], r["name"], r["url"], r["price"],
-                 r["pack_g"], r["shelf_weeks"], r["note"], SCRAPED))
+                 r["pack_g"], r["shelf_weeks"], r["note"], SCRAPED, r.get("yield_factor", 1), r.get("variant", "")))
 con.commit()
 cols = [d[0] for d in con.execute("select * from products").description]
 out = [dict(zip(cols, row)) for row in con.execute("select * from products")]

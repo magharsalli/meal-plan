@@ -24,6 +24,30 @@
    "f": 4.5,
    "fib": 0
   },
+  "ricotta": {
+   "aisle": "dairy",
+   "kcal": 140,
+   "p": 9.5,
+   "c": 3,
+   "f": 10,
+   "fib": 0
+  },
+  "skyr": {
+   "aisle": "dairy",
+   "kcal": 60,
+   "p": 10,
+   "c": 4,
+   "f": 0.2,
+   "fib": 0
+  },
+  "apple": {
+   "aisle": "produce",
+   "kcal": 52,
+   "p": 0.3,
+   "c": 12,
+   "f": 0.2,
+   "fib": 2.4
+  },
   "grana": {
    "aisle": "dairy",
    "kcal": 390,
@@ -4282,9 +4306,21 @@
  "guide": {
   "winter": [
    {
+    "clock": "-12 h",
+    "text": "g.chick.soak",
+    "recipes": [],
+    "requires": "chickpea:dry"
+   },
+   {
     "clock": "0:00",
     "text": "g.winter.1",
     "recipes": []
+   },
+   {
+    "clock": "0:02",
+    "text": "g.chick.cook",
+    "recipes": [],
+    "requires": "chickpea:dry"
    },
    {
     "clock": "0:05",
@@ -4397,9 +4433,21 @@
   ],
   "summer": [
    {
+    "clock": "-12 h",
+    "text": "g.chick.soak",
+    "recipes": [],
+    "requires": "chickpea:dry"
+   },
+   {
     "clock": "0:00",
     "text": "g.summer.1",
     "recipes": []
+   },
+   {
+    "clock": "0:02",
+    "text": "g.chick.cook",
+    "recipes": [],
+    "requires": "chickpea:dry"
    },
    {
     "clock": "0:05",
@@ -4659,6 +4707,14 @@
     8
    ]
   ],
+  "apple": [
+   150,
+   [
+    2,
+    3,
+    4
+   ]
+  ],
   "turnip": [
    150,
    [
@@ -4673,5 +4729,144 @@
     1
    ]
   ]
- }
+ },
+ "ingredient_switches": [
+  {
+   "ing": "chickpea",
+   "options": [
+    {
+     "id": "dry",
+     "variant": "dry",
+     "name": "isw.opt.chickpea.dry",
+     "note": "isw.note.chickpea.dry"
+    },
+    {
+     "id": "canned",
+     "variant": "canned",
+     "name": "isw.opt.chickpea.canned",
+     "note": "isw.note.chickpea.canned"
+    }
+   ]
+  },
+  {
+   "ing": "tomato_pulp",
+   "options": [
+    {
+     "id": "diced",
+     "variant": "",
+     "name": "isw.opt.tomato_pulp.diced",
+     "note": "isw.note.tomato_pulp.diced"
+    },
+    {
+     "id": "puree",
+     "variant": "puree",
+     "name": "isw.opt.tomato_pulp.puree",
+     "note": "isw.note.tomato_pulp.puree"
+    }
+   ]
+  },
+  {
+   "ing": "parsley",
+   "options": [
+    {
+     "id": "fresh",
+     "variant": "",
+     "name": "isw.opt.parsley.fresh",
+     "note": "isw.note.parsley.fresh"
+    },
+    {
+     "id": "frozen",
+     "variant": "frozen",
+     "name": "isw.opt.parsley.frozen",
+     "note": "isw.note.parsley.frozen"
+    }
+   ]
+  },
+  {
+   "ing": "cottage",
+   "options": [
+    {
+     "id": "cottage"
+    },
+    {
+     "id": "ricotta",
+     "to": "ricotta",
+     "f": 1
+    },
+    {
+     "id": "fromage_blanc",
+     "to": "fromage_blanc",
+     "f": 1
+    }
+   ]
+  },
+  {
+   "ing": "strawberry_frozen",
+   "options": [
+    {
+     "id": "strawberry_frozen"
+    },
+    {
+     "id": "clementine",
+     "to": "clementine",
+     "f": 1
+    },
+    {
+     "id": "apple",
+     "to": "apple",
+     "f": 1
+    }
+   ]
+  },
+  {
+   "ing": "fennel",
+   "options": [
+    {
+     "id": "fennel"
+    },
+    {
+     "id": "carrot",
+     "to": "carrot",
+     "f": 1
+    },
+    {
+     "id": "cabbage",
+     "to": "cabbage",
+     "f": 1
+    }
+   ]
+  },
+  {
+   "ing": "radish",
+   "options": [
+    {
+     "id": "radish"
+    },
+    {
+     "id": "celery",
+     "to": "celery",
+     "f": 1
+    },
+    {
+     "id": "pepper",
+     "to": "pepper",
+     "f": 1
+    }
+   ]
+  },
+  {
+   "ing": "fromage_blanc",
+   "options": [
+    {
+     "id": "fromage_blanc"
+    },
+    {
+     "id": "skyr",
+     "to": "skyr",
+     "f": 0.75,
+     "note": "isw.note.fromage_blanc.skyr"
+    }
+   ]
+  }
+ ]
 }
