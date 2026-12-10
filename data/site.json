@@ -2794,5 +2794,30 @@
     "recipes": []
    }
   ]
+ },
+ "pieces": {
+  "walnut": 4,
+  "carrot": 90,
+  "onion": 110,
+  "garlic": 4,
+  "lemon": 30,
+  "clementine": 70,
+  "orange": 150,
+  "pear": 170,
+  "fennel": 250,
+  "radish": 12,
+  "celery": 40,
+  "tomato": 120,
+  "pepper": 150,
+  "courgette": 250,
+  "aubergine": 350,
+  "cucumber": 300,
+  "cherry_tomato": 12,
+  "nectarine": 140,
+  "apricot": 40,
+  "watermelon": 250,
+  "butternut": 1200,
+  "turnip": 150,
+  "strawberry_frozen": 12
  }
 }

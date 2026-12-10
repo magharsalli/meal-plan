@@ -580,6 +580,44 @@ UI = {
 for k, v in UI.items():
     t(k, v)
 
+
+# ---------------------------------------------------------------- piece counts
+# ingredient: (average grams per piece, (en one, en other), (fr one, fr other), (ar unit, ar item))
+AR_UNITS = {"hab": ("حبة", "حبتا", "حبات", "حبة"), "fass": ("فص", "فصا", "فصوص", "فصًا"),
+            "ud": ("عود", "عودا", "أعواد", "عودًا"), "shariha": ("شريحة", "شريحتا", "شرائح", "شريحة")}
+PIECES = {
+    "walnut": (4, ("walnut", "walnuts"), ("noix", "noix"), ("hab", "جوز")),
+    "carrot": (90, ("carrot", "carrots"), ("carotte", "carottes"), ("hab", "جزر")),
+    "onion": (110, ("onion", "onions"), ("oignon", "oignons"), ("hab", "بصل")),
+    "garlic": (4, ("garlic clove", "garlic cloves"), ("gousse d'ail", "gousses d'ail"), ("fass", "ثوم")),
+    "lemon": (30, ("lemon (juice)", "lemons (juice)"), ("citron (jus)", "citrons (jus)"), ("hab", "ليمون (العصير)")),
+    "clementine": (70, ("clementine", "clementines"), ("clémentine", "clémentines"), ("hab", "كليمنتين")),
+    "orange": (150, ("orange", "oranges"), ("orange", "oranges"), ("hab", "برتقال")),
+    "pear": (170, ("pear", "pears"), ("poire", "poires"), ("hab", "إجاص")),
+    "fennel": (250, ("fennel bulb", "fennel bulbs"), ("bulbe de fenouil", "bulbes de fenouil"), ("hab", "بسباس")),
+    "radish": (12, ("radish", "radishes"), ("radis", "radis"), ("hab", "فجل")),
+    "celery": (40, ("celery stick", "celery sticks"), ("branche de céleri", "branches de céleri"), ("ud", "كرافس")),
+    "tomato": (120, ("tomato", "tomatoes"), ("tomate", "tomates"), ("hab", "طماطم")),
+    "pepper": (150, ("pepper", "peppers"), ("poivron", "poivrons"), ("hab", "فلفل")),
+    "courgette": (250, ("courgette", "courgettes"), ("courgette", "courgettes"), ("hab", "كوسة")),
+    "aubergine": (350, ("aubergine", "aubergines"), ("aubergine", "aubergines"), ("hab", "باذنجان")),
+    "cucumber": (300, ("cucumber", "cucumbers"), ("concombre", "concombres"), ("hab", "خيار")),
+    "cherry_tomato": (12, ("cherry tomato", "cherry tomatoes"), ("tomate cerise", "tomates cerises"), ("hab", "طماطم كرزية")),
+    "nectarine": (140, ("nectarine", "nectarines"), ("nectarine", "nectarines"), ("hab", "نكتارين")),
+    "apricot": (40, ("apricot", "apricots"), ("abricot", "abricots"), ("hab", "مشمش")),
+    "watermelon": (250, ("slice of watermelon", "slices of watermelon"), ("tranche de pastèque", "tranches de pastèque"), ("shariha", "دلاع")),
+    "butternut": (1200, ("butternut squash", "butternut squashes"), ("courge butternut", "courges butternut"), ("hab", "قرع")),
+    "turnip": (150, ("turnip", "turnips"), ("navet", "navets"), ("hab", "لفت")),
+    "strawberry_frozen": (12, ("strawberry", "strawberries"), ("fraise", "fraises"), ("hab", "فراولة")),
+}
+EXTRA = {"fr": {}, "ar": {}}
+for k, (g, en, fr, ar) in PIECES.items():
+    t(f"pc.{k}.one", en[0]); t(f"pc.{k}.other", en[1])
+    EXTRA["fr"][f"pc.{k}.one"] = fr[0]; EXTRA["fr"][f"pc.{k}.other"] = fr[1]
+    u = AR_UNITS[ar[0]]
+    for form, word in zip(("one", "two", "few", "many"), u):
+        EXTRA["ar"][f"pc.{k}.{form}"] = f"{word} {ar[1]}"
+
 # ---------------------------------------------------------------- write
 os.makedirs(os.path.join(ROOT, "data", "i18n"), exist_ok=True)
 site = {
@@ -589,7 +627,13 @@ site = {
     "plan": PLAN,
     "move": MOVE,
     "guide": GUIDE,
+    "pieces": {k: v[0] for k, v in PIECES.items()},
 }
 json.dump(site, open(os.path.join(ROOT, "data", "site.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump(S, open(os.path.join(ROOT, "data", "i18n", "en.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+for lang, extra in EXTRA.items():  # hand-written piece names merged into the translated files
+    p = os.path.join(ROOT, "data", "i18n", lang + ".json")
+    d = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    d.update(extra)
+    json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(R), "recipes,", len(S), "strings")

@@ -47,6 +47,28 @@
     if (g < 1) return fmtN(g, 1) + " g";
     return fmtN(Math.round(g)) + " g";
   }
+  // "≈ 2 walnuts" for fruit/veg/nuts when the count is small (¼ .. 12 pieces)
+  const FRAC = { 0.25: "¼", 0.33: "⅓", 0.5: "½", 0.67: "⅔", 0.75: "¾" };
+  const STEPS_LT1 = [0.25, 1 / 3, 0.5, 2 / 3, 0.75, 1];
+  function fmtPieces(ing, g) {
+    const w = DATA.pieces && DATA.pieces[ing];
+    if (!w) return "";
+    const raw = g / w;
+    if (raw < 0.2 || raw > 12.4) return "";
+    const n = raw < 1 ? STEPS_LT1.reduce((b, v) => Math.abs(v - raw) < Math.abs(b - raw) ? v : b, 0.25) : raw < 3 ? Math.round(raw * 2) / 2 : Math.round(raw);
+    const whole = Math.floor(n), frac = +(n - whole).toFixed(2);
+    const num = (whole ? fmtN(whole) : "") + (FRAC[frac] || "");
+    let txt;
+    if (state.lang === "ar") {
+      if (n === 2) txt = T("pc." + ing + ".two");
+      else txt = num + " " + T("pc." + ing + "." + (n < 2 ? "one" : n <= 10 ? "few" : "many"));
+    } else {
+      const one = state.lang === "fr" ? n < 2 : n <= 1;
+      txt = num + " " + T("pc." + ing + "." + (one ? "one" : "other"));
+    }
+    return "≈ " + txt;
+  }
+  const pcBadge = (ing, g) => { const p = fmtPieces(ing, g); return p ? ` <span class="pc">${esc(p)}</span>` : ""; };
   const R = (id) => DATA.recipes.find((r) => r.id === id);
   const inSeason = (r) => r.season === "both" || r.season === state.season;
   const link = (page, params) => {
@@ -201,7 +223,7 @@
   function ingList(map, mult) {
     const aisles = ["protein", "dairy", "grains", "produce", "frozen", "pantry", "spices"];
     const ids = Object.keys(map).sort((a, b) => aisles.indexOf(DATA.ingredients[a].aisle) - aisles.indexOf(DATA.ingredients[b].aisle));
-    return `<ul class="ings">${ids.map((i) => `<li><span class="q">${fmtQty(i, map[i] * (mult || 1))}</span> ${esc(T("i." + i))}</li>`).join("")}</ul>`;
+    return `<ul class="ings">${ids.map((i) => `<li><span class="q">${fmtQty(i, map[i] * (mult || 1))}</span> ${esc(T("i." + i))}${pcBadge(i, map[i] * (mult || 1))}</li>`).join("")}</ul>`;
   }
   function pageRecipe() {
     const r = R(qs.get("id"));
@@ -335,7 +357,7 @@
       const flags = [p.estimated ? `<span class="flag">${esc(T("shop.estimated"))}</span>` : "", p.source !== "superu" ? `<span class="flag alt">${esc(T("shop.other_shop"))}</span>` : ""].join(" ");
       const name = p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name);
       return `<tr><td><label><input type="checkbox"> <b>${esc(T("i." + x.ing))}</b></label><br><span class="muted small">${name} ${flags}</span></td>
-        <td class="num">${fmtQty(x.ing, x.need)}</td><td class="num">${x.packs} × ${fmtEur(p.price_eur)}<br><span class="muted small">${esc(T("shop.pack"))} ${fmtQty(x.ing, p.pack_g)}${lasts(x)}</span></td><td class="num"><b>${fmtEur(x.cost)}</b></td></tr>`;
+        <td class="num">${fmtQty(x.ing, x.need)}${fmtPieces(x.ing, x.need) ? `<br><span class="pc">${esc(fmtPieces(x.ing, x.need))}</span>` : ""}</td><td class="num">${x.packs} × ${fmtEur(p.price_eur)}<br><span class="muted small">${esc(T("shop.pack"))} ${fmtQty(x.ing, p.pack_g)}${lasts(x)}</span></td><td class="num"><b>${fmtEur(x.cost)}</b></td></tr>`;
     };
     const body = aisles.map((a) => {
       const list = buy.filter((x) => DATA.ingredients[x.ing].aisle === a);

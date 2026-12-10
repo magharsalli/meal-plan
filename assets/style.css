@@ -100,3 +100,4 @@ footer{max-width:1150px;margin:0 auto;padding:12px 16px 30px;color:var(--muted);
   .tablewrap{border:none}
   a{color:#000;text-decoration:none}
 }
+.pc{display:inline-block;font-size:.85rem;background:var(--chip);color:var(--accent);border-radius:999px;padding:0 8px;margin-inline-start:4px;white-space:nowrap}
