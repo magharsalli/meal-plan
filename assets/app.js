@@ -516,11 +516,11 @@
       const p = x.product;
       const flags = [p.estimated ? `<span class="flag">${esc(T("shop.estimated"))}</span>` : "", p.source !== "superu" ? `<span class="flag alt">${esc(T("shop.other_shop"))}</span>` : ""].join(" ");
       const name = p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name);
-      return `<tr data-ing="${x.ing}"><td><label><input type="checkbox"> <b>${esc(T("i." + x.ing))}</b></label>${iswButton(x.ing)}<br><span class="muted small">${name} ${flags}</span></td>
+      return `<tr data-ing="${x.ing}"><td><label><input type="checkbox"> <b>${esc(T("i." + x.ing))}</b></label>${iswButton(x.ing)}<br><span class="muted small">${name} ${flags}</span>${p.tip ? `<br><span class="tip small">❄️ ${esc(T(p.tip))}</span>` : ""}</td>
         <td class="num">${fmtQty(x.ing, x.need)}${x.cooked ? `<br><span class="muted small">${esc(T("shop.dry", { n: fmtQty(x.ing, x.cooked) }))}</span>` : ""}${fmtPieces(x.ing, x.need) ? `<br><span class="pc">${esc(fmtPieces(x.ing, x.need))}</span>` : ""}</td><td class="num">${x.packs} × ${fmtEur(p.price_eur)}<br><span class="muted small">${esc(T("shop.pack"))} ${fmtQty(x.ing, p.pack_g)}${lasts(x)}</span></td><td class="num"><b>${fmtEur(x.cost)}</b></td></tr>`;
     };
     // one section per shop (Super U first), aisles inside; subtotals only when there is more than one shop
-    const shops = ["superu", "asian", "online"].concat([...new Set(buy.map((x) => x.product.source))]).filter((v, i, arr) => arr.indexOf(v) === i)
+    const shops = ["superu", "bakery", "asian", "online"].concat([...new Set(buy.map((x) => x.product.source))]).filter((v, i, arr) => arr.indexOf(v) === i)
       .filter((sh) => buy.some((x) => x.product.source === sh));
     const body = shops.map((sh) => {
       const inShop = buy.filter((x) => x.product.source === sh);

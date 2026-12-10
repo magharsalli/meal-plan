@@ -4965,6 +4965,23 @@
  },
  "ingredient_switches": [
   {
+   "ing": "bread",
+   "options": [
+    {
+     "id": "supermarket",
+     "variant": "",
+     "name": "isw.opt.bread.supermarket",
+     "note": "isw.note.bread.supermarket"
+    },
+    {
+     "id": "bakery",
+     "variant": "bakery",
+     "name": "isw.opt.bread.bakery",
+     "note": "isw.note.bread.bakery"
+    }
+   ]
+  },
+  {
    "ing": "tofu",
    "options": [
     {

@@ -38,7 +38,7 @@ ING = {
     "bulgur": ("grains", 350, 12, 64, 1.5, 10, "Bulgur, dry"),
     "pasta": ("grains", 350, 13, 62, 2.5, 8, "Wholewheat pasta, dry"),
     "couscous": ("grains", 355, 12, 68, 1.8, 6, "Semi-wholewheat couscous, dry"),
-    "bread": ("grains", 250, 9, 42, 4, 6, "Wholegrain sandwich bread"),
+    "bread": ("grains", 250, 9, 42, 4, 6, "Wholegrain bread"),
     "brick": ("grains", 300, 8, 62, 1.5, 2, "Brick pastry sheets"),
     "tomato_pulp": ("pantry", 22, 1.1, 3.5, 0.2, 1.2, "Canned diced tomatoes"),
     "tomato_paste": ("pantry", 85, 4.5, 14, 0.4, 4, "Tomato paste"),
@@ -944,6 +944,9 @@ EXTRA["ar"]["src.superu"] = "السوبرماركت فقط"
 # One switch per ingredient. Option kinds: original (first), "to" = replace by another ingredient
 # (factor f on the quantity), "variant" = same ingredient, different product (e.g. dry vs canned).
 ISW = [
+    {"ing": "bread", "options": [
+        {"id": "supermarket", "variant": "", "name": "Super U wholegrain sandwich bread (frozen)", "note": "550 g bag: freeze it on arrival and toast slices straight from frozen. One bag lasts about 4-5 weeks."},
+        {"id": "bakery", "variant": "bakery", "name": "Wholegrain bread from the bakery", "note": "Buy a half loaf each week (keeps 3-4 days). Estimated price."}]},
     {"ing": "tofu", "options": [
         {"id": "superu", "variant": "", "name": "Super U (Bjorg 2 × 200 g)", "note": "Estimated price: it was out of stock at Super U Clichy on 10/12/2026."},
         {"id": "asian", "variant": "asian", "name": "Asian grocery (500 g block)", "note": "Cheaper, but a second shop."}]},
@@ -975,7 +978,9 @@ ISW = [
     {"ing": "fromage_blanc", "options": [{"id": "fromage_blanc"},
         {"id": "skyr", "to": "skyr", "f": 0.75, "note": "Three quarters of the quantity gives the same protein; thicker."}]},
 ]
-ISW_FR = {"cottage.tofu_cream": ("Crème de tofu (tofu ferme mixé avec un peu d'eau)", "Sans produit laitier ; à peu près autant de protéines que le cottage cheese. Le tofu vient du magasin choisi dans le choix « Tofu »."),
+ISW_FR = {"bread.supermarket": ("Pain de mie complet Super U (congelé)", "Sachet de 550 g : congelez-le dès l'achat et faites griller les tranches surgelées. Un sachet dure environ 4-5 semaines."),
+          "bread.bakery": ("Pain complet de boulangerie", "Un demi-pain chaque semaine (se garde 3-4 jours). Prix estimé."),
+          "cottage.tofu_cream": ("Crème de tofu (tofu ferme mixé avec un peu d'eau)", "Sans produit laitier ; à peu près autant de protéines que le cottage cheese. Le tofu vient du magasin choisi dans le choix « Tofu »."),
           "walnut.pepitas": (None, "Plus de protéines ; les noix apportent plus d'oméga-3 (ALA)."),
           "tofu.superu": ("Super U (Bjorg 2 × 200 g)", "Prix estimé : il était en rupture chez Super U Clichy le 10/12/2026."),
           "tofu.asian": ("Épicerie asiatique (bloc de 500 g)", "Moins cher, mais un deuxième magasin."),
@@ -988,7 +993,9 @@ ISW_FR = {"cottage.tofu_cream": ("Crème de tofu (tofu ferme mixé avec un peu d
           "parsley.fresh": ("Botte fraîche", "Le moins cher au gramme, mais se garde environ une semaine."),
           "parsley.frozen": ("Surgelé haché", "Aucun gaspillage, se garde des mois ; plus cher au gramme."),
           "fromage_blanc.skyr": (None, "Les trois quarts de la quantité donnent autant de protéines ; plus épais.")}
-ISW_AR = {"cottage.tofu_cream": ("كريمة التوفو (توفو صلب مخلوط مع قليل من الماء)", "بلا حليب؛ بروتين قريب من الكوتاج. يأتي التوفو من المحل المختار في خيار «التوفو»."),
+ISW_AR = {"bread.supermarket": ("خبز صندويتش كامل من Super U (مجمّد)", "كيس 550 غ: جمّده فور الشراء وحمّص الشرائح وهي مجمّدة. الكيس يكفي نحو 4-5 أسابيع."),
+          "bread.bakery": ("خبز كامل من المخبزة", "نصف خبزة كل أسبوع (تدوم 3-4 أيام). سعر تقديري."),
+          "cottage.tofu_cream": ("كريمة التوفو (توفو صلب مخلوط مع قليل من الماء)", "بلا حليب؛ بروتين قريب من الكوتاج. يأتي التوفو من المحل المختار في خيار «التوفو»."),
           "walnut.pepitas": (None, "بروتين أكثر؛ الجوز يعطي أوميغا-3 (ALA) أكثر."),
           "tofu.superu": ("Super U (Bjorg 2 × 200 غ)", "سعر تقديري: كان غير متوفر في Super U Clichy يوم 10/12/2026."),
           "tofu.asian": ("محل آسيوي (قطعة 500 غ)", "أرخص، لكنه محل ثانٍ."),
@@ -1022,6 +1029,9 @@ ISW_UI = {
     "shop.subtotal": ("Subtotal", "Sous-total", "المجموع الفرعي"),
     "plan.group_regular": ("Dishes of this plan", "Plats du menu", "أطباق البرنامج"),
     "plan.moved": ("Moved here", "Déplacé ici", "نُقل إلى هنا"),
+    "shop.tip.freeze": ("Freeze on arrival; toast slices straight from frozen.", "À congeler dès l'achat ; faites griller les tranches directement surgelées.", "جمّده فور الشراء؛ حمّص الشرائح مباشرة وهي مجمّدة."),
+    "shop.store.bakery": ("Bakery", "Boulangerie", "مخبزة"),
+    "i.bread": (None, "Pain complet", "خبز كامل"),
 
     "nav.swaps": ("My ingredients", "Mes ingrédients", "مكوّناتي"),
     "isw.title": ("My ingredients", "Mes ingrédients", "مكوّناتي"),

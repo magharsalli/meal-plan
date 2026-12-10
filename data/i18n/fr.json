@@ -12,7 +12,7 @@
  "i.bulgur": "Boulgour, sec",
  "i.pasta": "Pâtes complètes, sèches",
  "i.couscous": "Couscous semi-complet, sec",
- "i.bread": "Pain de mie complet",
+ "i.bread": "Pain complet",
  "i.brick": "Feuilles de brick",
  "i.tomato_pulp": "Tomates concassées en conserve",
  "i.tomato_paste": "Concentré de tomate",
@@ -763,5 +763,11 @@
  "i.vinegar": "Vinaigre de vin rouge",
  "i.mustard": "Moutarde de Dijon",
  "plan.group_regular": "Plats du menu",
- "plan.moved": "Déplacé ici"
+ "plan.moved": "Déplacé ici",
+ "isw.opt.bread.supermarket": "Pain de mie complet Super U (congelé)",
+ "isw.note.bread.supermarket": "Sachet de 550 g : congelez-le dès l'achat et faites griller les tranches surgelées. Un sachet dure environ 4-5 semaines.",
+ "isw.opt.bread.bakery": "Pain complet de boulangerie",
+ "isw.note.bread.bakery": "Un demi-pain chaque semaine (se garde 3-4 jours). Prix estimé.",
+ "shop.tip.freeze": "À congeler dès l'achat ; faites griller les tranches directement surgelées.",
+ "shop.store.bakery": "Boulangerie"
 }

@@ -43,7 +43,7 @@ SUPERU = {
     "bulgur": (r"^BIO_U Boulgour", 500, None),
     "pasta": (r"^U Pâtes Torsades au blé complet", 500, None),
     "couscous": (r"^BIO_U Couscous semi-complet", 500, None),
-    "bread": (r"^U Pain de mie sandwich complet  550g", 550, 2),
+    "bread": (r"^U Pain de mie sandwich complet  550g", 550, 8),     # frozen on arrival (see TIPS)
     "brick": (r"^U Feuilles de brick", 136, 4),
     "tomato_pulp": ("4861133", 1200, None),
     "tomato_paste": (r"^U Double concentré de tomates tube 150g", 150, None),
@@ -114,6 +114,10 @@ OTHER = [
          name="Pâte de soja nature (tofu) 2 pièces 500 g — Angkor Store",
          url="https://angkorepicerieasie.com/nouilles-riz-tofus-frais/2359-pate-de-soja-nature-2-p-37700",
          price=2.55, pack_g=500, shelf_weeks=2, note="Asian grocery"),
+    dict(ingredient="bread", source="bakery", variant="bakery", estimated=1,
+         name="Pain complet de boulangerie — demi-pain (~250 g)", url=None,
+         price=1.60, pack_g=250, shelf_weeks=1,
+         note="Estimated Paris bakery price (whole-grain half loaf); keeps 3-4 days"),
     dict(ingredient="tvp", source="online", estimated=0,
          name="Protéines de soja texturées fines bio 1 kg (Greenweez; similar at Asian/organic shops)",
          url="https://www.greenweez.com/produit/proteines-de-soja-fines-texturees-bio-1kg/2WEEZ0466",
@@ -137,13 +141,14 @@ VARIANTS = [
     ("mustard", "", "1993635", 370, None, 1),
 ]
 YIELD = {}
+TIPS = {"bread": "shop.tip.freeze"}   # i18n key shown on the shopping list row
 
 rows = []
 for ing, (key, pack_g, shelf) in SUPERU.items():
     r = byid[key] if key in byid else find(key)
     rows.append(dict(ingredient=ing, source="superu", estimated=0, name=r["name"].strip(), url=r["url"],
                      price=num(r["price"]), pack_g=pack_g, shelf_weeks=shelf, note=r["unit"],
-                     yield_factor=YIELD.get(ing, 1), variant=""))
+                     yield_factor=YIELD.get(ing, 1), variant="", tip=TIPS.get(ing)))
 for ing, variant, key, pack_g, shelf, yf in VARIANTS:
     r = byid[key]
     rows.append(dict(ingredient=ing, source="superu", estimated=0, name=r["name"].strip(), url=r["url"],
@@ -164,11 +169,11 @@ con = sqlite3.connect(db)
 con.execute("""create table products(
   ingredient text, source text, estimated int, name text, url text,
   price_eur real, pack_g real, shelf_weeks int, note text, scraped_at text,
-  yield_factor real default 1, variant text default '')""")
+  yield_factor real default 1, variant text default '', tip text)""")
 for r in rows:
-    con.execute("insert into products values(?,?,?,?,?,?,?,?,?,?,?,?)",
+    con.execute("insert into products values(?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (r["ingredient"], r["source"], r["estimated"], r["name"], r["url"], r["price"],
-                 r["pack_g"], r["shelf_weeks"], r["note"], SCRAPED, r.get("yield_factor", 1), r.get("variant", "")))
+                 r["pack_g"], r["shelf_weeks"], r["note"], SCRAPED, r.get("yield_factor", 1), r.get("variant", ""), r.get("tip")))
 con.commit()
 cols = [d[0] for d in con.execute("select * from products").description]
 out = [dict(zip(cols, row)) for row in con.execute("select * from products")]
