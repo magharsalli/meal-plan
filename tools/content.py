@@ -692,16 +692,16 @@ world("spinach_salad", "both", "Baby spinach salad with pepitas, radishes & shal
        "Pour over the vinaigrette, toss and top with the seeds."],
       reflux=("acidic",), base_time=5, meal_time=8, keeps=7, freezes=False,
       storage="Fridge 1 week in a closed jar.")
-world("quiche", "both", "Spinach quiche with a green salad",
-      "A light quiche on a crisp brick-pastry base: spinach, eggs and cottage cheese (or tofu cream), with baby spinach on the side.",
-      "Spinach quiche (batch)",
+world("quiche", "both", "Tajine malsouqa with spinach & a green salad",
+      "Tunisian tajine malsouqa: a spinach, egg and cottage cheese (or tofu cream) filling baked in crisp brick sheets, with baby spinach on the side.",
+      "Tajine malsouqa with spinach (batch)",
       [("brick", 25), ("egg", 82.5), ("cottage", 120), ("spinach_frozen", 150), ("onion", 30), ("emmental", 15),
        ("oil", 3), ("garlic", 2)],
       ["Heat the oven to 180 °C. Thaw the spinach (microwave 4 min) and squeeze out all the water.",
        "Soften the chopped onion and garlic in a little of the oil, 4 min.",
-       "Line an oiled tart dish with overlapping brick sheets, brushing them with the rest of the oil.",
+       "Line an oiled dish with overlapping brick sheets, letting them hang over the edges, and brush them with the rest of the oil.",
        "Beat the eggs with the cottage cheese (or tofu cream: firm tofu blended with a splash of water), salt, pepper and a pinch of nutmeg. Stir in spinach, onion and half the cheese.",
-       "Pour into the dish, top with the rest of the cheese and bake 30-35 min until set and golden. Cut into portions once cool."],
+       "Pour into the dish, sprinkle the rest of the cheese, fold the overhanging brick over the top and bake 30-35 min until set and golden. Cut into portions once cool."],
       [("baby_spinach", 60), ("oil", 4), ("fromage_blanc", 150), ("cinnamon", 0.3)],
       ["Reheat a slice 2 min in the microwave or 8 min in the oven (crisper).",
        "Dress the baby spinach with the oil and a pinch of salt (no vinegar at dinner if reflux).",
@@ -880,7 +880,7 @@ UI = {
     "batch.world_step": "Favourite dish of the week: {name} — {n} portion(s)",
     "batch.swaps": "Includes this week's favourite-dish swaps; steps for dishes you swapped out are hidden.",
     "shop.restart": "Restart the cycle this week",
-    "home.how.5": "Bored of a dish? On the meal plan, swap any meal for a favourite dish (mapo tofu, curry, dal, maffé, spinach quiche...). The batch guide and the shopping list update automatically.",
+    "home.how.5": "Bored of a dish? On the meal plan, swap any meal for a favourite dish (mapo tofu, curry, dal, maffé, tajine malsouqa...). The batch guide and the shopping list update automatically.",
     "home.reflux": "Acid reflux", "home.reflux.text": "Dinners are mild: no harissa or chilli, little tomato, garlic or citrus, low fat. Spicy dishes are eaten at lunch. Finish eating 3 hours before bed.",
 }
 for k, v in UI.items():
@@ -1136,6 +1136,11 @@ EXTRA["fr"].update({"world.swap": "Remplacer ce repas",
     "world.legend": "Le déjeuner et le dîner, chaque jour, peuvent être remplacés grâce au menu sous le plat : par un plat favori, ou par un autre plat du menu pour changer l'ordre (par exemple le couscous le lundi et l'ojja le samedi). Le choix est enregistré pour cette semaine, et le guide du batch cooking et la liste de courses suivent."})
 EXTRA["ar"].update({"world.swap": "استبدل هذه الوجبة",
     "world.legend": "يمكن استبدال الغداء والعشاء في أي يوم عبر القائمة تحتهما: بطبق مفضّل، أو بطبق آخر من البرنامج لتغيير الترتيب (مثلًا الكسكسي يوم الاثنين والعجة يوم السبت). يُحفظ الاختيار لذلك الأسبوع، ويتحدّث دليل الطبخ المسبق وقائمة التسوق تلقائيًا."})
+
+
+# tajine malsouqa rename
+EXTRA['fr'].update({"r.wb_quiche.name": "Tajine malsouqa aux épinards (batch)", "r.w_quiche.name": "Tajine malsouqa aux épinards et salade verte", "r.wb_quiche.desc": "Tajine malsouqa tunisien : une farce aux épinards, œufs et cottage cheese (ou crème de tofu) cuite dans des feuilles de brick croustillantes, avec des pousses d'épinard à côté.", "r.w_quiche.desc": "Tajine malsouqa tunisien : une farce aux épinards, œufs et cottage cheese (ou crème de tofu) cuite dans des feuilles de brick croustillantes, avec des pousses d'épinard à côté.", "r.wb_quiche.s3": "Tapissez un plat huilé de feuilles de brick qui se chevauchent en les laissant dépasser des bords, et badigeonnez-les avec le reste de l'huile.", "r.wb_quiche.s5": "Versez dans le plat, parsemez du reste de fromage, rabattez les feuilles de brick qui dépassent sur le dessus et enfournez 30-35 min jusqu'à ce que ce soit pris et doré. Coupez en portions une fois refroidi.", "home.how.5": "Lassé d'un plat ? Dans le menu, remplacez n'importe quel repas par un plat favori (mapo tofu, curry, dal, mafé, tajine malsouqa...). Le guide du batch et la liste de courses se mettent à jour automatiquement."})
+EXTRA['ar'].update({"r.wb_quiche.name": "طاجين ملسوقة بالسبانخ (تحضير مسبق)", "r.w_quiche.name": "طاجين ملسوقة بالسبانخ مع سلاطة خضراء", "r.wb_quiche.desc": "طاجين ملسوقة تونسي: حشوة من السبانخ والبيض وجبن الكوتاج (أو كريمة التوفو) مخبوزة في أوراق بريك مقرمشة، مع أوراق سبانخ صغيرة بجانبه.", "r.w_quiche.desc": "طاجين ملسوقة تونسي: حشوة من السبانخ والبيض وجبن الكوتاج (أو كريمة التوفو) مخبوزة في أوراق بريك مقرمشة، مع أوراق سبانخ صغيرة بجانبه.", "r.wb_quiche.s3": "افرش صحنًا مدهونًا بأوراق البريك متراكبة واتركها تتدلّى من الحواف، وادهنها ببقية الزيت.", "r.wb_quiche.s5": "اسكب الخليط في الصحن، ورشّ بقية الجبن، واطوِ أطراف البريك المتدلّية فوقه، واخبزه 30-35 دقيقة حتى يتماسك ويتحمّر. قطّعه حصصًا بعد أن يبرد.", "home.how.5": "مللت من طبق؟ في برنامج الوجبات، استبدل أي وجبة بطبق مفضّل (توفو مابو، كاري، دال، مافي، طاجين ملسوقة...). يتحدّث دليل الطبخ المسبق وقائمة التسوق تلقائيًا."})
 
 # ---------------------------------------------------------------- write
 os.makedirs(os.path.join(ROOT, "data", "i18n"), exist_ok=True)
