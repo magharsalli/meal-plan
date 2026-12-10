@@ -2796,28 +2796,174 @@
   ]
  },
  "pieces": {
-  "walnut": 4,
-  "carrot": 90,
-  "onion": 110,
-  "garlic": 4,
-  "lemon": 30,
-  "clementine": 70,
-  "orange": 150,
-  "pear": 170,
-  "fennel": 250,
-  "radish": 12,
-  "celery": 40,
-  "tomato": 120,
-  "pepper": 150,
-  "courgette": 250,
-  "aubergine": 350,
-  "cucumber": 300,
-  "cherry_tomato": 12,
-  "nectarine": 140,
-  "apricot": 40,
-  "watermelon": 250,
-  "butternut": 1200,
-  "turnip": 150,
-  "strawberry_frozen": 12
+  "walnut": [
+   4,
+   [
+    2
+   ]
+  ],
+  "carrot": [
+   90,
+   [
+    2,
+    3,
+    4
+   ]
+  ],
+  "onion": [
+   110,
+   [
+    2,
+    3,
+    4
+   ]
+  ],
+  "garlic": [
+   3.5,
+   [
+    2
+   ]
+  ],
+  "lemon": [
+   30,
+   [
+    2,
+    3,
+    4
+   ]
+  ],
+  "clementine": [
+   70,
+   [
+    2
+   ]
+  ],
+  "orange": [
+   150,
+   [
+    2,
+    3,
+    4
+   ]
+  ],
+  "pear": [
+   170,
+   [
+    2
+   ]
+  ],
+  "fennel": [
+   250,
+   [
+    2,
+    3,
+    4
+   ]
+  ],
+  "radish": [
+   12,
+   [
+    1
+   ]
+  ],
+  "celery": [
+   40,
+   [
+    2,
+    3,
+    4
+   ]
+  ],
+  "tomato": [
+   120,
+   [
+    2,
+    3,
+    4
+   ]
+  ],
+  "pepper": [
+   150,
+   [
+    2,
+    3,
+    4
+   ]
+  ],
+  "courgette": [
+   250,
+   [
+    2,
+    3,
+    4,
+    6
+   ]
+  ],
+  "aubergine": [
+   350,
+   [
+    2,
+    3,
+    4,
+    6
+   ]
+  ],
+  "cucumber": [
+   300,
+   [
+    2,
+    3,
+    4,
+    6
+   ]
+  ],
+  "cherry_tomato": [
+   12,
+   [
+    1
+   ]
+  ],
+  "nectarine": [
+   140,
+   [
+    2
+   ]
+  ],
+  "apricot": [
+   40,
+   [
+    2
+   ]
+  ],
+  "watermelon": [
+   250,
+   [
+    2
+   ]
+  ],
+  "butternut": [
+   1200,
+   [
+    2,
+    3,
+    4,
+    6,
+    8
+   ]
+  ],
+  "turnip": [
+   150,
+   [
+    2,
+    3,
+    4
+   ]
+  ],
+  "strawberry_frozen": [
+   12,
+   [
+    1
+   ]
+  ]
  }
 }

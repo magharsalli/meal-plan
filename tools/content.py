@@ -589,7 +589,7 @@ PIECES = {
     "walnut": (4, ("walnut", "walnuts"), ("noix", "noix"), ("hab", "جوز")),
     "carrot": (90, ("carrot", "carrots"), ("carotte", "carottes"), ("hab", "جزر")),
     "onion": (110, ("onion", "onions"), ("oignon", "oignons"), ("hab", "بصل")),
-    "garlic": (4, ("garlic clove", "garlic cloves"), ("gousse d'ail", "gousses d'ail"), ("fass", "ثوم")),
+    "garlic": (3.5, ("garlic clove", "garlic cloves"), ("gousse d'ail", "gousses d'ail"), ("fass", "ثوم")),
     "lemon": (30, ("lemon (juice)", "lemons (juice)"), ("citron (jus)", "citrons (jus)"), ("hab", "ليمون (العصير)")),
     "clementine": (70, ("clementine", "clementines"), ("clémentine", "clémentines"), ("hab", "كليمنتين")),
     "orange": (150, ("orange", "oranges"), ("orange", "oranges"), ("hab", "برتقال")),
@@ -610,6 +610,10 @@ PIECES = {
     "turnip": (150, ("turnip", "turnips"), ("navet", "navets"), ("hab", "لفت")),
     "strawberry_frozen": (12, ("strawberry", "strawberries"), ("fraise", "fraises"), ("hab", "فراولة")),
 }
+# how each item can sensibly be split (denominators); default halves/thirds/quarters
+DIVIDE = {"radish": [1], "cherry_tomato": [1], "strawberry_frozen": [1], "garlic": [2],
+          "walnut": [2], "clementine": [2], "apricot": [2], "nectarine": [2], "pear": [2], "watermelon": [2],
+          "butternut": [2, 3, 4, 6, 8], "cucumber": [2, 3, 4, 6], "courgette": [2, 3, 4, 6], "aubergine": [2, 3, 4, 6]}
 EXTRA = {"fr": {}, "ar": {}}
 for k, (g, en, fr, ar) in PIECES.items():
     t(f"pc.{k}.one", en[0]); t(f"pc.{k}.other", en[1])
@@ -627,7 +631,7 @@ site = {
     "plan": PLAN,
     "move": MOVE,
     "guide": GUIDE,
-    "pieces": {k: v[0] for k, v in PIECES.items()},
+    "pieces": {k: [v[0], DIVIDE.get(k, [2, 3, 4])] for k, v in PIECES.items()},
 }
 json.dump(site, open(os.path.join(ROOT, "data", "site.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump(S, open(os.path.join(ROOT, "data", "i18n", "en.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

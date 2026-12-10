@@ -47,17 +47,25 @@
     if (g < 1) return fmtN(g, 1) + " g";
     return fmtN(Math.round(g)) + " g";
   }
-  // "≈ 2 walnuts" for fruit/veg/nuts when the count is small (¼ .. 12 pieces)
-  const FRAC = { 0.25: "¼", 0.33: "⅓", 0.5: "½", 0.67: "⅔", 0.75: "¾" };
-  const STEPS_LT1 = [0.25, 1 / 3, 0.5, 2 / 3, 0.75, 1];
+  // "≈ 2 walnuts" / "⅓ cucumber" for fruit, veg and nuts when the count is small
+  const GLYPH = { "1/2": "½", "1/3": "⅓", "2/3": "⅔", "1/4": "¼", "3/4": "¾", "1/6": "⅙", "5/6": "⅚",
+    "1/8": "⅛", "3/8": "⅜", "5/8": "⅝", "7/8": "⅞" };
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
   function fmtPieces(ing, g) {
-    const w = DATA.pieces && DATA.pieces[ing];
-    if (!w) return "";
-    const raw = g / w;
-    if (raw < 0.2 || raw > 12.4) return "";
-    const n = raw < 1 ? STEPS_LT1.reduce((b, v) => Math.abs(v - raw) < Math.abs(b - raw) ? v : b, 0.25) : raw < 3 ? Math.round(raw * 2) / 2 : Math.round(raw);
-    const whole = Math.floor(n), frac = +(n - whole).toFixed(2);
-    const num = (whole ? fmtN(whole) : "") + (FRAC[frac] || "");
+    const def = DATA.pieces && DATA.pieces[ing];
+    if (!def) return "";
+    const [w, denoms] = def, raw = g / w;
+    if (raw > 12.4) return "";
+    // closest value k/d (d among the item's allowed splits); finer splits only below 3 pieces
+    let best = null;
+    for (const d of (raw < 3 ? denoms.concat([1]) : [1])) {
+      const k = Math.max(1, Math.round(raw * d)), v = k / d;
+      if (!best || Math.abs(v - raw) < Math.abs(best.v - raw) - 1e-9) best = { k, d, v };
+    }
+    if (Math.abs(best.v - raw) / raw > 0.25) return "";   // too approximate: grams only
+    const whole = Math.floor(best.k / best.d), rem = best.k % best.d, gd = gcd(rem, best.d);
+    const fr = rem ? (GLYPH[rem / gd + "/" + best.d / gd] || rem / gd + "/" + best.d / gd) : "";
+    const n = best.v, num = (whole ? fmtN(whole) : "") + fr;
     let txt;
     if (state.lang === "ar") {
       if (n === 2) txt = T("pc." + ing + ".two");
