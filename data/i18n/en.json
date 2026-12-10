@@ -352,7 +352,7 @@
  "season.summer": "Summer",
  "src.label": "Tofu & soy from",
  "src.asian": "Asian market",
- "src.superu": "Super U only",
+ "src.superu": "Supermarket only",
  "src.help.asian": "Tofu and textured soy (TVP) bought at an Asian or organic shop; everything else at Super U.",
  "src.help.superu": "Everything at Super U. Super U doesn't sell TVP, so lentils + tofu replace it (a little less protein, a few more calories).",
  "batch.toggle": "I batch-cooked on Sunday",

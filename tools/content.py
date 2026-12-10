@@ -529,7 +529,7 @@ UI = {
     "nav.home": "Home", "nav.plan": "Meal plan", "nav.recipes": "Recipes", "nav.batch": "Batch cooking",
     "nav.shopping": "Shopping list",
     "season.winter": "Winter", "season.summer": "Summer",
-    "src.label": "Tofu & soy from", "src.asian": "Asian market", "src.superu": "Super U only",
+    "src.label": "Tofu & soy from", "src.asian": "Asian market", "src.superu": "Supermarket only",
     "src.help.asian": "Tofu and textured soy (TVP) bought at an Asian or organic shop; everything else at Super U.",
     "src.help.superu": "Everything at Super U. Super U doesn't sell TVP, so lentils + tofu replace it (a little less protein, a few more calories).",
     "batch.toggle": "I batch-cooked on Sunday",
@@ -621,6 +621,9 @@ for k, (g, en, fr, ar) in PIECES.items():
     u = AR_UNITS[ar[0]]
     for form, word in zip(("one", "two", "few", "many"), u):
         EXTRA["ar"][f"pc.{k}.{form}"] = f"{word} {ar[1]}"
+
+EXTRA["fr"]["src.superu"] = "Supermarché uniquement"
+EXTRA["ar"]["src.superu"] = "السوبرماركت فقط"
 
 # ---------------------------------------------------------------- write
 os.makedirs(os.path.join(ROOT, "data", "i18n"), exist_ok=True)

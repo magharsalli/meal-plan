@@ -22,7 +22,7 @@
   const state = {
     season: qs.get("season") || store.get("season", defaultSeason()),
     lang: qs.get("lang") || store.get("lang", defaultLang()),
-    src: qs.get("src") || store.get("src", "asian"),
+    src: qs.get("src") || store.get("src2", "superu"),
     batch: store.get("batch", true),
   };
 
@@ -164,7 +164,7 @@
     $("#hdr").querySelectorAll("[data-set]").forEach((b) => b.addEventListener("click", async () => {
       const g = b.dataset.set, v = b.dataset.val;
       if (state[g] === v) return;
-      state[g] = v; store.set(g, v);
+      state[g] = v; store.set(g === "src" ? "src2" : g, v);
       const u = new URL(location.href); u.searchParams.delete(g); history.replaceState(null, "", u);
       if (g === "lang") await loadLang();
       render();
