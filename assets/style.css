@@ -139,3 +139,4 @@ td.swapped{background:rgba(230,126,34,.08)}
 .iswopt input{margin-top:4px;accent-color:var(--btn)}
 .dc{font-size:.85rem;font-weight:600}
 .dc.save{color:var(--ok)} .dc.more{color:#d9534f}
+.shop .shophead th{background:var(--btn);color:#fff;font-size:.95rem}

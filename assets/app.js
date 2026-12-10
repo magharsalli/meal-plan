@@ -35,11 +35,15 @@
   const state = {
     season: qs.get("season") || store.get("season", defaultSeason()),
     lang: qs.get("lang") || store.get("lang", defaultLang()),
-    src: qs.get("src") || store.get("src2", "superu"),
     batch: store.get("batch", true),
     week: initialWeek(),
     isw: store.get("isw", {}),      // ingredient switches: { ingredient: optionId }
   };
+  // migration: the old header toggle "Asian market" becomes the tofu + TVP switches
+  if (store.get("src2", null) === "asian" && !("tofu" in state.isw) && !("tvp" in state.isw)) {
+    state.isw.tofu = "asian"; state.isw.tvp = "tvp"; store.set("isw", state.isw);
+  }
+  try { localStorage.removeItem("mp.src2"); } catch (e) {}
 
   let DATA, PRICES, STR = {}, STR_EN = {};
 
@@ -109,10 +113,13 @@
   }
   function iswResolve(ing, g, out, depth) {
     const o = depth < 3 && iswChoice(ing);
+    if (o && Array.isArray(o.to)) { for (const [t, f] of o.to) iswResolve(t, g * f, out, depth + 1); return; }
     if (o && o.to) return iswResolve(o.to, g * (o.f || 1), out, depth + 1);
     out[ing] = (out[ing] || 0) + g;
   }
-  const iswOptName = (sl, o) => o.name ? T(o.name) : T("i." + (o.to || sl.ing));
+  // recipes/guide steps written for "TVP replaced by lentils + tofu"
+  const tvpReplaced = () => { const o = iswChoice("tvp"); return !o || o.id === "replace"; };
+  const iswOptName = (sl, o) => o.name ? T(o.name) : T("i." + (Array.isArray(o.to) ? o.to[0][0] : (o.to || sl.ing)));
   // ingredient shown on screen -> switch slots that control it
   function iswSlotsFor(shown) {
     return (DATA.ingredient_switches || []).filter((sl) => { const m = {}; iswResolve(sl.ing, 1, m, 0); return m[shown] !== undefined; });
@@ -132,11 +139,7 @@
   }
   function ownIngredients(r) {
     const out = {};
-    for (const [ing, g] of r.ingredients) {
-      const subs = state.src === "superu" && DATA.subs_superu[ing];
-      if (subs) for (const [s, f] of subs) iswResolve(s, g * f, out, 0);
-      else iswResolve(ing, g, out, 0);
-    }
+    for (const [ing, g] of r.ingredients) iswResolve(ing, g, out, 0);
     return out;
   }
   function expand(rid, mult) {
@@ -205,7 +208,7 @@
     if (day <= (base.keeps_days || 4)) return "fridge";
     return "midweek";
   }
-  function stepsOf(r) { return (state.src === "superu" && r.steps_superu) ? r.steps_superu : r.steps; }
+  function stepsOf(r) { return (tvpReplaced() && r.steps_superu) ? r.steps_superu : r.steps; }
   function nutrRow(n) {
     return `<div class="nutr">
       <span><b>${fmtN(n.kcal)}</b> ${esc(T("n.kcal"))}</span>
@@ -229,12 +232,11 @@
       <div class="controls">
         <div class="grp" role="group" aria-label="season">${btn("season", "winter", "❄️ " + esc(T("season.winter")))}${btn("season", "summer", "☀️ " + esc(T("season.summer")))}</div>
         <div class="grp" role="group" aria-label="language">${btn("lang", "fr", "FR")}${btn("lang", "en", "EN")}${btn("lang", "ar", "عربي")}</div>
-        <div class="grp" role="group" aria-label="source"><span class="lbl">${esc(T("src.label"))}</span>${btn("src", "asian", "🥢 " + esc(T("src.asian")), `title="${esc(T("src.help.asian"))}"`)}${btn("src", "superu", "🛒 " + esc(T("src.superu")), `title="${esc(T("src.help.superu"))}"`)}</div>
       </div>`;
     $("#hdr").querySelectorAll("[data-set]").forEach((b) => b.addEventListener("click", async () => {
       const g = b.dataset.set, v = b.dataset.val;
       if (state[g] === v) return;
-      state[g] = v; store.set(g === "src" ? "src2" : g, v);
+      state[g] = v; store.set(g, v);
       const u = new URL(location.href); u.searchParams.delete(g); history.replaceState(null, "", u);
       if (g === "lang") await loadLang();
       render();
@@ -251,14 +253,13 @@
     return `<section class="hero"><h1>${esc(T("site.title"))}</h1><p>${esc(T("site.tagline"))}</p></section>
       <div class="cards">
         <div class="card"><h2>${esc(T("home.targets"))}</h2><p>${esc(T("home.targets.text"))}</p>
-          <p class="muted">${esc(T("plan.avg"))} — ${state.season === "winter" ? "❄️" : "☀️"} ${state.src === "asian" ? "🥢" : "🛒"}</p>${nutrRow(a)}</div>
+          <p class="muted">${esc(T("plan.avg"))} — ${state.season === "winter" ? "❄️" : "☀️"}</p>${nutrRow(a)}</div>
         <div class="card"><h2>${esc(T("home.how"))}</h2><ol>${[1, 2, 3, 4, 5].map((i) => `<li>${esc(T("home.how." + i))}</li>`).join("")}</ol>
           <p><a class="cta" href="plan.html">${esc(T("nav.plan"))} →</a> <a class="cta" href="batch.html">${esc(T("nav.batch"))} →</a> <a class="cta" href="shopping.html">${esc(T("nav.shopping"))} →</a></p></div>
         <div class="card"><h2>${esc(T("home.move"))}</h2><p>${esc(T("home.move.text"))}</p></div>
         <div class="card"><h2>🔥 ${esc(T("home.reflux"))}</h2><p>${esc(T("home.reflux.text"))}</p></div>
         <div class="card"><h2>${esc(T("home.safety"))}</h2><p>${esc(T("home.safety.text"))}</p></div>
         <div class="card"><h2>${esc(T("home.gaps"))}</h2><p>${esc(T("home.gaps.text"))}</p></div>
-        <div class="card"><h2>${esc(T("src.label"))}</h2><p>🥢 ${esc(T("src.help.asian"))}</p><p>🛒 ${esc(T("src.help.superu"))}</p></div>
       </div>`;
   }
 
@@ -403,7 +404,7 @@
     const reqOk = (g) => { if (!g.requires) return true; const [ing, id] = g.requires.split(":"); const o = iswChoice(ing); return o && o.id === id; };
     const fixed = DATA.guide[s].map((g, i) => ({ g, i })).filter(({ g }) => reqOk(g) && (!g.recipes.length || g.recipes.some(used)));
     const html = fixed.map(({ g, i }) => {
-      const txt = (state.src === "superu" && g.text_superu) ? g.text_superu : g.text;
+      const txt = (tvpReplaced() && g.text_superu) ? g.text_superu : g.text;
       const ck = (weeklyNeed(s, state.week).chickpea || 0), yf = (productFor("chickpea") || {}).yield_factor || 1;
       return li("g" + i, g.clock, esc(T(txt, { chickpeas: fmtQty("chickpea", ck / yf), cooked: fmtQty("chickpea", ck) })), g.recipes.filter(used).map(chip).join(" "));
     });
@@ -446,10 +447,8 @@
   function productFor(ing) {
     const list = PRICES.products.filter((p) => p.ingredient === ing);
     if (!list.length) return null;
-    if (ing === "tofu" || ing === "tvp") return list.find((p) => p.source === state.src) || list[0];
     const o = iswChoice(ing), v = (o && o.variant) || "";
-    const su = list.filter((p) => p.source === "superu");
-    return su.find((p) => (p.variant || "") === v) || su.find((p) => !p.variant) || su[0] || list[0];
+    return list.find((p) => (p.variant || "") === v) || list.find((p) => !p.variant && p.source === "superu") || list[0];
   }
   function weeklyNeed(season, week) {
     const map = {};
@@ -502,9 +501,16 @@
       return `<tr data-ing="${x.ing}"><td><label><input type="checkbox"> <b>${esc(T("i." + x.ing))}</b></label>${iswButton(x.ing)}<br><span class="muted small">${name} ${flags}</span></td>
         <td class="num">${fmtQty(x.ing, x.need)}${x.cooked ? `<br><span class="muted small">${esc(T("shop.dry", { n: fmtQty(x.ing, x.cooked) }))}</span>` : ""}${fmtPieces(x.ing, x.need) ? `<br><span class="pc">${esc(fmtPieces(x.ing, x.need))}</span>` : ""}</td><td class="num">${x.packs} × ${fmtEur(p.price_eur)}<br><span class="muted small">${esc(T("shop.pack"))} ${fmtQty(x.ing, p.pack_g)}${lasts(x)}</span></td><td class="num"><b>${fmtEur(x.cost)}</b></td></tr>`;
     };
-    const body = aisles.map((a) => {
-      const list = buy.filter((x) => DATA.ingredients[x.ing].aisle === a);
-      return list.length ? `<tr class="aisle"><th colspan="4">${esc(T("aisle." + a))}</th></tr>` + list.map(row).join("") : "";
+    // one section per shop (Super U first), aisles inside; subtotals only when there is more than one shop
+    const shops = ["superu", "asian", "online"].concat([...new Set(buy.map((x) => x.product.source))]).filter((v, i, arr) => arr.indexOf(v) === i)
+      .filter((sh) => buy.some((x) => x.product.source === sh));
+    const body = shops.map((sh) => {
+      const inShop = buy.filter((x) => x.product.source === sh);
+      const head = shops.length > 1 ? `<tr class="shophead"><th colspan="3">🏪 ${esc(T("shop.store." + sh))}</th><th class="num">${esc(T("shop.subtotal"))}: ${fmtEur(inShop.reduce((t, x) => t + x.cost, 0))}</th></tr>` : "";
+      return head + aisles.map((a) => {
+        const list = inShop.filter((x) => DATA.ingredients[x.ing].aisle === a);
+        return list.length ? `<tr class="aisle"><th colspan="4">${esc(T("aisle." + a))}</th></tr>` + list.map(row).join("") : "";
+      }).join("");
     }).join("");
     const short = (iso) => parseDay(iso).toLocaleDateString(locale(), { day: "numeric", month: "short" });
     const tabs = Array.from({ length: CYCLE_WEEKS }, (_, i) => {
@@ -518,7 +524,7 @@
       const pb = $("#printBtn"); if (pb) pb.addEventListener("click", () => window.print());
       const rc = $("#restartCycle"); if (rc) rc.addEventListener("click", () => { store.set("cycleStart", THIS_WEEK); state.week = THIS_WEEK; store.set("week", THIS_WEEK); render(); });
     });
-    return `<h1>${esc(T("shop.title"))} ${s === "winter" ? "❄️" : "☀️"} ${state.src === "asian" ? "🥢" : "🛒"}</h1>
+    return `<h1>${esc(T("shop.title"))} ${s === "winter" ? "❄️" : "☀️"}</h1>
       <p>${esc(T("shop.intro", { date: fmtDate(PRICES.scraped_at) }))}</p><p class="muted">${esc(T("shop.cycle", { n: CYCLE_WEEKS }))}
       <button type="button" class="tg noprint" id="restartCycle">${esc(T("shop.restart"))}</button></p>
       <p><b>${esc(T("plan.week_of", { date: fmtDate(state.week) }))}</b>${nsw ? ` — 🌍 ${esc(T("batch.swaps"))} (${nsw})` : ""}</p>

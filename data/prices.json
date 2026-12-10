@@ -1023,11 +1023,11 @@
    "note": "Asian grocery",
    "scraped_at": "2026-12-10",
    "yield_factor": 1.0,
-   "variant": ""
+   "variant": "asian"
   },
   {
    "ingredient": "tvp",
-   "source": "asian",
+   "source": "online",
    "estimated": 0,
    "name": "Protéines de soja texturées fines bio 1 kg (Greenweez; similar at Asian/organic shops)",
    "url": "https://www.greenweez.com/produit/proteines-de-soja-fines-texturees-bio-1kg/2WEEZ0466",

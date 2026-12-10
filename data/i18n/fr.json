@@ -427,7 +427,7 @@
  "home.how.1": "Dimanche : suivez le guide de batch cooking (≈1 h 45).",
  "home.how.2": "En semaine : petits-déjeuners et déjeuners en 1 à 6 minutes, dîners en 5 à 15.",
  "home.how.3": "Chaque recette a un interrupteur : avec votre batch du dimanche, ou tout-maison.",
- "home.how.4": "Utilisez les boutons en haut pour changer de saison, de langue et de lieu d'achat du tofu et du soja.",
+ "home.how.4": "Utilisez les boutons en haut pour changer de saison et de langue. Changez d'ingrédients, et de magasin pour le tofu ou le soja, dans la page Mes ingrédients.",
  "home.move": "Activité physique",
  "home.move.text": "20 minutes de marche rapide chaque jour, juste après le repas le plus riche en glucides, plus deux séances de renforcement de 40 minutes à la maison (mardi et samedi).",
  "home.safety": "Sécurité alimentaire",
@@ -715,5 +715,17 @@
  "isw.changed": "{n} ingrédient(s) changé(s)",
  "i.ricotta": "Ricotta",
  "i.skyr": "Skyr 0 %",
- "i.apple": "Pommes"
+ "i.apple": "Pommes",
+ "isw.opt.tofu.superu": "Super U (Bjorg 2 × 200 g)",
+ "isw.note.tofu.superu": "Prix estimé : il était en rupture chez Super U Clichy le 10/12/2026.",
+ "isw.opt.tofu.asian": "Épicerie asiatique (bloc de 500 g)",
+ "isw.note.tofu.asian": "Moins cher, mais un deuxième magasin.",
+ "isw.opt.tvp.replace": "Remplacées par lentilles + tofu (tout chez Super U)",
+ "isw.note.tvp.replace": "Super U ne vend pas de PST. Les recettes passent à leur version lentilles-tofu.",
+ "isw.opt.tvp.tvp": "PST (protéines de soja texturées) en magasin bio ou en ligne",
+ "isw.note.tvp.tvp": "1 kg dure environ 5 semaines. Un peu moins de calories et de glucides, un peu plus de protéines.",
+ "shop.store.superu": "Super U",
+ "shop.store.asian": "Épicerie asiatique",
+ "shop.store.online": "Magasin bio / en ligne",
+ "shop.subtotal": "Sous-total"
 }

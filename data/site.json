@@ -4732,6 +4732,48 @@
  },
  "ingredient_switches": [
   {
+   "ing": "tofu",
+   "options": [
+    {
+     "id": "superu",
+     "variant": "",
+     "name": "isw.opt.tofu.superu",
+     "note": "isw.note.tofu.superu"
+    },
+    {
+     "id": "asian",
+     "variant": "asian",
+     "name": "isw.opt.tofu.asian",
+     "note": "isw.note.tofu.asian"
+    }
+   ]
+  },
+  {
+   "ing": "tvp",
+   "options": [
+    {
+     "id": "replace",
+     "to": [
+      [
+       "lentil",
+       0.85
+      ],
+      [
+       "tofu",
+       1.7
+      ]
+     ],
+     "name": "isw.opt.tvp.replace",
+     "note": "isw.note.tvp.replace"
+    },
+    {
+     "id": "tvp",
+     "name": "isw.opt.tvp.tvp",
+     "note": "isw.note.tvp.tvp"
+    }
+   ]
+  },
+  {
    "ing": "chickpea",
    "options": [
     {

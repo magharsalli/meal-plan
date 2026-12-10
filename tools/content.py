@@ -819,7 +819,6 @@ UI = {
     "home.how.1": "Sunday: follow the batch-cooking guide (≈1 h 45).",
     "home.how.2": "Weekdays: breakfasts and lunches take 1-6 minutes, dinners 5-15.",
     "home.how.3": "Each recipe has a switch: with your Sunday batch, or cooked from scratch.",
-    "home.how.4": "Use the buttons at the top to switch season, language and where you buy tofu/soy.",
     "home.move": "Movement", "home.move.text": "A 20-minute brisk walk every day, right after the most carb-heavy meal, plus two 40-minute home strength sessions (Tuesday and Saturday).",
     "home.safety": "Food safety", "home.safety.text": "Cooked legumes, grains and soy keep 3-4 days in the fridge. Anything eaten from Thursday on is frozen on Sunday and moved to the fridge the night before.",
     "home.gaps": "Nutrients to watch", "home.gaps.text": "Vitamin D (October-March), vitamin B12 (borderline from dairy and eggs), long-chain omega-3. Iron absorbs better with lemon/peppers and without tea at meals.",
@@ -908,6 +907,12 @@ EXTRA["ar"]["src.superu"] = "السوبرماركت فقط"
 # One switch per ingredient. Option kinds: original (first), "to" = replace by another ingredient
 # (factor f on the quantity), "variant" = same ingredient, different product (e.g. dry vs canned).
 ISW = [
+    {"ing": "tofu", "options": [
+        {"id": "superu", "variant": "", "name": "Super U (Bjorg 2 × 200 g)", "note": "Estimated price: it was out of stock at Super U Clichy on 10/12/2026."},
+        {"id": "asian", "variant": "asian", "name": "Asian grocery (500 g block)", "note": "Cheaper, but a second shop."}]},
+    {"ing": "tvp", "options": [
+        {"id": "replace", "to": [["lentil", 0.85], ["tofu", 1.7]], "name": "Replaced by lentils + tofu (all from Super U)", "note": "Super U doesn't sell TVP. Recipes switch to their lentil-and-tofu version."},
+        {"id": "tvp", "name": "Textured soy (TVP) from an organic shop or online", "note": "1 kg lasts about 5 weeks. Slightly fewer calories and carbs, a little more protein."}]},
     {"ing": "chickpea", "options": [
         {"id": "dry", "variant": "dry", "name": "Dry, cooked on batch day", "note": "Soak on Saturday evening, 25 min in the pressure cooker on Sunday. Cheapest."},
         {"id": "canned", "variant": "canned", "name": "Canned", "note": "No soaking or cooking; just rinse."}]},
@@ -928,14 +933,22 @@ ISW = [
     {"ing": "fromage_blanc", "options": [{"id": "fromage_blanc"},
         {"id": "skyr", "to": "skyr", "f": 0.75, "note": "Three quarters of the quantity gives the same protein; thicker."}]},
 ]
-ISW_FR = {"chickpea.dry": ("Secs, cuits le jour du batch", "Trempage le samedi soir, 25 min à l'autocuiseur le dimanche. Le moins cher."),
+ISW_FR = {"tofu.superu": ("Super U (Bjorg 2 × 200 g)", "Prix estimé : il était en rupture chez Super U Clichy le 10/12/2026."),
+          "tofu.asian": ("Épicerie asiatique (bloc de 500 g)", "Moins cher, mais un deuxième magasin."),
+          "tvp.replace": ("Remplacées par lentilles + tofu (tout chez Super U)", "Super U ne vend pas de PST. Les recettes passent à leur version lentilles-tofu."),
+          "tvp.tvp": ("PST (protéines de soja texturées) en magasin bio ou en ligne", "1 kg dure environ 5 semaines. Un peu moins de calories et de glucides, un peu plus de protéines."),
+"chickpea.dry": ("Secs, cuits le jour du batch", "Trempage le samedi soir, 25 min à l'autocuiseur le dimanche. Le moins cher."),
           "chickpea.canned": ("En conserve", "Ni trempage ni cuisson : il suffit de rincer."),
           "tomato_pulp.diced": ("Tomates en dés en conserve", "Garde un peu de texture dans les sauces."),
           "tomato_pulp.puree": ("Purée de tomates (brique)", "Sauces plus lisses, environ moitié prix."),
           "parsley.fresh": ("Botte fraîche", "Le moins cher au gramme, mais se garde environ une semaine."),
           "parsley.frozen": ("Surgelé haché", "Aucun gaspillage, se garde des mois ; plus cher au gramme."),
           "fromage_blanc.skyr": (None, "Les trois quarts de la quantité donnent autant de protéines ; plus épais.")}
-ISW_AR = {"chickpea.dry": ("جاف، يُطبخ يوم التحضير", "انقعه مساء السبت، و25 دقيقة في طنجرة الضغط يوم الأحد. الأرخص."),
+ISW_AR = {"tofu.superu": ("Super U (Bjorg 2 × 200 غ)", "سعر تقديري: كان غير متوفر في Super U Clichy يوم 10/12/2026."),
+          "tofu.asian": ("محل آسيوي (قطعة 500 غ)", "أرخص، لكنه محل ثانٍ."),
+          "tvp.replace": ("يُعوَّض بالعدس + التوفو (كل شيء من Super U)", "لا يبيع Super U بروتين الصويا المحبب. تنتقل الوصفات إلى نسخة العدس والتوفو."),
+          "tvp.tvp": ("بروتين الصويا المحبب من محل عضوي أو عبر الإنترنت", "الكيلوغرام يكفي نحو 5 أسابيع. سعرات وكربوهيدرات أقل قليلًا، وبروتين أكثر قليلًا."),
+"chickpea.dry": ("جاف، يُطبخ يوم التحضير", "انقعه مساء السبت، و25 دقيقة في طنجرة الضغط يوم الأحد. الأرخص."),
           "chickpea.canned": ("معلّب", "بلا نقع ولا طبخ: يكفي شطفه."),
           "tomato_pulp.diced": ("طماطم مقطّعة معلّبة", "تحافظ على بعض القوام في الصلصات."),
           "tomato_pulp.puree": ("طماطم مهروسة (علبة كرتون)", "صلصات أنعم، بنحو نصف السعر."),
@@ -954,6 +967,14 @@ for sw in ISW:
                 EXTRA["fr"][f"isw.opt.{k}"] = ISW_FR[k][0]; EXTRA["ar"][f"isw.opt.{k}"] = ISW_AR[k][0]
             EXTRA["fr"][f"isw.note.{k}"] = ISW_FR[k][1]; EXTRA["ar"][f"isw.note.{k}"] = ISW_AR[k][1]
 ISW_UI = {
+    "home.how.4": ("Use the buttons at the top to switch season and language. Change ingredients, and where you buy tofu or soy, on the My ingredients page.",
+                   "Utilisez les boutons en haut pour changer de saison et de langue. Changez d'ingrédients, et de magasin pour le tofu ou le soja, dans la page Mes ingrédients.",
+                   "استعمل الأزرار في الأعلى لتغيير الموسم واللغة. غيّر المكوّنات، ومكان شراء التوفو أو الصويا، من صفحة مكوّناتي."),
+    "shop.store.superu": ("Super U", "Super U", "Super U"),
+    "shop.store.asian": ("Asian grocery", "Épicerie asiatique", "محل آسيوي"),
+    "shop.store.online": ("Organic shop / online", "Magasin bio / en ligne", "محل عضوي / عبر الإنترنت"),
+    "shop.subtotal": ("Subtotal", "Sous-total", "المجموع الفرعي"),
+
     "nav.swaps": ("My ingredients", "Mes ingrédients", "مكوّناتي"),
     "isw.title": ("My ingredients", "Mes ingrédients", "مكوّناتي"),
     "isw.intro": ("Choose an alternative for any of these ingredients. Your choice applies everywhere: recipes, batch guide, shopping list, prices and nutrition, and is saved on this device. You can also switch from the ⇄ button next to an ingredient.",
