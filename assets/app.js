@@ -1,0 +1,392 @@
+/* Meal-plan site: shared logic + page renderers. No build step, no dependencies. */
+(function () {
+  "use strict";
+
+  const LANGS = { fr: "fr-FR", en: "en-GB", ar: "ar-TN" };
+  const DAY_FRIDGE_MAX = 3;          // Sun..Wed from the fridge, Thu..Sat from the freezer
+  const CYCLE_WEEKS = 12;
+  const NUTR = ["kcal", "p", "c", "f", "fib"];
+  const PIECE_G = { egg: 55 };       // show these ingredients as pieces
+
+  // ------------------------------------------------------------------ state
+  const qs = new URLSearchParams(location.search);
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("mp." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem("mp." + k, JSON.stringify(v)); } catch (e) {} },
+  };
+  function defaultSeason() { const m = new Date().getMonth() + 1; return (m >= 5 && m <= 9) ? "summer" : "winter"; }
+  function defaultLang() {
+    const n = (navigator.language || "fr").slice(0, 2);
+    return LANGS[n] ? n : "fr";
+  }
+  const state = {
+    season: qs.get("season") || store.get("season", defaultSeason()),
+    lang: qs.get("lang") || store.get("lang", defaultLang()),
+    src: qs.get("src") || store.get("src", "asian"),
+    batch: store.get("batch", true),
+  };
+
+  let DATA, PRICES, STR = {}, STR_EN = {};
+
+  // ------------------------------------------------------------------ helpers
+  const $ = (sel, el) => (el || document).querySelector(sel);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  function T(key, vars) {
+    let s = (STR[key] !== undefined ? STR[key] : STR_EN[key]);
+    if (s === undefined) s = key;
+    if (vars) for (const k in vars) s = s.split("{" + k + "}").join(vars[k]);
+    return s;
+  }
+  const locale = () => LANGS[state.lang] || "fr-FR";
+  const fmtN = (n, d = 0) => new Intl.NumberFormat(locale(), { maximumFractionDigits: d, minimumFractionDigits: d }).format(n);
+  const fmtEur = (n) => new Intl.NumberFormat(locale(), { style: "currency", currency: "EUR" }).format(n);
+  const fmtDate = (iso) => new Date(iso + "T12:00:00").toLocaleDateString(locale(), { day: "numeric", month: "long", year: "numeric" });
+  function fmtQty(ing, g) {
+    if (PIECE_G[ing]) { const n = g / PIECE_G[ing]; return fmtN(n, n % 1 ? 1 : 0) + " ×"; }
+    if (g >= 1000) return fmtN(g / 1000, 2) + " kg";
+    if (g < 1) return fmtN(g, 1) + " g";
+    return fmtN(Math.round(g)) + " g";
+  }
+  const R = (id) => DATA.recipes.find((r) => r.id === id);
+  const inSeason = (r) => r.season === "both" || r.season === state.season;
+  const link = (page, params) => {
+    const p = new URLSearchParams(params || {});
+    const s = p.toString();
+    return page + (s ? "?" + s : "");
+  };
+
+  // Ingredient expansion (handles Super U substitution and base components)
+  function ownIngredients(r) {
+    const out = {};
+    for (const [ing, g] of r.ingredients) {
+      const subs = state.src === "superu" && DATA.subs_superu[ing];
+      if (subs) for (const [s, f] of subs) out[s] = (out[s] || 0) + g * f;
+      else out[ing] = (out[ing] || 0) + g;
+    }
+    return out;
+  }
+  function expand(rid, mult) {
+    const r = R(rid), out = {};
+    const own = ownIngredients(r);
+    for (const k in own) out[k] = (out[k] || 0) + own[k] * mult;
+    for (const [b, n] of r.uses) {
+      const sub = expand(b, n * mult);
+      for (const k in sub) out[k] = (out[k] || 0) + sub[k];
+    }
+    return out;
+  }
+  function nutrition(map) {
+    const t = { kcal: 0, p: 0, c: 0, f: 0, fib: 0 };
+    for (const ing in map) { const n = DATA.ingredients[ing]; for (const k of NUTR) t[k] += n[k] * map[ing] / 100; }
+    return t;
+  }
+  function dayNutrition(season, d) {
+    const map = {};
+    for (const rid of DATA.plan[season][d]) { const e = expand(rid, 1); for (const k in e) map[k] = (map[k] || 0) + e[k]; }
+    return nutrition(map);
+  }
+  function weekAverage(season) {
+    const a = { kcal: 0, p: 0, c: 0, f: 0, fib: 0 };
+    for (let d = 0; d < 7; d++) { const n = dayNutrition(season, d); for (const k of NUTR) a[k] += n[k] / 7; }
+    return a;
+  }
+  // base id -> [{day, meal}] for the season's plan
+  function baseUses(season) {
+    const uses = {};
+    DATA.plan[season].forEach((day, d) => day.forEach((rid) => {
+      for (const [b, n] of R(rid).uses) for (let i = 0; i < n; i++) (uses[b] = uses[b] || []).push({ day: d, meal: rid });
+    }));
+    return uses;
+  }
+  function storagePlace(base, day) {
+    if ((base.keeps_days || 0) >= 30) return "cupboard";
+    if (day <= DAY_FRIDGE_MAX && day <= (base.keeps_days || 4)) return "fridge";
+    if (base.freezes) return "freezer";
+    if (day <= (base.keeps_days || 4)) return "fridge";
+    return "midweek";
+  }
+  function stepsOf(r) { return (state.src === "superu" && r.steps_superu) ? r.steps_superu : r.steps; }
+  function nutrRow(n) {
+    return `<div class="nutr">
+      <span><b>${fmtN(n.kcal)}</b> ${esc(T("n.kcal"))}</span>
+      <span><b>${fmtN(n.p)} g</b> ${esc(T("n.protein"))}</span>
+      <span>${fmtN(n.c)} g ${esc(T("n.carbs"))}</span>
+      <span>${fmtN(n.f)} g ${esc(T("n.fat"))}</span>
+      <span>${fmtN(n.fib)} g ${esc(T("n.fibre"))}</span></div>`;
+  }
+
+  // ------------------------------------------------------------------ header / footer
+  function header() {
+    const page = document.body.dataset.page;
+    const nav = [["index.html", "home"], ["plan.html", "plan"], ["recipes.html", "recipes"], ["batch.html", "batch"], ["shopping.html", "shopping"]];
+    const btn = (group, val, label, extra) =>
+      `<button type="button" class="tg ${state[group] === val ? "on" : ""}" data-set="${group}" data-val="${val}" aria-pressed="${state[group] === val}" ${extra || ""}>${label}</button>`;
+    $("#hdr").innerHTML = `
+      <div class="bar">
+        <a class="brand" href="index.html">🌶️ ${esc(T("site.title"))}</a>
+        <nav>${nav.map(([h, k]) => `<a href="${h}" class="${page === k || (page === "recipe" && k === "recipes") ? "cur" : ""}">${esc(T("nav." + k))}</a>`).join("")}</nav>
+      </div>
+      <div class="controls">
+        <div class="grp" role="group" aria-label="season">${btn("season", "winter", "❄️ " + esc(T("season.winter")))}${btn("season", "summer", "☀️ " + esc(T("season.summer")))}</div>
+        <div class="grp" role="group" aria-label="language">${btn("lang", "fr", "FR")}${btn("lang", "en", "EN")}${btn("lang", "ar", "عربي")}</div>
+        <div class="grp" role="group" aria-label="source"><span class="lbl">${esc(T("src.label"))}</span>${btn("src", "asian", "🥢 " + esc(T("src.asian")), `title="${esc(T("src.help.asian"))}"`)}${btn("src", "superu", "🛒 " + esc(T("src.superu")), `title="${esc(T("src.help.superu"))}"`)}</div>
+      </div>`;
+    $("#hdr").querySelectorAll("[data-set]").forEach((b) => b.addEventListener("click", async () => {
+      const g = b.dataset.set, v = b.dataset.val;
+      if (state[g] === v) return;
+      state[g] = v; store.set(g, v);
+      const u = new URL(location.href); u.searchParams.delete(g); history.replaceState(null, "", u);
+      if (g === "lang") await loadLang();
+      render();
+    }));
+  }
+  function footer() {
+    $("#ftr").innerHTML = `<p>${esc(T("home.disclaimer"))} · ${esc(T("footer.prices", { date: fmtDate(PRICES.scraped_at) }))}
+      <a href="${esc(PRICES.store_url)}" target="_blank" rel="noopener">coursesu.com</a></p>`;
+  }
+
+  // ------------------------------------------------------------------ pages
+  function pageHome() {
+    const a = weekAverage(state.season);
+    return `<section class="hero"><h1>${esc(T("site.title"))}</h1><p>${esc(T("site.tagline"))}</p></section>
+      <div class="cards">
+        <div class="card"><h2>${esc(T("home.targets"))}</h2><p>${esc(T("home.targets.text"))}</p>
+          <p class="muted">${esc(T("plan.avg"))} — ${state.season === "winter" ? "❄️" : "☀️"} ${state.src === "asian" ? "🥢" : "🛒"}</p>${nutrRow(a)}</div>
+        <div class="card"><h2>${esc(T("home.how"))}</h2><ol>${[1, 2, 3, 4].map((i) => `<li>${esc(T("home.how." + i))}</li>`).join("")}</ol>
+          <p><a class="cta" href="plan.html">${esc(T("nav.plan"))} →</a> <a class="cta" href="batch.html">${esc(T("nav.batch"))} →</a> <a class="cta" href="shopping.html">${esc(T("nav.shopping"))} →</a></p></div>
+        <div class="card"><h2>${esc(T("home.move"))}</h2><p>${esc(T("home.move.text"))}</p></div>
+        <div class="card"><h2>${esc(T("home.safety"))}</h2><p>${esc(T("home.safety.text"))}</p></div>
+        <div class="card"><h2>${esc(T("home.gaps"))}</h2><p>${esc(T("home.gaps.text"))}</p></div>
+        <div class="card"><h2>${esc(T("src.label"))}</h2><p>🥢 ${esc(T("src.help.asian"))}</p><p>🛒 ${esc(T("src.help.superu"))}</p></div>
+      </div>`;
+  }
+
+  function pagePlan() {
+    const s = state.season, uses = baseUses(s);
+    const rows = DATA.plan[s].map((day, d) => {
+      const n = dayNutrition(s, d);
+      const cells = day.map((rid) => {
+        const r = R(rid);
+        const icons = r.uses.map(([b]) => storagePlace(R(b), d) === "freezer" ? "🧊" : "🍲");
+        const ic = icons.length ? (icons.includes("🧊") ? "🧊" : "🍲") : "⚡";
+        return `<td><a href="${link("recipe.html", { id: rid })}">${esc(T(r.name))}</a> <span class="ic" title="${ic === "⚡" ? "fresh" : ic === "🧊" ? "freezer" : "batch"}">${ic}</span></td>`;
+      }).join("");
+      const mv = DATA.move[d];
+      return `<tr><th>${esc(T("day." + d))}${d === 0 ? ` <span class="pill">🍲 ${esc(T("nav.batch"))}</span>` : ""}</th>${cells}
+        <td class="mv">${mv === "strength" ? "🏋️" : "🚶"} ${esc(T("move." + mv))}</td>
+        <td class="num"><b>${fmtN(n.kcal)}</b><br><span class="muted">${fmtN(n.p)} g P</span></td></tr>`;
+    }).join("");
+    const a = weekAverage(s);
+    return `<h1>${esc(T("plan.title"))} ${s === "winter" ? "❄️" : "☀️"}</h1><p>${esc(T("plan.intro"))}</p>
+      <p class="legend">🍲 ${esc(T("legend.batch"))} · 🧊 ${esc(T("legend.freezer"))} · ⚡ ${esc(T("legend.fresh"))}</p>
+      <div class="tablewrap"><table class="plan"><thead><tr><th></th>${[0, 1, 2, 3].map((i) => `<th>${esc(T("meal." + i))}</th>`).join("")}<th>${esc(T("plan.move"))}</th><th>${esc(T("n.kcal"))}</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+      <h2>${esc(T("plan.avg"))}</h2>${nutrRow(a)}`;
+  }
+
+  function recipeCard(r) {
+    const n = nutrition(expand(r.id, 1));
+    return `<a class="rcard" href="${link("recipe.html", { id: r.id })}">
+      <h3>${esc(T(r.name))}</h3><p>${esc(T(r.desc))}</p>
+      <p class="muted">⏱ ${r.time} ${esc(T("r.min"))} · ${fmtN(n.kcal)} ${esc(T("n.kcal"))} · ${fmtN(n.p)} g ${esc(T("n.protein"))}${r.kind === "base" ? " / " + esc(T("r.portion")) : ""}</p></a>`;
+  }
+  function pageRecipes() {
+    const kinds = ["breakfast", "lunch", "snack", "dinner", "base"];
+    return `<h1>${esc(T("nav.recipes"))} ${state.season === "winter" ? "❄️" : "☀️"}</h1>` + kinds.map((k) => {
+      const list = DATA.recipes.filter((r) => r.kind === k && inSeason(r));
+      return `<h2>${esc(T("kind." + k))}</h2><div class="grid">${list.map(recipeCard).join("")}</div>`;
+    }).join("");
+  }
+
+  function ingList(map, mult) {
+    const aisles = ["protein", "dairy", "grains", "produce", "frozen", "pantry", "spices"];
+    const ids = Object.keys(map).sort((a, b) => aisles.indexOf(DATA.ingredients[a].aisle) - aisles.indexOf(DATA.ingredients[b].aisle));
+    return `<ul class="ings">${ids.map((i) => `<li><span class="q">${fmtQty(i, map[i] * (mult || 1))}</span> ${esc(T("i." + i))}</li>`).join("")}</ul>`;
+  }
+  function pageRecipe() {
+    const r = R(qs.get("id"));
+    if (!r) return `<p><a href="recipes.html">← ${esc(T("r.back"))}</a></p>`;
+    const isBase = r.kind === "base";
+    const season = inSeason(r) ? state.season : (r.season === "both" ? state.season : r.season);
+    const uses = baseUses(season);
+    const batchPortions = isBase ? Math.max(1, (uses[r.id] || []).length) : 1;
+    const hasBatch = isBase || r.uses.length > 0;
+    const on = state.batch && hasBatch;
+    let html = `<p><a href="recipes.html">← ${esc(T("r.back"))}</a></p>
+      <h1>${esc(T(r.name))}</h1><p class="lead">${esc(T(r.desc))}</p>`;
+    if (!inSeason(r)) html += `<p class="warn">${r.season === "winter" ? "❄️ " + esc(T("season.winter")) : "☀️ " + esc(T("season.summer"))}</p>`;
+    if (hasBatch) {
+      html += `<label class="switch"><input type="checkbox" id="batchT" ${on ? "checked" : ""}> <span>${esc(T("batch.toggle"))}</span></label>
+        <p class="muted">${esc(T(on ? "batch.on" : "batch.off"))}</p>`;
+    } else html += `<p class="muted">⚡ ${esc(T("batch.fresh_only"))}</p>`;
+
+    const perPortion = nutrition(expand(r.id, 1));
+    let ingHtml = "", stepsHtml = "", time = r.time;
+    if (isBase) {
+      const mult = on ? batchPortions : 1;
+      ingHtml = `<h2>${esc(T("r.ingredients"))} — ${mult} ${esc(T(mult > 1 ? "r.portions" : "r.portion"))}</h2>${ingList(ownIngredients(r), mult)}`;
+      stepsHtml = `<h2>${esc(T("r.steps"))}</h2><ol class="steps">${stepsOf(r).map((k) => `<li>${esc(T(k))}</li>`).join("")}</ol>`;
+      if (r.storage) stepsHtml += `<h2>${esc(T("r.storage"))}</h2><p>${esc(T(r.storage))}</p>`;
+      const u = uses[r.id] || [];
+      if (u.length) stepsHtml += `<h2>${esc(T("r.used_in"))}</h2><ul>${u.map((x) => {
+        const pl = storagePlace(r, x.day);
+        const ic = { fridge: "🍲", freezer: "🧊", cupboard: "🗄️", midweek: "⚠️" }[pl];
+        return `<li>${ic} ${esc(T("day." + x.day))} — <a href="${link("recipe.html", { id: x.meal })}">${esc(T(R(x.meal).name))}</a></li>`;
+      }).join("")}</ul>`;
+    } else if (on) {
+      ingHtml = `<h2>${esc(T("r.uses"))}</h2><ul class="ings">${r.uses.map(([b, n]) => `<li><span class="q">${n} ×</span> <a href="${link("recipe.html", { id: b })}">${esc(T(R(b).name))}</a></li>`).join("")}</ul>`;
+      if (r.ingredients.length) ingHtml += `<h2>${esc(T("r.ingredients"))}</h2>${ingList(ownIngredients(r))}`;
+      stepsHtml = `<h2>${esc(T("r.steps"))}</h2><ol class="steps">${r.steps.map((k) => `<li>${esc(T(k))}</li>`).join("")}</ol>`;
+    } else {
+      ingHtml = `<h2>${esc(T("r.ingredients"))}</h2>${ingList(expand(r.id, 1))}`;
+      stepsHtml = `<h2>${esc(T("r.steps"))}</h2>`;
+      for (const [b, n] of r.uses) {
+        const br = R(b); time += br.time;
+        stepsHtml += `<h3>${esc(T("r.make_first"))}: ${esc(T(br.name))} (${n} ${esc(T("r.portion"))})</h3><ol class="steps">${stepsOf(br).map((k) => `<li>${esc(T(k))}</li>`).join("")}</ol>`;
+      }
+      if (r.uses.length) stepsHtml += `<h3>${esc(T(r.name))}</h3>`;
+      stepsHtml += `<ol class="steps">${r.steps.map((k) => `<li>${esc(T(k))}</li>`).join("")}</ol>`;
+    }
+    html += `<p class="muted">⏱ ${esc(T("r.time"))}: ${time} ${esc(T("r.min"))}</p>
+      <h2>${esc(T("r.per_portion"))}</h2>${nutrRow(perPortion)}
+      <div class="cols"><div>${ingHtml}</div><div>${stepsHtml}</div></div>`;
+    setTimeout(() => {
+      const c = $("#batchT");
+      if (c) c.addEventListener("change", () => { state.batch = c.checked; store.set("batch", c.checked); render(); });
+    });
+    return html;
+  }
+
+  function pageBatch() {
+    const s = state.season, uses = baseUses(s), key = "ticks." + s;
+    const ticks = store.get(key, {});
+    const steps = DATA.guide[s].map((g, i) => {
+      const txt = (state.src === "superu" && g.text_superu) ? g.text_superu : g.text;
+      const chips = g.recipes.map((id) => `<a class="chip" href="${link("recipe.html", { id })}">${esc(T(R(id).name))}</a>`).join(" ");
+      return `<li class="${ticks[i] ? "done" : ""}"><label><input type="checkbox" data-i="${i}" ${ticks[i] ? "checked" : ""}>
+        <span class="clock">${esc(g.clock)}</span> <span>${esc(T(txt))}</span></label>${chips ? `<div class="chips">${chips}</div>` : ""}</li>`;
+    }).join("");
+    const order = DATA.recipes.filter((r) => r.kind === "base" && uses[r.id]);
+    const rows = order.map((b) => {
+      const byPlace = { fridge: [], freezer: [], cupboard: [], midweek: [] };
+      for (const u of uses[b.id]) byPlace[storagePlace(b, u.day)].push(T("day." + u.day));
+      const cell = (k) => byPlace[k].join(", ");
+      const fr = [cell("fridge"), cell("cupboard") && "🗄️ " + cell("cupboard"), cell("midweek") && "⚠️ " + cell("midweek")].filter(Boolean).join(" · ");
+      return `<tr><td><a href="${link("recipe.html", { id: b.id })}">${esc(T(b.name))}</a></td><td class="num">${uses[b.id].length}</td><td>${esc(fr)}</td><td>${esc(cell("freezer"))}</td></tr>`;
+    }).join("");
+    setTimeout(() => {
+      document.querySelectorAll(".guide input[type=checkbox]").forEach((c) => c.addEventListener("change", () => {
+        const t = store.get(key, {}); t[c.dataset.i] = c.checked; store.set(key, t);
+        c.closest("li").classList.toggle("done", c.checked);
+      }));
+      const rb = $("#resetTicks"); if (rb) rb.addEventListener("click", () => { store.set(key, {}); render(); });
+    });
+    return `<h1>${esc(T("batch.title"))} ${s === "winter" ? "❄️" : "☀️"}</h1><p>${esc(T("batch.intro"))}</p>
+      <ol class="guide">${steps}</ol><p><button type="button" class="tg" id="resetTicks">${esc(T("batch.reset"))}</button></p>
+      <h2>${esc(T("batch.where"))}</h2>
+      <p class="legend">🗄️ ${esc(T("batch.cupboard"))} · ⚠️ ${esc(T("batch.midweek"))}</p>
+      <div class="tablewrap"><table class="plan"><thead><tr><th>${esc(T("batch.component"))}</th><th>${esc(T("r.portions"))}</th><th>🍲 ${esc(T("batch.fridge"))}</th><th>🧊 ${esc(T("batch.freezer"))}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  // ------------------------------------------------------------------ shopping
+  function productFor(ing) {
+    const list = PRICES.products.filter((p) => p.ingredient === ing);
+    if (!list.length) return null;
+    if (ing === "tofu" || ing === "tvp") return list.find((p) => p.source === state.src) || list[0];
+    return list.find((p) => p.source === "superu") || list[0];
+  }
+  function weeklyNeed(season) {
+    const map = {};
+    for (const day of DATA.plan[season]) for (const rid of day) { const e = expand(rid, 1); for (const k in e) map[k] = (map[k] || 0) + e[k]; }
+    return map;
+  }
+  function simulate(season) {
+    const need = weeklyNeed(season), lots = {}, weeks = [];
+    for (let w = 0; w < CYCLE_WEEKS; w++) {
+      const items = [];
+      for (const ing in need) {
+        const p = productFor(ing); if (!p) continue;
+        lots[ing] = (lots[ing] || []).filter((l) => l.exp >= w && l.qty > 0.01);
+        let rem = need[ing];
+        for (const l of lots[ing]) { const take = Math.min(l.qty, rem); l.qty -= take; rem -= take; if (rem <= 0.01) break; }
+        let packs = 0;
+        if (rem > 0.01) {
+          packs = Math.ceil(rem / p.pack_g - 1e-9);
+          const left = packs * p.pack_g - rem;
+          lots[ing].push({ qty: left, exp: p.shelf_weeks ? w + p.shelf_weeks - 1 : 1e9 });
+        }
+        items.push({ ing, need: need[ing], packs, product: p, cost: packs * p.price_eur });
+      }
+      weeks.push(items);
+    }
+    return weeks;
+  }
+  function pageShopping() {
+    const s = state.season, weeks = simulate(s);
+    let w = Math.min(CYCLE_WEEKS, Math.max(1, parseInt(store.get("shopweek", 1), 10) || 1));
+    const items = weeks[w - 1];
+    const total = items.reduce((a, x) => a + x.cost, 0);
+    const avg = weeks.reduce((a, it) => a + it.reduce((b, x) => b + x.cost, 0), 0) / CYCLE_WEEKS;
+    const aisles = ["produce", "dairy", "protein", "grains", "frozen", "pantry", "spices"];
+    const buy = items.filter((x) => x.packs > 0), stock = items.filter((x) => x.packs === 0);
+    const lasts = (x) => { const wk = Math.min(x.product.pack_g * x.packs / x.need, x.product.shelf_weeks || 1e9); return wk >= 1.95 ? ` · ${esc(T("shop.lasts", { n: fmtN(Math.floor(wk)) }))}` : ""; };
+    const row = (x) => {
+      const p = x.product;
+      const flags = [p.estimated ? `<span class="flag">${esc(T("shop.estimated"))}</span>` : "", p.source !== "superu" ? `<span class="flag alt">${esc(T("shop.other_shop"))}</span>` : ""].join(" ");
+      const name = p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name);
+      return `<tr><td><label><input type="checkbox"> <b>${esc(T("i." + x.ing))}</b></label><br><span class="muted small">${name} ${flags}</span></td>
+        <td class="num">${fmtQty(x.ing, x.need)}</td><td class="num">${x.packs} × ${fmtEur(p.price_eur)}<br><span class="muted small">${esc(T("shop.pack"))} ${fmtQty(x.ing, p.pack_g)}${lasts(x)}</span></td><td class="num"><b>${fmtEur(x.cost)}</b></td></tr>`;
+    };
+    const body = aisles.map((a) => {
+      const list = buy.filter((x) => DATA.ingredients[x.ing].aisle === a);
+      return list.length ? `<tr class="aisle"><th colspan="4">${esc(T("aisle." + a))}</th></tr>` + list.map(row).join("") : "";
+    }).join("");
+    const tabs = Array.from({ length: CYCLE_WEEKS }, (_, i) => {
+      const t = weeks[i].reduce((a, x) => a + x.cost, 0);
+      return `<button type="button" class="tg ${i + 1 === w ? "on" : ""}" data-week="${i + 1}">${esc(T("shop.week"))} ${i + 1}<br><small>${fmtEur(t)}</small></button>`;
+    }).join("");
+    setTimeout(() => {
+      document.querySelectorAll("[data-week]").forEach((b) => b.addEventListener("click", () => { store.set("shopweek", +b.dataset.week); render(); }));
+      const pb = $("#printBtn"); if (pb) pb.addEventListener("click", () => window.print());
+    });
+    return `<h1>${esc(T("shop.title"))} ${s === "winter" ? "❄️" : "☀️"} ${state.src === "asian" ? "🥢" : "🛒"}</h1>
+      <p>${esc(T("shop.intro", { date: fmtDate(PRICES.scraped_at) }))}</p><p class="muted">${esc(T("shop.cycle", { n: CYCLE_WEEKS }))}</p>
+      <div class="weeks">${tabs}</div>
+      <div class="totals"><div><span>${esc(T("shop.total"))}</span><b>${fmtEur(total)}</b></div>
+        <div><span>${esc(T("shop.avg", { n: CYCLE_WEEKS }))}</span><b>${fmtEur(avg)}</b></div>
+        <button type="button" class="tg noprint" id="printBtn">🖨️ ${esc(T("shop.print"))}</button></div>
+      <div class="tablewrap"><table class="shop"><thead><tr><th></th><th>${esc(T("shop.need"))}</th><th>${esc(T("shop.buy"))}</th><th>${esc(T("shop.price"))}</th></tr></thead>
+      <tbody>${body}</tbody><tfoot><tr><th colspan="3">${esc(T("shop.total"))}</th><th class="num">${fmtEur(total)}</th></tr></tfoot></table></div>
+      ${stock.length ? `<h2>${esc(T("shop.stock"))}</h2><p class="muted">${stock.map((x) => esc(T("i." + x.ing))).join(" · ")}</p>` : ""}`;
+  }
+
+  // ------------------------------------------------------------------ boot
+  async function getJSON(u) { const r = await fetch(u, { cache: "no-cache" }); if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }
+  async function loadLang() {
+    if (state.lang === "en") { STR = STR_EN; return; }
+    try { STR = await getJSON("data/i18n/" + state.lang + ".json"); } catch (e) { STR = STR_EN; }
+  }
+  function render() {
+    document.documentElement.lang = state.lang;
+    document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+    header();
+    const page = document.body.dataset.page;
+    const fn = { home: pageHome, plan: pagePlan, recipes: pageRecipes, recipe: pageRecipe, batch: pageBatch, shopping: pageShopping }[page];
+    $("#main").innerHTML = fn();
+    const h1 = $("#main h1");
+    document.title = (h1 ? h1.textContent + " · " : "") + T("site.title");
+    footer();
+  }
+  async function boot() {
+    try {
+      [DATA, PRICES, STR_EN] = await Promise.all([getJSON("data/site.json"), getJSON("data/prices.json"), getJSON("data/i18n/en.json")]);
+      if (!LANGS[state.lang]) state.lang = "fr";
+      await loadLang();
+      render();
+    } catch (e) {
+      $("#main").innerHTML = `<p class="warn">Could not load data: ${esc(e.message)}</p>`;
+    }
+  }
+  window.MP = { state, expand, nutrition, weekAverage, simulate, dayNutrition };
+  boot();
+})();

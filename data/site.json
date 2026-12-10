@@ -1,0 +1,2798 @@
+{
+ "ingredients": {
+  "fromage_blanc": {
+   "aisle": "dairy",
+   "kcal": 46,
+   "p": 7.5,
+   "c": 4,
+   "f": 0.2,
+   "fib": 0
+  },
+  "egg": {
+   "aisle": "dairy",
+   "kcal": 140,
+   "p": 12.5,
+   "c": 0.5,
+   "f": 10,
+   "fib": 0
+  },
+  "cottage": {
+   "aisle": "dairy",
+   "kcal": 100,
+   "p": 11,
+   "c": 3,
+   "f": 4.5,
+   "fib": 0
+  },
+  "grana": {
+   "aisle": "dairy",
+   "kcal": 390,
+   "p": 33,
+   "c": 0,
+   "f": 28,
+   "fib": 0
+  },
+  "emmental": {
+   "aisle": "dairy",
+   "kcal": 380,
+   "p": 28,
+   "c": 0,
+   "f": 30,
+   "fib": 0
+  },
+  "tofu": {
+   "aisle": "protein",
+   "kcal": 125,
+   "p": 13,
+   "c": 1.5,
+   "f": 7.5,
+   "fib": 1
+  },
+  "tvp": {
+   "aisle": "protein",
+   "kcal": 340,
+   "p": 50,
+   "c": 15,
+   "f": 1.5,
+   "fib": 17
+  },
+  "lentil": {
+   "aisle": "protein",
+   "kcal": 340,
+   "p": 24,
+   "c": 46,
+   "f": 1.5,
+   "fib": 12
+  },
+  "chickpea": {
+   "aisle": "protein",
+   "kcal": 130,
+   "p": 7.5,
+   "c": 17,
+   "f": 2.5,
+   "fib": 7
+  },
+  "oats": {
+   "aisle": "grains",
+   "kcal": 370,
+   "p": 13,
+   "c": 58,
+   "f": 7,
+   "fib": 10
+  },
+  "bulgur": {
+   "aisle": "grains",
+   "kcal": 350,
+   "p": 12,
+   "c": 64,
+   "f": 1.5,
+   "fib": 10
+  },
+  "pasta": {
+   "aisle": "grains",
+   "kcal": 350,
+   "p": 13,
+   "c": 62,
+   "f": 2.5,
+   "fib": 8
+  },
+  "couscous": {
+   "aisle": "grains",
+   "kcal": 355,
+   "p": 12,
+   "c": 68,
+   "f": 1.8,
+   "fib": 6
+  },
+  "bread": {
+   "aisle": "grains",
+   "kcal": 250,
+   "p": 9,
+   "c": 42,
+   "f": 4,
+   "fib": 6
+  },
+  "brick": {
+   "aisle": "grains",
+   "kcal": 300,
+   "p": 8,
+   "c": 62,
+   "f": 1.5,
+   "fib": 2
+  },
+  "tomato_pulp": {
+   "aisle": "pantry",
+   "kcal": 22,
+   "p": 1.1,
+   "c": 3.5,
+   "f": 0.2,
+   "fib": 1.2
+  },
+  "tomato_paste": {
+   "aisle": "pantry",
+   "kcal": 85,
+   "p": 4.5,
+   "c": 14,
+   "f": 0.4,
+   "fib": 4
+  },
+  "harissa": {
+   "aisle": "pantry",
+   "kcal": 70,
+   "p": 3,
+   "c": 8,
+   "f": 3,
+   "fib": 5
+  },
+  "capers": {
+   "aisle": "pantry",
+   "kcal": 23,
+   "p": 2.4,
+   "c": 1.7,
+   "f": 0.9,
+   "fib": 3
+  },
+  "oil": {
+   "aisle": "pantry",
+   "kcal": 900,
+   "p": 0,
+   "c": 0,
+   "f": 100,
+   "fib": 0
+  },
+  "walnut": {
+   "aisle": "pantry",
+   "kcal": 690,
+   "p": 15,
+   "c": 7,
+   "f": 65,
+   "fib": 6.5
+  },
+  "stock": {
+   "aisle": "pantry",
+   "kcal": 250,
+   "p": 10,
+   "c": 30,
+   "f": 10,
+   "fib": 0
+  },
+  "cumin": {
+   "aisle": "spices",
+   "kcal": 375,
+   "p": 18,
+   "c": 34,
+   "f": 22,
+   "fib": 10
+  },
+  "carvi": {
+   "aisle": "spices",
+   "kcal": 330,
+   "p": 20,
+   "c": 12,
+   "f": 15,
+   "fib": 38
+  },
+  "coriander": {
+   "aisle": "spices",
+   "kcal": 300,
+   "p": 12,
+   "c": 13,
+   "f": 18,
+   "fib": 42
+  },
+  "paprika": {
+   "aisle": "spices",
+   "kcal": 280,
+   "p": 14,
+   "c": 20,
+   "f": 13,
+   "fib": 35
+  },
+  "ras": {
+   "aisle": "spices",
+   "kcal": 300,
+   "p": 12,
+   "c": 30,
+   "f": 12,
+   "fib": 30
+  },
+  "mint_dried": {
+   "aisle": "spices",
+   "kcal": 280,
+   "p": 20,
+   "c": 20,
+   "f": 6,
+   "fib": 40
+  },
+  "cinnamon": {
+   "aisle": "spices",
+   "kcal": 250,
+   "p": 4,
+   "c": 30,
+   "f": 1.2,
+   "fib": 53
+  },
+  "oregano": {
+   "aisle": "spices",
+   "kcal": 270,
+   "p": 9,
+   "c": 26,
+   "f": 4,
+   "fib": 42
+  },
+  "strawberry_frozen": {
+   "aisle": "frozen",
+   "kcal": 32,
+   "p": 0.7,
+   "c": 6,
+   "f": 0.3,
+   "fib": 2
+  },
+  "spinach_frozen": {
+   "aisle": "frozen",
+   "kcal": 23,
+   "p": 2.9,
+   "c": 1.5,
+   "f": 0.4,
+   "fib": 2.2
+  },
+  "couscous_veg_frozen": {
+   "aisle": "frozen",
+   "kcal": 30,
+   "p": 1.2,
+   "c": 5,
+   "f": 0.2,
+   "fib": 2.3
+  },
+  "broccoli_frozen": {
+   "aisle": "frozen",
+   "kcal": 34,
+   "p": 2.8,
+   "c": 4,
+   "f": 0.4,
+   "fib": 2.6
+  },
+  "cauliflower_frozen": {
+   "aisle": "frozen",
+   "kcal": 25,
+   "p": 1.9,
+   "c": 3,
+   "f": 0.3,
+   "fib": 2
+  },
+  "butternut": {
+   "aisle": "produce",
+   "kcal": 45,
+   "p": 1,
+   "c": 10,
+   "f": 0.1,
+   "fib": 2
+  },
+  "carrot": {
+   "aisle": "produce",
+   "kcal": 36,
+   "p": 0.8,
+   "c": 6.5,
+   "f": 0.3,
+   "fib": 2.7
+  },
+  "turnip": {
+   "aisle": "produce",
+   "kcal": 22,
+   "p": 0.8,
+   "c": 3.5,
+   "f": 0.2,
+   "fib": 2
+  },
+  "cabbage": {
+   "aisle": "produce",
+   "kcal": 28,
+   "p": 1.5,
+   "c": 4,
+   "f": 0.2,
+   "fib": 2.5
+  },
+  "leek": {
+   "aisle": "frozen",
+   "kcal": 30,
+   "p": 1.5,
+   "c": 4.5,
+   "f": 0.3,
+   "fib": 2.2
+  },
+  "onion": {
+   "aisle": "produce",
+   "kcal": 34,
+   "p": 1.2,
+   "c": 6,
+   "f": 0.2,
+   "fib": 1.8
+  },
+  "lemon": {
+   "aisle": "produce",
+   "kcal": 29,
+   "p": 1,
+   "c": 6,
+   "f": 0.3,
+   "fib": 2.8
+  },
+  "parsley": {
+   "aisle": "produce",
+   "kcal": 36,
+   "p": 3,
+   "c": 4,
+   "f": 0.8,
+   "fib": 3.3
+  },
+  "garlic": {
+   "aisle": "produce",
+   "kcal": 130,
+   "p": 6,
+   "c": 26,
+   "f": 0.5,
+   "fib": 2
+  },
+  "clementine": {
+   "aisle": "produce",
+   "kcal": 47,
+   "p": 0.9,
+   "c": 10,
+   "f": 0.2,
+   "fib": 1.7
+  },
+  "orange": {
+   "aisle": "produce",
+   "kcal": 47,
+   "p": 0.9,
+   "c": 9.5,
+   "f": 0.1,
+   "fib": 2.2
+  },
+  "pear": {
+   "aisle": "produce",
+   "kcal": 57,
+   "p": 0.4,
+   "c": 12,
+   "f": 0.1,
+   "fib": 3.1
+  },
+  "fennel": {
+   "aisle": "produce",
+   "kcal": 25,
+   "p": 1.2,
+   "c": 3,
+   "f": 0.2,
+   "fib": 3
+  },
+  "radish": {
+   "aisle": "produce",
+   "kcal": 16,
+   "p": 0.7,
+   "c": 2,
+   "f": 0.1,
+   "fib": 1.6
+  },
+  "celery": {
+   "aisle": "produce",
+   "kcal": 16,
+   "p": 0.7,
+   "c": 2,
+   "f": 0.2,
+   "fib": 1.6
+  },
+  "tomato": {
+   "aisle": "produce",
+   "kcal": 18,
+   "p": 0.9,
+   "c": 3,
+   "f": 0.2,
+   "fib": 1.2
+  },
+  "pepper": {
+   "aisle": "produce",
+   "kcal": 26,
+   "p": 1,
+   "c": 4.5,
+   "f": 0.3,
+   "fib": 1.8
+  },
+  "courgette": {
+   "aisle": "produce",
+   "kcal": 17,
+   "p": 1.2,
+   "c": 2.2,
+   "f": 0.3,
+   "fib": 1
+  },
+  "aubergine": {
+   "aisle": "produce",
+   "kcal": 25,
+   "p": 1,
+   "c": 3,
+   "f": 0.2,
+   "fib": 3
+  },
+  "cucumber": {
+   "aisle": "produce",
+   "kcal": 13,
+   "p": 0.6,
+   "c": 2,
+   "f": 0.1,
+   "fib": 0.7
+  },
+  "cherry_tomato": {
+   "aisle": "produce",
+   "kcal": 20,
+   "p": 1,
+   "c": 3.5,
+   "f": 0.2,
+   "fib": 1.3
+  },
+  "mint_fresh": {
+   "aisle": "produce",
+   "kcal": 44,
+   "p": 3.3,
+   "c": 5,
+   "f": 0.7,
+   "fib": 6.8
+  },
+  "nectarine": {
+   "aisle": "produce",
+   "kcal": 44,
+   "p": 1,
+   "c": 9,
+   "f": 0.3,
+   "fib": 1.7
+  },
+  "apricot": {
+   "aisle": "produce",
+   "kcal": 48,
+   "p": 1.4,
+   "c": 9,
+   "f": 0.4,
+   "fib": 2
+  },
+  "watermelon": {
+   "aisle": "produce",
+   "kcal": 30,
+   "p": 0.6,
+   "c": 7.5,
+   "f": 0.2,
+   "fib": 0.4
+  }
+ },
+ "subs_superu": {
+  "tvp": [
+   [
+    "lentil",
+    0.85
+   ],
+   [
+    "tofu",
+    1.7
+   ]
+  ]
+ },
+ "recipes": [
+  {
+   "id": "chorba",
+   "season": "winter",
+   "kind": "base",
+   "ingredients": [
+    [
+     "lentil",
+     85
+    ],
+    [
+     "bulgur",
+     10
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "carrot",
+     60
+    ],
+    [
+     "celery",
+     30
+    ],
+    [
+     "leek",
+     20
+    ],
+    [
+     "tomato_paste",
+     15
+    ],
+    [
+     "harissa",
+     5
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "coriander",
+     1
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "stock",
+     3
+    ],
+    [
+     "lemon",
+     10
+    ],
+    [
+     "parsley",
+     5
+    ]
+   ],
+   "uses": [],
+   "time": 40,
+   "name": "r.chorba.name",
+   "desc": "r.chorba.desc",
+   "steps": [
+    "r.chorba.s1",
+    "r.chorba.s2",
+    "r.chorba.s3",
+    "r.chorba.s4",
+    "r.chorba.s5"
+   ],
+   "storage": "r.chorba.storage",
+   "keeps_days": 4,
+   "freezes": true,
+   "fresh_only": false
+  },
+  {
+   "id": "tvp_mince",
+   "season": "both",
+   "kind": "base",
+   "ingredients": [
+    [
+     "tvp",
+     60
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "tomato_pulp",
+     100
+    ],
+    [
+     "tomato_paste",
+     20
+    ],
+    [
+     "harissa",
+     8
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "carvi",
+     1
+    ],
+    [
+     "paprika",
+     1
+    ],
+    [
+     "stock",
+     3
+    ]
+   ],
+   "uses": [],
+   "time": 25,
+   "name": "r.tvp_mince.name",
+   "desc": "r.tvp_mince.desc",
+   "steps": [
+    "r.tvp_mince.s1",
+    "r.tvp_mince.s2",
+    "r.tvp_mince.s3",
+    "r.tvp_mince.s4"
+   ],
+   "steps_superu": [
+    "r.tvp_mince.su1",
+    "r.tvp_mince.su2",
+    "r.tvp_mince.su3",
+    "r.tvp_mince.su4"
+   ],
+   "storage": "r.tvp_mince.storage",
+   "keeps_days": 4,
+   "freezes": true,
+   "fresh_only": false
+  },
+  {
+   "id": "omek_houria",
+   "season": "winter",
+   "kind": "base",
+   "ingredients": [
+    [
+     "carrot",
+     170
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "harissa",
+     8
+    ],
+    [
+     "carvi",
+     1
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "lemon",
+     10
+    ]
+   ],
+   "uses": [],
+   "time": 20,
+   "name": "r.omek_houria.name",
+   "desc": "r.omek_houria.desc",
+   "steps": [
+    "r.omek_houria.s1",
+    "r.omek_houria.s2",
+    "r.omek_houria.s3"
+   ],
+   "storage": "r.omek_houria.storage",
+   "keeps_days": 4,
+   "freezes": true,
+   "fresh_only": false
+  },
+  {
+   "id": "roast_veg",
+   "season": "winter",
+   "kind": "base",
+   "ingredients": [
+    [
+     "cauliflower_frozen",
+     150
+    ],
+    [
+     "butternut",
+     100
+    ],
+    [
+     "harissa",
+     5
+    ],
+    [
+     "cumin",
+     1
+    ]
+   ],
+   "uses": [],
+   "time": 35,
+   "name": "r.roast_veg.name",
+   "desc": "r.roast_veg.desc",
+   "steps": [
+    "r.roast_veg.s1",
+    "r.roast_veg.s2",
+    "r.roast_veg.s3"
+   ],
+   "storage": "r.roast_veg.storage",
+   "keeps_days": 5,
+   "freezes": false,
+   "fresh_only": false
+  },
+  {
+   "id": "markat",
+   "season": "winter",
+   "kind": "base",
+   "ingredients": [
+    [
+     "spinach_frozen",
+     300
+    ],
+    [
+     "chickpea",
+     130
+    ],
+    [
+     "tvp",
+     30
+    ],
+    [
+     "tomato_pulp",
+     100
+    ],
+    [
+     "tomato_paste",
+     15
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "harissa",
+     5
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "coriander",
+     1
+    ]
+   ],
+   "uses": [],
+   "time": 25,
+   "name": "r.markat.name",
+   "desc": "r.markat.desc",
+   "steps": [
+    "r.markat.s1",
+    "r.markat.s2",
+    "r.markat.s3"
+   ],
+   "steps_superu": [
+    "r.markat.su1",
+    "r.markat.su2",
+    "r.markat.su3"
+   ],
+   "storage": "r.markat.storage",
+   "keeps_days": 4,
+   "freezes": true,
+   "fresh_only": false
+  },
+  {
+   "id": "couscous_broth",
+   "season": "winter",
+   "kind": "base",
+   "ingredients": [
+    [
+     "couscous_veg_frozen",
+     220
+    ],
+    [
+     "butternut",
+     100
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "tomato_paste",
+     15
+    ],
+    [
+     "harissa",
+     5
+    ],
+    [
+     "ras",
+     2
+    ],
+    [
+     "chickpea",
+     80
+    ],
+    [
+     "oil",
+     2
+    ],
+    [
+     "stock",
+     3
+    ]
+   ],
+   "uses": [],
+   "time": 35,
+   "name": "r.couscous_broth.name",
+   "desc": "r.couscous_broth.desc",
+   "steps": [
+    "r.couscous_broth.s1",
+    "r.couscous_broth.s2",
+    "r.couscous_broth.s3"
+   ],
+   "storage": "r.couscous_broth.storage",
+   "keeps_days": 4,
+   "freezes": true,
+   "fresh_only": false
+  },
+  {
+   "id": "tajine_spinach",
+   "season": "winter",
+   "kind": "base",
+   "ingredients": [
+    [
+     "egg",
+     165
+    ],
+    [
+     "cottage",
+     180
+    ],
+    [
+     "spinach_frozen",
+     200
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "parsley",
+     10
+    ],
+    [
+     "emmental",
+     10
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "carvi",
+     1
+    ]
+   ],
+   "uses": [],
+   "time": 35,
+   "name": "r.tajine_spinach.name",
+   "desc": "r.tajine_spinach.desc",
+   "steps": [
+    "r.tajine_spinach.s1",
+    "r.tajine_spinach.s2",
+    "r.tajine_spinach.s3",
+    "r.tajine_spinach.s4"
+   ],
+   "storage": "r.tajine_spinach.storage",
+   "keeps_days": 4,
+   "freezes": true,
+   "fresh_only": false
+  },
+  {
+   "id": "tajine_courgette",
+   "season": "summer",
+   "kind": "base",
+   "ingredients": [
+    [
+     "egg",
+     165
+    ],
+    [
+     "cottage",
+     180
+    ],
+    [
+     "courgette",
+     250
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "parsley",
+     10
+    ],
+    [
+     "emmental",
+     10
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "carvi",
+     1
+    ]
+   ],
+   "uses": [],
+   "time": 35,
+   "name": "r.tajine_courgette.name",
+   "desc": "r.tajine_courgette.desc",
+   "steps": [
+    "r.tajine_courgette.s1",
+    "r.tajine_courgette.s2",
+    "r.tajine_courgette.s3",
+    "r.tajine_courgette.s4"
+   ],
+   "storage": "r.tajine_courgette.storage",
+   "keeps_days": 4,
+   "freezes": true,
+   "fresh_only": false
+  },
+  {
+   "id": "bulgur",
+   "season": "both",
+   "kind": "base",
+   "ingredients": [
+    [
+     "bulgur",
+     50
+    ]
+   ],
+   "uses": [],
+   "time": 15,
+   "name": "r.bulgur.name",
+   "desc": "r.bulgur.desc",
+   "steps": [
+    "r.bulgur.s1"
+   ],
+   "storage": "r.bulgur.storage",
+   "keeps_days": 4,
+   "freezes": true,
+   "fresh_only": false
+  },
+  {
+   "id": "tofu_feta",
+   "season": "both",
+   "kind": "base",
+   "ingredients": [
+    [
+     "tofu",
+     100
+    ],
+    [
+     "lemon",
+     10
+    ],
+    [
+     "mint_dried",
+     0.5
+    ],
+    [
+     "oregano",
+     0.3
+    ]
+   ],
+   "uses": [],
+   "time": 5,
+   "name": "r.tofu_feta.name",
+   "desc": "r.tofu_feta.desc",
+   "steps": [
+    "r.tofu_feta.s1",
+    "r.tofu_feta.s2"
+   ],
+   "storage": "r.tofu_feta.storage",
+   "keeps_days": 5,
+   "freezes": false,
+   "fresh_only": false
+  },
+  {
+   "id": "boiled_egg",
+   "season": "both",
+   "kind": "base",
+   "ingredients": [
+    [
+     "egg",
+     55
+    ]
+   ],
+   "uses": [],
+   "time": 12,
+   "name": "r.boiled_egg.name",
+   "desc": "r.boiled_egg.desc",
+   "steps": [
+    "r.boiled_egg.s1"
+   ],
+   "storage": "r.boiled_egg.storage",
+   "keeps_days": 7,
+   "freezes": false,
+   "fresh_only": false
+  },
+  {
+   "id": "oat_jar",
+   "season": "both",
+   "kind": "base",
+   "ingredients": [
+    [
+     "oats",
+     30
+    ],
+    [
+     "walnut",
+     8
+    ],
+    [
+     "strawberry_frozen",
+     100
+    ],
+    [
+     "cinnamon",
+     1
+    ]
+   ],
+   "uses": [],
+   "time": 2,
+   "name": "r.oat_jar.name",
+   "desc": "r.oat_jar.desc",
+   "steps": [
+    "r.oat_jar.s1"
+   ],
+   "storage": "r.oat_jar.storage",
+   "keeps_days": 30,
+   "freezes": false,
+   "fresh_only": false
+  },
+  {
+   "id": "dip",
+   "season": "both",
+   "kind": "base",
+   "ingredients": [
+    [
+     "fromage_blanc",
+     250
+    ],
+    [
+     "garlic",
+     2
+    ],
+    [
+     "cumin",
+     0.5
+    ],
+    [
+     "harissa",
+     3
+    ]
+   ],
+   "uses": [],
+   "time": 3,
+   "name": "r.dip.name",
+   "desc": "r.dip.desc",
+   "steps": [
+    "r.dip.s1"
+   ],
+   "storage": "r.dip.storage",
+   "keeps_days": 5,
+   "freezes": false,
+   "fresh_only": false
+  },
+  {
+   "id": "lentil_salad_base",
+   "season": "summer",
+   "kind": "base",
+   "ingredients": [
+    [
+     "lentil",
+     85
+    ],
+    [
+     "bulgur",
+     15
+    ]
+   ],
+   "uses": [],
+   "time": 25,
+   "name": "r.lentil_salad_base.name",
+   "desc": "r.lentil_salad_base.desc",
+   "steps": [
+    "r.lentil_salad_base.s1",
+    "r.lentil_salad_base.s2"
+   ],
+   "storage": "r.lentil_salad_base.storage",
+   "keeps_days": 4,
+   "freezes": true,
+   "fresh_only": false
+  },
+  {
+   "id": "mechouia",
+   "season": "summer",
+   "kind": "base",
+   "ingredients": [
+    [
+     "pepper",
+     100
+    ],
+    [
+     "tomato",
+     80
+    ],
+    [
+     "onion",
+     20
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "carvi",
+     1
+    ],
+    [
+     "coriander",
+     1
+    ],
+    [
+     "lemon",
+     5
+    ],
+    [
+     "harissa",
+     3
+    ]
+   ],
+   "uses": [],
+   "time": 35,
+   "name": "r.mechouia.name",
+   "desc": "r.mechouia.desc",
+   "steps": [
+    "r.mechouia.s1",
+    "r.mechouia.s2",
+    "r.mechouia.s3"
+   ],
+   "storage": "r.mechouia.storage",
+   "keeps_days": 4,
+   "freezes": true,
+   "fresh_only": false
+  },
+  {
+   "id": "chakchouka_base",
+   "season": "summer",
+   "kind": "base",
+   "ingredients": [
+    [
+     "pepper",
+     150
+    ],
+    [
+     "tomato",
+     200
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "harissa",
+     8
+    ],
+    [
+     "carvi",
+     1
+    ]
+   ],
+   "uses": [],
+   "time": 25,
+   "name": "r.chakchouka_base.name",
+   "desc": "r.chakchouka_base.desc",
+   "steps": [
+    "r.chakchouka_base.s1",
+    "r.chakchouka_base.s2",
+    "r.chakchouka_base.s3"
+   ],
+   "storage": "r.chakchouka_base.storage",
+   "keeps_days": 4,
+   "freezes": true,
+   "fresh_only": false
+  },
+  {
+   "id": "felfel_mahchi",
+   "season": "summer",
+   "kind": "base",
+   "ingredients": [
+    [
+     "pepper",
+     300
+    ],
+    [
+     "tvp",
+     40
+    ],
+    [
+     "bulgur",
+     25
+    ],
+    [
+     "egg",
+     55
+    ],
+    [
+     "tomato_pulp",
+     100
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "parsley",
+     10
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "harissa",
+     5
+    ],
+    [
+     "cumin",
+     1
+    ]
+   ],
+   "uses": [],
+   "time": 50,
+   "name": "r.felfel_mahchi.name",
+   "desc": "r.felfel_mahchi.desc",
+   "steps": [
+    "r.felfel_mahchi.s1",
+    "r.felfel_mahchi.s2",
+    "r.felfel_mahchi.s3",
+    "r.felfel_mahchi.s4"
+   ],
+   "steps_superu": [
+    "r.felfel_mahchi.su1",
+    "r.felfel_mahchi.su2",
+    "r.felfel_mahchi.su3",
+    "r.felfel_mahchi.su4"
+   ],
+   "storage": "r.felfel_mahchi.storage",
+   "keeps_days": 4,
+   "freezes": true,
+   "fresh_only": false
+  },
+  {
+   "id": "bf_jar",
+   "season": "both",
+   "kind": "breakfast",
+   "ingredients": [
+    [
+     "fromage_blanc",
+     350
+    ]
+   ],
+   "uses": [
+    [
+     "oat_jar",
+     1
+    ]
+   ],
+   "time": 1,
+   "name": "r.bf_jar.name",
+   "desc": "r.bf_jar.desc",
+   "steps": [
+    "r.bf_jar.s1",
+    "r.bf_jar.s2"
+   ],
+   "fresh_only": false
+  },
+  {
+   "id": "bf_scramble_w",
+   "season": "winter",
+   "kind": "breakfast",
+   "ingredients": [
+    [
+     "egg",
+     55
+    ],
+    [
+     "tofu",
+     150
+    ],
+    [
+     "bread",
+     25
+    ],
+    [
+     "spinach_frozen",
+     100
+    ],
+    [
+     "tomato_pulp",
+     100
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "harissa",
+     5
+    ],
+    [
+     "cumin",
+     0.5
+    ]
+   ],
+   "uses": [],
+   "time": 7,
+   "name": "r.bf_scramble_w.name",
+   "desc": "r.bf_scramble_w.desc",
+   "steps": [
+    "r.bf_scramble_w.s1",
+    "r.bf_scramble_w.s2",
+    "r.bf_scramble_w.s3"
+   ],
+   "fresh_only": true
+  },
+  {
+   "id": "bf_scramble_s",
+   "season": "summer",
+   "kind": "breakfast",
+   "ingredients": [
+    [
+     "egg",
+     55
+    ],
+    [
+     "tofu",
+     150
+    ],
+    [
+     "bread",
+     30
+    ],
+    [
+     "pepper",
+     80
+    ],
+    [
+     "tomato",
+     80
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "harissa",
+     5
+    ],
+    [
+     "cumin",
+     0.5
+    ]
+   ],
+   "uses": [],
+   "time": 7,
+   "name": "r.bf_scramble_s.name",
+   "desc": "r.bf_scramble_s.desc",
+   "steps": [
+    "r.bf_scramble_s.s1",
+    "r.bf_scramble_s.s2",
+    "r.bf_scramble_s.s3"
+   ],
+   "fresh_only": true
+  },
+  {
+   "id": "lu_chorba",
+   "season": "winter",
+   "kind": "lunch",
+   "ingredients": [
+    [
+     "fromage_blanc",
+     250
+    ],
+    [
+     "carrot",
+     100
+    ],
+    [
+     "mint_dried",
+     0.5
+    ]
+   ],
+   "uses": [
+    [
+     "chorba",
+     1
+    ]
+   ],
+   "time": 5,
+   "name": "r.lu_chorba.name",
+   "desc": "r.lu_chorba.desc",
+   "steps": [
+    "r.lu_chorba.s1",
+    "r.lu_chorba.s2"
+   ],
+   "fresh_only": false
+  },
+  {
+   "id": "lu_bowl_w",
+   "season": "winter",
+   "kind": "lunch",
+   "ingredients": [
+    [
+     "fromage_blanc",
+     100
+    ],
+    [
+     "garlic",
+     1
+    ],
+    [
+     "lemon",
+     5
+    ]
+   ],
+   "uses": [
+    [
+     "bulgur",
+     1
+    ],
+    [
+     "tvp_mince",
+     1
+    ],
+    [
+     "omek_houria",
+     1
+    ]
+   ],
+   "time": 4,
+   "name": "r.lu_bowl_w.name",
+   "desc": "r.lu_bowl_w.desc",
+   "steps": [
+    "r.lu_bowl_w.s1",
+    "r.lu_bowl_w.s2",
+    "r.lu_bowl_w.s3"
+   ],
+   "fresh_only": false
+  },
+  {
+   "id": "lu_winter_salad",
+   "season": "winter",
+   "kind": "lunch",
+   "ingredients": [
+    [
+     "chickpea",
+     160
+    ],
+    [
+     "lemon",
+     15
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "harissa",
+     5
+    ],
+    [
+     "parsley",
+     7
+    ]
+   ],
+   "uses": [
+    [
+     "roast_veg",
+     1
+    ],
+    [
+     "tofu_feta",
+     1
+    ],
+    [
+     "boiled_egg",
+     1
+    ]
+   ],
+   "time": 4,
+   "name": "r.lu_winter_salad.name",
+   "desc": "r.lu_winter_salad.desc",
+   "steps": [
+    "r.lu_winter_salad.s1",
+    "r.lu_winter_salad.s2",
+    "r.lu_winter_salad.s3"
+   ],
+   "fresh_only": false
+  },
+  {
+   "id": "lu_lentil_salad",
+   "season": "summer",
+   "kind": "lunch",
+   "ingredients": [
+    [
+     "tomato",
+     100
+    ],
+    [
+     "cucumber",
+     100
+    ],
+    [
+     "onion",
+     20
+    ],
+    [
+     "parsley",
+     10
+    ],
+    [
+     "mint_fresh",
+     3
+    ],
+    [
+     "oil",
+     7
+    ],
+    [
+     "lemon",
+     15
+    ],
+    [
+     "harissa",
+     5
+    ],
+    [
+     "fromage_blanc",
+     250
+    ]
+   ],
+   "uses": [
+    [
+     "lentil_salad_base",
+     1
+    ]
+   ],
+   "time": 6,
+   "name": "r.lu_lentil_salad.name",
+   "desc": "r.lu_lentil_salad.desc",
+   "steps": [
+    "r.lu_lentil_salad.s1",
+    "r.lu_lentil_salad.s2",
+    "r.lu_lentil_salad.s3"
+   ],
+   "fresh_only": false
+  },
+  {
+   "id": "lu_bowl_s",
+   "season": "summer",
+   "kind": "lunch",
+   "ingredients": [
+    [
+     "fromage_blanc",
+     100
+    ],
+    [
+     "garlic",
+     1
+    ],
+    [
+     "lemon",
+     5
+    ]
+   ],
+   "uses": [
+    [
+     "bulgur",
+     1
+    ],
+    [
+     "tvp_mince",
+     1
+    ],
+    [
+     "mechouia",
+     1
+    ]
+   ],
+   "time": 4,
+   "name": "r.lu_bowl_s.name",
+   "desc": "r.lu_bowl_s.desc",
+   "steps": [
+    "r.lu_bowl_s.s1",
+    "r.lu_bowl_s.s2",
+    "r.lu_bowl_s.s3"
+   ],
+   "fresh_only": false
+  },
+  {
+   "id": "lu_salade_tunisienne",
+   "season": "summer",
+   "kind": "lunch",
+   "ingredients": [
+    [
+     "chickpea",
+     160
+    ],
+    [
+     "tomato",
+     120
+    ],
+    [
+     "cucumber",
+     100
+    ],
+    [
+     "pepper",
+     50
+    ],
+    [
+     "onion",
+     20
+    ],
+    [
+     "parsley",
+     10
+    ],
+    [
+     "capers",
+     5
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "lemon",
+     15
+    ],
+    [
+     "harissa",
+     5
+    ]
+   ],
+   "uses": [
+    [
+     "tofu_feta",
+     1
+    ],
+    [
+     "boiled_egg",
+     1
+    ]
+   ],
+   "time": 6,
+   "name": "r.lu_salade_tunisienne.name",
+   "desc": "r.lu_salade_tunisienne.desc",
+   "steps": [
+    "r.lu_salade_tunisienne.s1",
+    "r.lu_salade_tunisienne.s2",
+    "r.lu_salade_tunisienne.s3"
+   ],
+   "fresh_only": false
+  },
+  {
+   "id": "sn_fruit_w",
+   "season": "winter",
+   "kind": "snack",
+   "ingredients": [
+    [
+     "fromage_blanc",
+     250
+    ],
+    [
+     "clementine",
+     120
+    ],
+    [
+     "cinnamon",
+     0.5
+    ]
+   ],
+   "uses": [],
+   "time": 1,
+   "name": "r.sn_fruit_w.name",
+   "desc": "r.sn_fruit_w.desc",
+   "steps": [
+    "r.sn_fruit_w.s1"
+   ],
+   "fresh_only": false
+  },
+  {
+   "id": "sn_fruit_s",
+   "season": "summer",
+   "kind": "snack",
+   "ingredients": [
+    [
+     "fromage_blanc",
+     250
+    ],
+    [
+     "nectarine",
+     150
+    ],
+    [
+     "cinnamon",
+     0.5
+    ]
+   ],
+   "uses": [],
+   "time": 1,
+   "name": "r.sn_fruit_s.name",
+   "desc": "r.sn_fruit_s.desc",
+   "steps": [
+    "r.sn_fruit_s.s1"
+   ],
+   "fresh_only": false
+  },
+  {
+   "id": "sn_dip_w",
+   "season": "winter",
+   "kind": "snack",
+   "ingredients": [
+    [
+     "carrot",
+     50
+    ],
+    [
+     "fennel",
+     75
+    ],
+    [
+     "radish",
+     60
+    ]
+   ],
+   "uses": [
+    [
+     "dip",
+     1
+    ]
+   ],
+   "time": 3,
+   "name": "r.sn_dip_w.name",
+   "desc": "r.sn_dip_w.desc",
+   "steps": [
+    "r.sn_dip_w.s1"
+   ],
+   "fresh_only": false
+  },
+  {
+   "id": "sn_dip_s",
+   "season": "summer",
+   "kind": "snack",
+   "ingredients": [
+    [
+     "cucumber",
+     70
+    ],
+    [
+     "pepper",
+     50
+    ],
+    [
+     "cherry_tomato",
+     60
+    ]
+   ],
+   "uses": [
+    [
+     "dip",
+     1
+    ]
+   ],
+   "time": 3,
+   "name": "r.sn_dip_s.name",
+   "desc": "r.sn_dip_s.desc",
+   "steps": [
+    "r.sn_dip_s.s1"
+   ],
+   "fresh_only": false
+  },
+  {
+   "id": "di_ojja",
+   "season": "winter",
+   "kind": "dinner",
+   "ingredients": [
+    [
+     "tomato_pulp",
+     400
+    ],
+    [
+     "spinach_frozen",
+     150
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "harissa",
+     10
+    ],
+    [
+     "carvi",
+     1
+    ],
+    [
+     "egg",
+     110
+    ],
+    [
+     "tofu",
+     150
+    ],
+    [
+     "bread",
+     20
+    ]
+   ],
+   "uses": [],
+   "time": 15,
+   "name": "r.di_ojja.name",
+   "desc": "r.di_ojja.desc",
+   "steps": [
+    "r.di_ojja.s1",
+    "r.di_ojja.s2",
+    "r.di_ojja.s3",
+    "r.di_ojja.s4"
+   ],
+   "fresh_only": true
+  },
+  {
+   "id": "di_lablabi",
+   "season": "winter",
+   "kind": "dinner",
+   "ingredients": [
+    [
+     "chickpea",
+     220
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "cumin",
+     2
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "egg",
+     55
+    ],
+    [
+     "bread",
+     20
+    ],
+    [
+     "harissa",
+     5
+    ],
+    [
+     "capers",
+     5
+    ],
+    [
+     "lemon",
+     10
+    ],
+    [
+     "stock",
+     3
+    ],
+    [
+     "fromage_blanc",
+     150
+    ]
+   ],
+   "uses": [],
+   "time": 10,
+   "name": "r.di_lablabi.name",
+   "desc": "r.di_lablabi.desc",
+   "steps": [
+    "r.di_lablabi.s1",
+    "r.di_lablabi.s2",
+    "r.di_lablabi.s3",
+    "r.di_lablabi.s4"
+   ],
+   "fresh_only": true
+  },
+  {
+   "id": "di_makarouna_w",
+   "season": "winter",
+   "kind": "dinner",
+   "ingredients": [
+    [
+     "pasta",
+     50
+    ],
+    [
+     "broccoli_frozen",
+     250
+    ],
+    [
+     "grana",
+     10
+    ],
+    [
+     "harissa",
+     5
+    ]
+   ],
+   "uses": [
+    [
+     "tvp_mince",
+     1
+    ]
+   ],
+   "time": 12,
+   "name": "r.di_makarouna_w.name",
+   "desc": "r.di_makarouna_w.desc",
+   "steps": [
+    "r.di_makarouna_w.s1",
+    "r.di_makarouna_w.s2",
+    "r.di_makarouna_w.s3"
+   ],
+   "fresh_only": false
+  },
+  {
+   "id": "di_tajine_w",
+   "season": "winter",
+   "kind": "dinner",
+   "ingredients": [
+    [
+     "carrot",
+     100
+    ],
+    [
+     "lemon",
+     5
+    ]
+   ],
+   "uses": [
+    [
+     "tajine_spinach",
+     1
+    ]
+   ],
+   "time": 5,
+   "name": "r.di_tajine_w.name",
+   "desc": "r.di_tajine_w.desc",
+   "steps": [
+    "r.di_tajine_w.s1",
+    "r.di_tajine_w.s2"
+   ],
+   "fresh_only": false
+  },
+  {
+   "id": "di_markat",
+   "season": "winter",
+   "kind": "dinner",
+   "ingredients": [
+    [
+     "fromage_blanc",
+     150
+    ],
+    [
+     "cumin",
+     0.5
+    ]
+   ],
+   "uses": [
+    [
+     "markat",
+     1
+    ]
+   ],
+   "time": 5,
+   "name": "r.di_markat.name",
+   "desc": "r.di_markat.desc",
+   "steps": [
+    "r.di_markat.s1",
+    "r.di_markat.s2"
+   ],
+   "fresh_only": false
+  },
+  {
+   "id": "di_brik_w",
+   "season": "winter",
+   "kind": "dinner",
+   "ingredients": [
+    [
+     "brick",
+     30
+    ],
+    [
+     "egg",
+     110
+    ],
+    [
+     "tofu",
+     100
+    ],
+    [
+     "parsley",
+     5
+    ],
+    [
+     "capers",
+     5
+    ],
+    [
+     "harissa",
+     5
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "carrot",
+     150
+    ],
+    [
+     "orange",
+     60
+    ],
+    [
+     "carvi",
+     0.5
+    ],
+    [
+     "lemon",
+     5
+    ],
+    [
+     "fromage_blanc",
+     150
+    ],
+    [
+     "cinnamon",
+     0.5
+    ]
+   ],
+   "uses": [],
+   "time": 15,
+   "name": "r.di_brik_w.name",
+   "desc": "r.di_brik_w.desc",
+   "steps": [
+    "r.di_brik_w.s1",
+    "r.di_brik_w.s2",
+    "r.di_brik_w.s3",
+    "r.di_brik_w.s4",
+    "r.di_brik_w.s5"
+   ],
+   "fresh_only": true
+  },
+  {
+   "id": "di_couscous_w",
+   "season": "winter",
+   "kind": "dinner",
+   "ingredients": [
+    [
+     "couscous",
+     30
+    ],
+    [
+     "tofu",
+     200
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "harissa",
+     5
+    ]
+   ],
+   "uses": [
+    [
+     "couscous_broth",
+     1
+    ]
+   ],
+   "time": 10,
+   "name": "r.di_couscous_w.name",
+   "desc": "r.di_couscous_w.desc",
+   "steps": [
+    "r.di_couscous_w.s1",
+    "r.di_couscous_w.s2",
+    "r.di_couscous_w.s3"
+   ],
+   "fresh_only": false
+  },
+  {
+   "id": "di_chakchouka",
+   "season": "summer",
+   "kind": "dinner",
+   "ingredients": [
+    [
+     "tofu",
+     150
+    ],
+    [
+     "egg",
+     110
+    ],
+    [
+     "bread",
+     25
+    ]
+   ],
+   "uses": [
+    [
+     "chakchouka_base",
+     1
+    ]
+   ],
+   "time": 8,
+   "name": "r.di_chakchouka.name",
+   "desc": "r.di_chakchouka.desc",
+   "steps": [
+    "r.di_chakchouka.s1",
+    "r.di_chakchouka.s2",
+    "r.di_chakchouka.s3"
+   ],
+   "fresh_only": false
+  },
+  {
+   "id": "di_felfel",
+   "season": "summer",
+   "kind": "dinner",
+   "ingredients": [
+    [
+     "fromage_blanc",
+     150
+    ],
+    [
+     "mint_fresh",
+     2
+    ]
+   ],
+   "uses": [
+    [
+     "felfel_mahchi",
+     1
+    ]
+   ],
+   "time": 5,
+   "name": "r.di_felfel.name",
+   "desc": "r.di_felfel.desc",
+   "steps": [
+    "r.di_felfel.s1",
+    "r.di_felfel.s2"
+   ],
+   "fresh_only": false
+  },
+  {
+   "id": "di_makarouna_s",
+   "season": "summer",
+   "kind": "dinner",
+   "ingredients": [
+    [
+     "pasta",
+     50
+    ],
+    [
+     "courgette",
+     250
+    ],
+    [
+     "grana",
+     10
+    ],
+    [
+     "harissa",
+     5
+    ]
+   ],
+   "uses": [
+    [
+     "tvp_mince",
+     1
+    ]
+   ],
+   "time": 12,
+   "name": "r.di_makarouna_s.name",
+   "desc": "r.di_makarouna_s.desc",
+   "steps": [
+    "r.di_makarouna_s.s1",
+    "r.di_makarouna_s.s2",
+    "r.di_makarouna_s.s3"
+   ],
+   "fresh_only": false
+  },
+  {
+   "id": "di_tajine_s",
+   "season": "summer",
+   "kind": "dinner",
+   "ingredients": [
+    [
+     "tomato",
+     150
+    ],
+    [
+     "onion",
+     15
+    ],
+    [
+     "lemon",
+     5
+    ]
+   ],
+   "uses": [
+    [
+     "tajine_courgette",
+     1
+    ]
+   ],
+   "time": 5,
+   "name": "r.di_tajine_s.name",
+   "desc": "r.di_tajine_s.desc",
+   "steps": [
+    "r.di_tajine_s.s1",
+    "r.di_tajine_s.s2"
+   ],
+   "fresh_only": false
+  },
+  {
+   "id": "di_kafteji",
+   "season": "summer",
+   "kind": "dinner",
+   "ingredients": [
+    [
+     "pepper",
+     120
+    ],
+    [
+     "courgette",
+     120
+    ],
+    [
+     "tomato",
+     80
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "egg",
+     55
+    ],
+    [
+     "tofu",
+     200
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "harissa",
+     10
+    ],
+    [
+     "carvi",
+     1
+    ],
+    [
+     "fromage_blanc",
+     150
+    ],
+    [
+     "mint_fresh",
+     2
+    ]
+   ],
+   "uses": [],
+   "time": 12,
+   "name": "r.di_kafteji.name",
+   "desc": "r.di_kafteji.desc",
+   "steps": [
+    "r.di_kafteji.s1",
+    "r.di_kafteji.s2",
+    "r.di_kafteji.s3",
+    "r.di_kafteji.s4"
+   ],
+   "fresh_only": true
+  },
+  {
+   "id": "di_brik_s",
+   "season": "summer",
+   "kind": "dinner",
+   "ingredients": [
+    [
+     "brick",
+     30
+    ],
+    [
+     "egg",
+     110
+    ],
+    [
+     "tofu",
+     100
+    ],
+    [
+     "parsley",
+     10
+    ],
+    [
+     "capers",
+     5
+    ],
+    [
+     "harissa",
+     5
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "tomato",
+     100
+    ],
+    [
+     "cucumber",
+     80
+    ],
+    [
+     "onion",
+     20
+    ],
+    [
+     "lemon",
+     5
+    ],
+    [
+     "fromage_blanc",
+     200
+    ],
+    [
+     "cinnamon",
+     0.5
+    ]
+   ],
+   "uses": [],
+   "time": 15,
+   "name": "r.di_brik_s.name",
+   "desc": "r.di_brik_s.desc",
+   "steps": [
+    "r.di_brik_s.s1",
+    "r.di_brik_s.s2",
+    "r.di_brik_s.s3",
+    "r.di_brik_s.s4",
+    "r.di_brik_s.s5"
+   ],
+   "fresh_only": true
+  },
+  {
+   "id": "di_couscous_s",
+   "season": "summer",
+   "kind": "dinner",
+   "ingredients": [
+    [
+     "couscous",
+     35
+    ],
+    [
+     "chickpea",
+     120
+    ],
+    [
+     "tofu",
+     200
+    ],
+    [
+     "tomato",
+     120
+    ],
+    [
+     "cucumber",
+     100
+    ],
+    [
+     "mint_fresh",
+     3
+    ],
+    [
+     "parsley",
+     10
+    ],
+    [
+     "oil",
+     7
+    ],
+    [
+     "lemon",
+     15
+    ],
+    [
+     "harissa",
+     5
+    ]
+   ],
+   "uses": [],
+   "time": 12,
+   "name": "r.di_couscous_s.name",
+   "desc": "r.di_couscous_s.desc",
+   "steps": [
+    "r.di_couscous_s.s1",
+    "r.di_couscous_s.s2",
+    "r.di_couscous_s.s3",
+    "r.di_couscous_s.s4"
+   ],
+   "fresh_only": true
+  }
+ ],
+ "plan": {
+  "winter": [
+   [
+    "bf_jar",
+    "lu_chorba",
+    "sn_fruit_w",
+    "di_ojja"
+   ],
+   [
+    "bf_scramble_w",
+    "lu_bowl_w",
+    "sn_dip_w",
+    "di_lablabi"
+   ],
+   [
+    "bf_jar",
+    "lu_winter_salad",
+    "sn_fruit_w",
+    "di_makarouna_w"
+   ],
+   [
+    "bf_scramble_w",
+    "lu_chorba",
+    "sn_dip_w",
+    "di_tajine_w"
+   ],
+   [
+    "bf_jar",
+    "lu_winter_salad",
+    "sn_fruit_w",
+    "di_markat"
+   ],
+   [
+    "bf_scramble_w",
+    "lu_bowl_w",
+    "sn_dip_w",
+    "di_brik_w"
+   ],
+   [
+    "bf_jar",
+    "lu_chorba",
+    "sn_dip_w",
+    "di_couscous_w"
+   ]
+  ],
+  "summer": [
+   [
+    "bf_jar",
+    "lu_lentil_salad",
+    "sn_fruit_s",
+    "di_chakchouka"
+   ],
+   [
+    "bf_scramble_s",
+    "lu_bowl_s",
+    "sn_dip_s",
+    "di_felfel"
+   ],
+   [
+    "bf_jar",
+    "lu_salade_tunisienne",
+    "sn_fruit_s",
+    "di_makarouna_s"
+   ],
+   [
+    "bf_scramble_s",
+    "lu_lentil_salad",
+    "sn_dip_s",
+    "di_tajine_s"
+   ],
+   [
+    "bf_jar",
+    "lu_salade_tunisienne",
+    "sn_fruit_s",
+    "di_kafteji"
+   ],
+   [
+    "bf_scramble_s",
+    "lu_bowl_s",
+    "sn_dip_s",
+    "di_brik_s"
+   ],
+   [
+    "bf_jar",
+    "lu_lentil_salad",
+    "sn_dip_s",
+    "di_couscous_s"
+   ]
+  ]
+ },
+ "move": [
+  "walk",
+  "walk",
+  "strength",
+  "walk",
+  "walk",
+  "walk",
+  "strength"
+ ],
+ "guide": {
+  "winter": [
+   {
+    "clock": "0:00",
+    "text": "g.winter.1",
+    "recipes": []
+   },
+   {
+    "clock": "0:05",
+    "text": "g.winter.2",
+    "recipes": [
+     "tvp_mince"
+    ],
+    "text_superu": "g.winter.2.su"
+   },
+   {
+    "clock": "0:08",
+    "text": "g.winter.3",
+    "recipes": [
+     "roast_veg"
+    ]
+   },
+   {
+    "clock": "0:15",
+    "text": "g.winter.4",
+    "recipes": [
+     "omek_houria"
+    ]
+   },
+   {
+    "clock": "0:18",
+    "text": "g.winter.5",
+    "recipes": [
+     "chorba"
+    ]
+   },
+   {
+    "clock": "0:25",
+    "text": "g.winter.6",
+    "recipes": [
+     "tvp_mince"
+    ],
+    "text_superu": "g.winter.6.su"
+   },
+   {
+    "clock": "0:35",
+    "text": "g.winter.7",
+    "recipes": [
+     "omek_houria"
+    ]
+   },
+   {
+    "clock": "0:40",
+    "text": "g.winter.8",
+    "recipes": [
+     "markat"
+    ],
+    "text_superu": "g.winter.8.su"
+   },
+   {
+    "clock": "0:40",
+    "text": "g.winter.9",
+    "recipes": []
+   },
+   {
+    "clock": "0:45",
+    "text": "g.winter.10",
+    "recipes": [
+     "couscous_broth"
+    ]
+   },
+   {
+    "clock": "0:50",
+    "text": "g.winter.11",
+    "recipes": [
+     "tajine_spinach"
+    ]
+   },
+   {
+    "clock": "0:55",
+    "text": "g.winter.12",
+    "recipes": [
+     "bulgur",
+     "boiled_egg"
+    ]
+   },
+   {
+    "clock": "1:05",
+    "text": "g.winter.13",
+    "recipes": [
+     "tofu_feta",
+     "oat_jar",
+     "dip"
+    ]
+   },
+   {
+    "clock": "1:15",
+    "text": "g.winter.14",
+    "recipes": []
+   },
+   {
+    "clock": "1:30",
+    "text": "g.winter.15",
+    "recipes": []
+   }
+  ],
+  "summer": [
+   {
+    "clock": "0:00",
+    "text": "g.summer.1",
+    "recipes": []
+   },
+   {
+    "clock": "0:05",
+    "text": "g.summer.2",
+    "recipes": [
+     "mechouia"
+    ]
+   },
+   {
+    "clock": "0:07",
+    "text": "g.summer.3",
+    "recipes": [
+     "tvp_mince",
+     "felfel_mahchi"
+    ],
+    "text_superu": "g.summer.3.su"
+   },
+   {
+    "clock": "0:10",
+    "text": "g.summer.4",
+    "recipes": [
+     "lentil_salad_base"
+    ]
+   },
+   {
+    "clock": "0:15",
+    "text": "g.summer.5",
+    "recipes": [
+     "chakchouka_base"
+    ]
+   },
+   {
+    "clock": "0:30",
+    "text": "g.summer.6",
+    "recipes": [
+     "mechouia"
+    ]
+   },
+   {
+    "clock": "0:32",
+    "text": "g.summer.7",
+    "recipes": [
+     "felfel_mahchi"
+    ]
+   },
+   {
+    "clock": "0:35",
+    "text": "g.summer.8",
+    "recipes": [
+     "lentil_salad_base"
+    ]
+   },
+   {
+    "clock": "0:38",
+    "text": "g.summer.9",
+    "recipes": [
+     "tvp_mince"
+    ],
+    "text_superu": "g.summer.9.su"
+   },
+   {
+    "clock": "0:50",
+    "text": "g.summer.10",
+    "recipes": [
+     "mechouia"
+    ]
+   },
+   {
+    "clock": "0:55",
+    "text": "g.summer.11",
+    "recipes": [
+     "tajine_courgette"
+    ]
+   },
+   {
+    "clock": "1:00",
+    "text": "g.summer.12",
+    "recipes": [
+     "bulgur",
+     "boiled_egg"
+    ]
+   },
+   {
+    "clock": "1:10",
+    "text": "g.summer.13",
+    "recipes": [
+     "tofu_feta",
+     "oat_jar",
+     "dip"
+    ]
+   },
+   {
+    "clock": "1:25",
+    "text": "g.summer.14",
+    "recipes": []
+   },
+   {
+    "clock": "1:40",
+    "text": "g.summer.15",
+    "recipes": []
+   }
+  ]
+ }
+}
