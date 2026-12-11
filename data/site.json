@@ -152,6 +152,14 @@
    "f": 1.5,
    "fib": 10
   },
+  "quinoa": {
+   "aisle": "grains",
+   "kcal": 368,
+   "p": 14,
+   "c": 57,
+   "f": 6,
+   "fib": 7
+  },
   "pasta": {
    "aisle": "grains",
    "kcal": 350,
@@ -4963,7 +4971,184 @@
    ]
   ]
  },
+ "measures": {
+  "oats": [
+   90,
+   5.5
+  ],
+  "bulgur": [
+   150,
+   9.5
+  ],
+  "quinoa": [
+   170,
+   10.5
+  ],
+  "couscous": [
+   175,
+   11
+  ],
+  "pasta": [
+   100,
+   null
+  ],
+  "lentil": [
+   190,
+   12
+  ],
+  "red_lentil": [
+   190,
+   12
+  ],
+  "tvp": [
+   95,
+   6
+  ],
+  "chickpea": [
+   165,
+   null
+  ],
+  "kidney_bean": [
+   175,
+   null
+  ],
+  "white_bean": [
+   175,
+   null
+  ],
+  "tomato_pulp": [
+   240,
+   15
+  ],
+  "tomato_paste": [
+   null,
+   16
+  ],
+  "harissa": [
+   null,
+   15
+  ],
+  "mustard": [
+   null,
+   15
+  ],
+  "vinegar": [
+   240,
+   15
+  ],
+  "soy_sauce": [
+   255,
+   16
+  ],
+  "oil": [
+   216,
+   13.5
+  ],
+  "peanut_butter": [
+   null,
+   16
+  ],
+  "capers": [
+   null,
+   9
+  ],
+  "pepitas": [
+   130,
+   8.5
+  ],
+  "walnut": [
+   100,
+   6.5
+  ],
+  "emmental": [
+   100,
+   6.5
+  ],
+  "grana": [
+   90,
+   5.5
+  ],
+  "lemon": [
+   null,
+   15
+  ],
+  "parsley": [
+   60,
+   3.8
+  ],
+  "mint_fresh": [
+   45,
+   2.8
+  ],
+  "cumin": [
+   null,
+   6.3
+  ],
+  "carvi": [
+   null,
+   6.3
+  ],
+  "coriander": [
+   null,
+   5.4
+  ],
+  "paprika": [
+   null,
+   6.9
+  ],
+  "ras": [
+   null,
+   6
+  ],
+  "mint_dried": [
+   null,
+   1.5
+  ],
+  "cinnamon": [
+   null,
+   7.8
+  ],
+  "oregano": [
+   null,
+   3
+  ],
+  "curry": [
+   null,
+   6.3
+  ],
+  "ginger": [
+   null,
+   5.4
+  ]
+ },
  "ingredient_switches": [
+  {
+   "ing": "bulgur",
+   "options": [
+    {
+     "id": "bulgur"
+    },
+    {
+     "id": "quinoa",
+     "to": "quinoa",
+     "f": 1,
+     "note": "isw.note.bulgur.quinoa",
+     "words": "isw.words.bulgur.quinoa",
+     "steps": {
+      "r.bulgur.s1": "isw.step.bulgur.quinoa.r.bulgur.s1",
+      "r.lentil_salad_base.s1": "isw.step.bulgur.quinoa.r.lentil_salad_base.s1",
+      "r.felfel_mahchi.s1": "isw.step.bulgur.quinoa.r.felfel_mahchi.s1",
+      "r.felfel_mahchi.su1": "isw.step.bulgur.quinoa.r.felfel_mahchi.su1",
+      "r.wb_mujaddara.s3": "isw.step.bulgur.quinoa.r.wb_mujaddara.s3",
+      "g.winter.12": "isw.step.bulgur.quinoa.g.winter.12",
+      "g.summer.12": "isw.step.bulgur.quinoa.g.summer.12",
+      "g.summer.3": "isw.step.bulgur.quinoa.g.summer.3",
+      "g.summer.3.su": "isw.step.bulgur.quinoa.g.summer.3.su",
+      "g.summer.4": "isw.step.bulgur.quinoa.g.summer.4"
+     }
+    }
+   ]
+  },
   {
    "ing": "bread",
    "options": [

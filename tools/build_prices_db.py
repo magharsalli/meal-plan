@@ -97,6 +97,7 @@ ESTIMATES = [  # not on sale on scrape day (out of season)
 # shelf prices (store brand), marked estimated=1 on the site.
 WORLD_ESTIMATES = [
     ("red_lentil", "Lentilles corail 500 g — estimation", 2.29, 500, None),
+    ("quinoa", "BIO_U Quinoa 500 g — estimation", 4.03, 500, None),
     ("kidney_bean", "Haricots rouges en conserve 400 g (250 g égouttés) — estimation", 0.99, 250, None),
     ("white_bean", "Haricots blancs au naturel 400 g (250 g égouttés) — estimation", 0.95, 250, None),
     ("peanut_butter", "Beurre de cacahuète 100 % 350 g — estimation", 3.29, 350, None),

@@ -50,8 +50,28 @@
   // ------------------------------------------------------------------ helpers
   const $ = (sel, el) => (el || document).querySelector(sel);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // ingredient switches can rewrite recipe/guide texts: whole-step overrides + word swaps (bulgur -> quinoa)
+  let _tx = { sig: null, steps: {}, words: [] };
+  function textSwaps() {
+    const sig = state.lang + JSON.stringify(state.isw);
+    if (_tx.sig === sig || !DATA) return _tx;
+    _tx = { sig, steps: {}, words: [] };
+    for (const sw of DATA.ingredient_switches || []) {
+      const o = sw.options.find((x) => x.id === state.isw[sw.ing]);
+      if (!o) continue;
+      if (o.steps) Object.assign(_tx.steps, o.steps);
+      if (o.words) {
+        const w = STR[o.words] !== undefined ? STR[o.words] : STR_EN[o.words];
+        if (w) w.split("|").forEach((p) => { const [f, r] = p.split(">"); if (f) _tx.words.push([f, r]); });
+      }
+    }
+    return _tx;
+  }
   function T(key, vars) {
+    const sx = (key.startsWith("r.") || key.startsWith("g.")) ? textSwaps() : null;
+    if (sx && sx.steps[key]) key = sx.steps[key];
     let s = (STR[key] !== undefined ? STR[key] : STR_EN[key]);
+    if (sx && s !== undefined) for (const [f, r] of sx.words) s = s.split(f).join(r);
     if (s === undefined) s = key;
     if (vars) for (const k in vars) s = s.split("{" + k + "}").join(vars[k]);
     return s;
@@ -95,7 +115,37 @@
     }
     return "≈ " + txt;
   }
-  const pcBadge = (ing, g) => { const p = fmtPieces(ing, g); return p ? ` <span class="pc">${esc(p)}</span>` : ""; };
+  // "≈ ⅓ cup" / "≈ 1½ tbsp" / "≈ ½ tsp" for things that pour or scoop easily
+  function fracTxt(v, denoms, tol) {
+    let best = null;
+    for (const d of denoms) { const k = Math.round(v * d); if (k < 1) continue; const e = Math.abs(k / d - v);
+      if (!best || e < best.e - 1e-9) best = { k, d, e }; }
+    if (!best || best.e / v > tol) return null;
+    const whole = Math.floor(best.k / best.d), rem = best.k % best.d, gd = gcd(rem, best.d);
+    const fr = rem ? (GLYPH[rem / gd + "/" + best.d / gd] || rem / gd + "/" + best.d / gd) : "";
+    return { txt: (whole ? fmtN(whole) : "") + fr, v: best.k / best.d };
+  }
+  function fmtMeasure(ing, g) {
+    const m = DATA.measures && DATA.measures[ing];
+    if (!m || !g) return "";
+    const [cupG, tbspG] = m;
+    const cups = cupG ? g / cupG : 0, tbsp = tbspG ? g / tbspG : 0;
+    if (cupG && (cups >= 0.25 || !tbspG) && cups <= 12) {
+      const f = fracTxt(cups, [1, 2, 3, 4], 0.2);
+      if (f) return "≈ " + f.txt + " " + T(f.v <= 1 || (state.lang === "fr" && f.v < 2) ? "m.cup.one" : "m.cup.other");
+      return "";
+    }
+    if (!tbspG) return "";
+    if (tbsp >= 1) { const f = fracTxt(tbsp, [1, 2], 0.2); return f ? "≈ " + f.txt + " " + T("m.tbsp") : ""; }
+    const tsp = tbsp * 3;
+    if (tsp < 0.19) return "≈ " + T("m.pinch");
+    const f = fracTxt(tsp, tsp >= 1 ? [1, 2, 4] : tsp < 0.3 ? [8] : [2, 4], 0.3);
+    return f ? "≈ " + f.txt + " " + T("m.tsp") : "";
+  }
+  const pcBadge = (ing, g) => {
+    const p = fmtPieces(ing, g) || fmtMeasure(ing, g);
+    return p ? ` <span class="pc" title="${esc(T("m.legend"))}">${esc(p)}</span>` : "";
+  };
   const R = (id) => DATA.recipes.find((r) => r.id === id);
   const inSeason = (r) => r.season === "both" || r.season === state.season;
   const link = (page, params) => {

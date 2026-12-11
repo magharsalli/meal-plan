@@ -36,6 +36,7 @@ ING = {
     "chickpea": ("protein", 130, 7.5, 17, 2.5, 7, "Chickpeas, cooked"),
     "oats": ("grains", 370, 13, 58, 7, 10, "Rolled oats"),
     "bulgur": ("grains", 350, 12, 64, 1.5, 10, "Bulgur, dry"),
+    "quinoa": ("grains", 368, 14, 57, 6, 7, "Quinoa, dry"),
     "pasta": ("grains", 350, 13, 62, 2.5, 8, "Wholewheat pasta, dry"),
     "couscous": ("grains", 355, 12, 68, 1.8, 6, "Semi-wholewheat couscous, dry"),
     "bread": ("grains", 250, 9, 42, 4, 6, "Wholegrain bread"),
@@ -887,6 +888,23 @@ for k, v in UI.items():
     t(k, v)
 
 
+
+# ---------------------------------------------------------------- kitchen measures
+# grams per US cup (240 ml) and per tablespoon (15 ml; 1 tsp = 1/3 tbsp). None = not measured that way.
+# Only for things that pour or scoop easily (no fromage blanc, tofu, cottage...). Piece counts win when shown.
+MEASURES = {
+    "oats": (90, 5.5), "bulgur": (150, 9.5), "quinoa": (170, 10.5), "couscous": (175, 11), "pasta": (100, None),
+    "lentil": (190, 12), "red_lentil": (190, 12), "tvp": (95, 6),
+    "chickpea": (165, None), "kidney_bean": (175, None), "white_bean": (175, None),
+    "tomato_pulp": (240, 15), "tomato_paste": (None, 16), "harissa": (None, 15), "mustard": (None, 15),
+    "vinegar": (240, 15), "soy_sauce": (255, 16), "oil": (216, 13.5), "peanut_butter": (None, 16), "capers": (None, 9),
+    "pepitas": (130, 8.5), "walnut": (100, 6.5), "emmental": (100, 6.5), "grana": (90, 5.5),
+    "lemon": (None, 15), "parsley": (60, 3.8), "mint_fresh": (45, 2.8),
+    "cumin": (None, 6.3), "carvi": (None, 6.3), "coriander": (None, 5.4), "paprika": (None, 6.9), "ras": (None, 6),
+    "mint_dried": (None, 1.5), "cinnamon": (None, 7.8), "oregano": (None, 3), "curry": (None, 6.3), "ginger": (None, 5.4),
+}
+MEASURES = {k: v for k, v in MEASURES.items() if k in ING}
+
 # ---------------------------------------------------------------- piece counts
 # ingredient: (average grams per piece, (en one, en other), (fr one, fr other), (ar unit, ar item))
 AR_UNITS = {"hab": ("حبة", "حبتا", "حبات", "حبة"), "fass": ("فص", "فصا", "فصوص", "فصًا"),
@@ -944,6 +962,10 @@ EXTRA["ar"]["src.superu"] = "السوبرماركت فقط"
 # One switch per ingredient. Option kinds: original (first), "to" = replace by another ingredient
 # (factor f on the quantity), "variant" = same ingredient, different product (e.g. dry vs canned).
 ISW = [
+    {"ing": "bulgur", "options": [{"id": "bulgur"},
+        {"id": "quinoa", "to": "quinoa", "f": 1,
+         "note": "Same dry weight. Rinse it, then simmer 12-15 min (soaking is not enough). Gluten-free; a little more protein and fat, a little less fibre.",
+         "words": True, "steps": {"r.bulgur.s1": "Rinse the quinoa well in a sieve. Simmer it covered in twice its volume of salted water for 12-15 min, until the water is absorbed. Leave 5 min off the heat, then fluff with a fork.", "r.lentil_salad_base.s1": "Simmer the lentils 20 min in salted water until just tender. Add the rinsed quinoa for the last 12 min.", "r.felfel_mahchi.s1": "Soak the TVP in boiling water for 10 min and drain. Simmer the rinsed quinoa 10 min in water and drain.", "r.felfel_mahchi.su1": "Cook the lentils 20 min and drain, adding the rinsed quinoa for the last 12 min.", "r.wb_mujaddara.s3": "Add the rinsed quinoa and the cinnamon to the lentils with just enough water to cover; cook 15 min covered, then fold in half the onions and put the rest on top.", "g.winter.12": "Small pan: rinsed quinoa with twice its volume of salted water, simmer covered 12-15 min. Put the eggs on to boil 10 min.", "g.summer.12": "Small pan: rinsed quinoa for the bowls, twice its volume of water, 12-15 min covered. Eggs on to boil 10 min.", "g.summer.3": "Pour boiling stock over the TVP for the mince, and boiling water over the TVP for the stuffed peppers. Simmer the rinsed quinoa for the peppers 10 min.", "g.summer.3.su": "Lentils for the mince and the stuffed peppers: one pot, plenty of water, 20 min. Add the rinsed quinoa for the peppers for the last 12 min.", "g.summer.4": "Lentils for the salad in pot 2: simmer 20 min, add the rinsed quinoa for the last 12 min."}}]},
     {"ing": "bread", "options": [
         {"id": "supermarket", "variant": "", "name": "Super U wholegrain sandwich bread (frozen)", "note": "550 g bag: freeze it on arrival and toast slices straight from frozen. One bag lasts about 4-5 weeks."},
         {"id": "bakery", "variant": "bakery", "name": "Wholegrain bread from the bakery", "note": "Buy a half loaf each week (keeps 3-4 days). Estimated price."}]},
@@ -978,7 +1000,8 @@ ISW = [
     {"ing": "fromage_blanc", "options": [{"id": "fromage_blanc"},
         {"id": "skyr", "to": "skyr", "f": 0.75, "note": "Three quarters of the quantity gives the same protein; thicker."}]},
 ]
-ISW_FR = {"bread.supermarket": ("Pain de mie complet Super U (congelé)", "Sachet de 550 g : congelez-le dès l'achat et faites griller les tranches surgelées. Un sachet dure environ 4-5 semaines."),
+ISW_FR = {"bulgur.quinoa": (None, "Même poids sec. Rincez-le, puis faites-le cuire 12-15 min à frémissement (le tremper ne suffit pas). Sans gluten ; un peu plus de protéines et de lipides, un peu moins de fibres."),
+          "bread.supermarket": ("Pain de mie complet Super U (congelé)", "Sachet de 550 g : congelez-le dès l'achat et faites griller les tranches surgelées. Un sachet dure environ 4-5 semaines."),
           "bread.bakery": ("Pain complet de boulangerie", "Un demi-pain chaque semaine (se garde 3-4 jours). Prix estimé."),
           "cottage.tofu_cream": ("Crème de tofu (tofu ferme mixé avec un peu d'eau)", "Sans produit laitier ; à peu près autant de protéines que le cottage cheese. Le tofu vient du magasin choisi dans le choix « Tofu »."),
           "walnut.pepitas": (None, "Plus de protéines ; les noix apportent plus d'oméga-3 (ALA)."),
@@ -993,7 +1016,8 @@ ISW_FR = {"bread.supermarket": ("Pain de mie complet Super U (congelé)", "Sache
           "parsley.fresh": ("Botte fraîche", "Le moins cher au gramme, mais se garde environ une semaine."),
           "parsley.frozen": ("Surgelé haché", "Aucun gaspillage, se garde des mois ; plus cher au gramme."),
           "fromage_blanc.skyr": (None, "Les trois quarts de la quantité donnent autant de protéines ; plus épais.")}
-ISW_AR = {"bread.supermarket": ("خبز صندويتش كامل من Super U (مجمّد)", "كيس 550 غ: جمّده فور الشراء وحمّص الشرائح وهي مجمّدة. الكيس يكفي نحو 4-5 أسابيع."),
+ISW_AR = {"bulgur.quinoa": (None, "نفس الوزن الجاف. اغسلها ثم اطبخها 12-15 دقيقة على نار هادئة (النقع لا يكفي). خالية من الغلوتين؛ بروتين ودهون أكثر بقليل وألياف أقل بقليل."),
+          "bread.supermarket": ("خبز صندويتش كامل من Super U (مجمّد)", "كيس 550 غ: جمّده فور الشراء وحمّص الشرائح وهي مجمّدة. الكيس يكفي نحو 4-5 أسابيع."),
           "bread.bakery": ("خبز كامل من المخبزة", "نصف خبزة كل أسبوع (تدوم 3-4 أيام). سعر تقديري."),
           "cottage.tofu_cream": ("كريمة التوفو (توفو صلب مخلوط مع قليل من الماء)", "بلا حليب؛ بروتين قريب من الكوتاج. يأتي التوفو من المحل المختار في خيار «التوفو»."),
           "walnut.pepitas": (None, "بروتين أكثر؛ الجوز يعطي أوميغا-3 (ALA) أكثر."),
@@ -1008,6 +1032,36 @@ ISW_AR = {"bread.supermarket": ("خبز صندويتش كامل من Super U (م
           "parsley.fresh": ("حزمة طازجة", "الأرخص للغرام، لكنها تدوم نحو أسبوع."),
           "parsley.frozen": ("مفروم مجمّد", "بلا هدر ويدوم أشهرًا؛ أغلى للغرام."),
           "fromage_blanc.skyr": (None, "ثلاثة أرباع الكمية تعطي البروتين نفسه؛ أكثف قوامًا.")}
+# word swaps applied to recipe and guide texts when the option is on ("old>new|Old>New")
+ISW_WORDS = {"bulgur.quinoa": ("bulgur>quinoa|Bulgur>Quinoa", "boulgour>quinoa|Boulgour>Quinoa", "برغل>كينوا")}
+ISW_STEPS_FR = {
+ "r.bulgur.s1": "Rincez bien le quinoa dans une passoire. Faites-le cuire à couvert dans deux fois son volume d'eau salée, 12-15 min à frémissement, jusqu'à absorption. Laissez reposer 5 min hors du feu, puis égrenez à la fourchette.",
+ "r.lentil_salad_base.s1": "Faites cuire les lentilles 20 min à frémissement dans de l'eau salée, juste tendres. Ajoutez le quinoa rincé pour les 12 dernières minutes.",
+ "r.felfel_mahchi.s1": "Faites gonfler les PST 10 min dans de l'eau bouillante et égouttez. Faites cuire le quinoa rincé 10 min dans de l'eau et égouttez.",
+ "r.felfel_mahchi.su1": "Faites cuire les lentilles 20 min et égouttez, en ajoutant le quinoa rincé pour les 12 dernières minutes.",
+ "r.wb_mujaddara.s3": "Ajoutez le quinoa rincé et la cannelle aux lentilles avec juste assez d'eau pour couvrir ; faites cuire 15 min à couvert, puis incorporez la moitié des oignons et mettez le reste dessus.",
+ "g.winter.12": "Petite casserole : quinoa rincé avec deux fois son volume d'eau salée, 12-15 min à couvert à frémissement. Mettez les œufs à cuire 10 min.",
+ "g.summer.12": "Petite casserole : quinoa rincé pour les bols, deux fois son volume d'eau, 12-15 min à couvert. Œufs à cuire 10 min.",
+ "g.summer.3": "Versez du bouillon bouillant sur les PST pour le hachis, et de l'eau bouillante sur les PST pour les poivrons farcis. Faites cuire le quinoa rincé pour les poivrons 10 min.",
+ "g.summer.3.su": "Lentilles pour le hachis et les poivrons farcis : une casserole, beaucoup d'eau, 20 min. Ajoutez le quinoa rincé pour les poivrons pour les 12 dernières minutes.",
+ "g.summer.4": "Lentilles pour la salade dans la casserole 2 : laissez mijoter 20 min, ajoutez le quinoa rincé pour les 12 dernières minutes."
+}
+ISW_STEPS_AR = {
+ "r.bulgur.s1": "اغسل الكينوا جيدًا في مصفاة. اطبخها مغطاة في ضعف حجمها من الماء المملح على نار هادئة 12-15 دقيقة حتى يُمتص الماء. اتركها 5 دقائق بعيدًا عن النار ثم فكّكها بالشوكة.",
+ "r.lentil_salad_base.s1": "اسلق العدس 20 دقيقة في ماء مملح حتى ينضج بالكاد. أضف الكينوا المغسولة في آخر 12 دقيقة.",
+ "r.felfel_mahchi.s1": "انقع بروتين الصويا المحبب في ماء مغلي 10 دقائق وصفّه. اسلق الكينوا المغسولة 10 دقائق وصفّها.",
+ "r.felfel_mahchi.su1": "اسلق العدس 20 دقيقة وصفّه، وأضف الكينوا المغسولة في آخر 12 دقيقة.",
+ "r.wb_mujaddara.s3": "أضف الكينوا المغسولة والقرفة إلى العدس مع ماء يكفي لتغطيتها؛ اطبخها 15 دقيقة مغطاة، ثم اخلط نصف البصل وضع الباقي فوقها.",
+ "g.winter.12": "قدر صغير: كينوا مغسولة مع ضعف حجمها من الماء المملح، 12-15 دقيقة مغطاة على نار هادئة. ضع البيض ليُسلق 10 دقائق.",
+ "g.summer.12": "قدر صغير: كينوا مغسولة للأطباق، ضعف حجمها من الماء، 12-15 دقيقة مغطاة. البيض يُسلق 10 دقائق.",
+ "g.summer.3": "اسكب المرق المغلي على بروتين الصويا للمفروم، والماء المغلي على بروتين الصويا للفلفل المحشي. اسلق الكينوا المغسولة للفلفل 10 دقائق.",
+ "g.summer.3.su": "العدس للمفروم والفلفل المحشي: قدر واحد، ماء كثير، 20 دقيقة. أضف الكينوا المغسولة للفلفل في آخر 12 دقيقة.",
+ "g.summer.4": "عدس السلاطة في القدر 2: اتركه يغلي بهدوء 20 دقيقة، وأضف الكينوا المغسولة في آخر 12 دقيقة."
+}
+for _k, _v in ISW_STEPS_FR.items():
+    EXTRA["fr"][f"isw.step.bulgur.quinoa.{_k}"] = _v
+for _k, _v in ISW_STEPS_AR.items():
+    EXTRA["ar"][f"isw.step.bulgur.quinoa.{_k}"] = _v
 for sw in ISW:
     for o in sw["options"]:
         k = f'{sw["ing"]}.{o["id"]}'
@@ -1015,6 +1069,11 @@ for sw in ISW:
             o["name"] = t(f"isw.opt.{k}", o["name"])
         if o.get("note"):
             o["note"] = t(f"isw.note.{k}", o["note"])
+        if o.get("steps"):
+            o["steps"] = {orig: t(f"isw.step.{k}.{orig}", txt) for orig, txt in o["steps"].items()}
+        if o.get("words"):
+            o["words"] = t(f"isw.words.{k}", ISW_WORDS[k][0])
+            EXTRA["fr"][f"isw.words.{k}"] = ISW_WORDS[k][1]; EXTRA["ar"][f"isw.words.{k}"] = ISW_WORDS[k][2]
         if k in ISW_FR:
             if ISW_FR[k][0]:
                 EXTRA["fr"][f"isw.opt.{k}"] = ISW_FR[k][0]; EXTRA["ar"][f"isw.opt.{k}"] = ISW_AR[k][0]
@@ -1029,6 +1088,14 @@ ISW_UI = {
     "shop.subtotal": ("Subtotal", "Sous-total", "المجموع الفرعي"),
     "plan.group_regular": ("Dishes of this plan", "Plats du menu", "أطباق البرنامج"),
     "plan.moved": ("Moved here", "Déplacé ici", "نُقل إلى هنا"),
+    "m.cup.one": ("cup", "tasse", "كوب"),
+    "m.cup.other": ("cups", "tasses", "أكواب"),
+    "m.tbsp": ("tbsp", "c. à s.", "ملعقة كبيرة"),
+    "m.tsp": ("tsp", "c. à c.", "ملعقة صغيرة"),
+    "m.pinch": ("a pinch", "une pincée", "رشة"),
+    "m.legend": ("1 cup = 240 ml · 1 tbsp = 15 ml · 1 tsp = 5 ml. Grams stay the reference; cups and spoons are level, approximate.",
+                 "1 tasse = 240 ml · 1 c. à s. = 15 ml · 1 c. à c. = 5 ml. Les grammes restent la référence ; tasses et cuillères sont rases et approximatives.",
+                 "1 كوب = 240 مل · 1 ملعقة كبيرة = 15 مل · 1 ملعقة صغيرة = 5 مل. الغرامات هي المرجع؛ الأكواب والملاعق مسطّحة وتقريبية."),
     "shop.tip.freeze": ("Freeze on arrival; toast slices straight from frozen.", "À congeler dès l'achat ; faites griller les tranches directement surgelées.", "جمّده فور الشراء؛ حمّص الشرائح مباشرة وهي مجمّدة."),
     "shop.store.bakery": ("Bakery", "Boulangerie", "مخبزة"),
     "i.bread": (None, "Pain complet", "خبز كامل"),
@@ -1162,6 +1229,7 @@ site = {
     "move": MOVE,
     "guide": GUIDE,
     "pieces": {k: [v[0], DIVIDE.get(k, [2, 3, 4])] for k, v in PIECES.items()},
+    "measures": MEASURES,
     "ingredient_switches": ISW,
 }
 json.dump(site, open(os.path.join(ROOT, "data", "site.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

@@ -1054,6 +1054,21 @@
    "tip": null
   },
   {
+   "ingredient": "quinoa",
+   "source": "superu",
+   "estimated": 1,
+   "name": "BIO_U Quinoa 500 g — estimation",
+   "url": null,
+   "price_eur": 4.03,
+   "pack_g": 500.0,
+   "shelf_weeks": null,
+   "note": "estimated Paris supermarket price (not scraped)",
+   "scraped_at": "2026-12-10",
+   "yield_factor": 1.0,
+   "variant": "",
+   "tip": null
+  },
+  {
    "ingredient": "kidney_bean",
    "source": "superu",
    "estimated": 1,
