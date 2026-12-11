@@ -105,6 +105,14 @@ WORLD_ESTIMATES = [
     ("curry", "Curry en poudre 40 g — estimation", 1.79, 40, None),
     ("ginger", "Gingembre moulu 30 g — estimation", 1.89, 30, None),
 ]
+# Nutrient-gap fixes (flax, rapeseed oil, iodised salt) added after the scrape: NOT re-scraped, typical Paris
+# supermarket shelf prices, marked estimated=1. (Pumpkin seeds use the scraped Seeberger 200 g bag.)
+# ingredient, name, price, grams per pack, shelf weeks once opened, shopping-list tip
+NUTRIENT_ESTIMATES = [
+    ("flax", "Graines de lin brun moulues 250 g — estimation", 2.99, 250, 6, "shop.tip.fridge"),
+    ("rapeseed_oil", "Huile de colza 1 L — estimation", 2.79, 920, None, None),
+    ("salt", "Sel fin iodé 1 kg — estimation", 0.89, 1000, None, None),
+]
 OTHER = [
     dict(ingredient="tofu", source="superu", estimated=1,
          name="Tofu nature végétal Bio BJORG - 2x200g",
@@ -161,6 +169,9 @@ for ing, name, price, pack_g, shelf in ESTIMATES:
 for ing, name, price, pack_g, shelf in WORLD_ESTIMATES:
     rows.append(dict(ingredient=ing, source="superu", estimated=1, name=name, url=None, price=price,
                      pack_g=pack_g, shelf_weeks=shelf, note="estimated Paris supermarket price (not scraped)"))
+for ing, name, price, pack_g, shelf, tip in NUTRIENT_ESTIMATES:
+    rows.append(dict(ingredient=ing, source="superu", estimated=1, name=name, url=None, price=price,
+                     pack_g=pack_g, shelf_weeks=shelf, note="estimated Paris supermarket price (not scraped)", tip=tip))
 rows += OTHER
 
 db = os.path.join(ROOT, "data", "prices.db")

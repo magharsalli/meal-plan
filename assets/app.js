@@ -324,7 +324,7 @@
         <div class="card"><h2>${esc(T("home.move"))}</h2><p>${esc(T("home.move.text"))}</p></div>
         <div class="card"><h2>🔥 ${esc(T("home.reflux"))}</h2><p>${esc(T("home.reflux.text"))}</p></div>
         <div class="card"><h2>${esc(T("home.safety"))}</h2><p>${esc(T("home.safety.text"))}</p></div>
-        <div class="card"><h2>${esc(T("home.gaps"))}</h2><p>${esc(T("home.gaps.text"))}</p></div>
+        <div class="card"><h2>🥗 ${esc(T("home.nutri"))}</h2><ul>${[1, 2, 3, 4].map((i) => `<li>${esc(T("home.nutri." + i))}</li>`).join("")}</ul></div>
       </div>`;
   }
 

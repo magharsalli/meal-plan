@@ -24,6 +24,9 @@ ING = {
     "baby_spinach": ("produce", 23, 2.9, 1.5, 0.4, 2.2, "Baby spinach"),
     "shallot": ("produce", 72, 2.5, 14, 0.1, 3.2, "Shallots"),
     "pepitas": ("pantry", 560, 30, 5, 49, 6, "Pumpkin seeds (pepitas)"),
+    "flax": ("pantry", 534, 18, 1.6, 42, 27, "Ground flaxseed (linseed)"),
+    "rapeseed_oil": ("pantry", 900, 0, 0, 100, 0, "Rapeseed (colza) oil"),
+    "salt": ("pantry", 0, 0, 0, 0, 0, "Iodised salt"),
     "vinegar": ("pantry", 20, 0, 0.3, 0, 0, "Red wine vinegar"),
     "mustard": ("pantry", 150, 7, 4, 11, 4, "Dijon mustard"),
     "skyr": ("dairy", 60, 10, 4, 0.2, 0, "Skyr 0%"),
@@ -135,17 +138,17 @@ def recipe(id, season, kind, name, desc, ings, steps, uses=(), time=10, batch_po
 # ---- bases (batch components), quantities per portion
 recipe("chorba", "winter", "base", "Lentil chorba",
        "Tunisian lentil and frik soup, the backbone of winter lunches. Cooked mild; the harissa goes in at lunch.",
-       [("lentil", 85), ("bulgur", 10), ("oil", 3), ("onion", 40), ("carrot", 60), ("celery", 30), ("leek", 20),
-        ("tomato_paste", 15), ("paprika", 1), ("cumin", 1), ("coriander", 1), ("garlic", 2), ("stock", 3)],
+       [("lentil", 85), ("bulgur", 6), ("oil", 2), ("onion", 40), ("carrot", 60), ("celery", 30), ("leek", 20),
+        ("tomato_paste", 15), ("paprika", 1), ("cumin", 1), ("coriander", 1), ("garlic", 2), ("stock", 1.5)],
        ["Rinse the lentils.",
         "Dice the onion, carrot, celery and leek. Soften them in the oil for 5 min with the garlic.",
         "Stir in the tomato paste, paprika, cumin and coriander; cook 1 min. (No harissa in the pot: it's added per bowl at lunch, so the same soup works as a mild dinner.)",
-        "Add lentils, bulgur, crumbled stock cube and 450 ml water per portion. Simmer 30 min, stirring now and then."],
+        "Add lentils, bulgur, the crumbled stock cube (half the usual amount, or a low-salt cube) and 450 ml water per portion. Simmer 30 min, stirring now and then."],
        time=40, keeps_days=4, freezes=True,
        storage="Fridge 4 days, freezer 3 months. Reheat until it bubbles.")
 recipe("tvp_mince", "both", "base", "TVP mince (kefta-style)",
        "Cheap, high-protein soy mince in a cumin-tomato sauce. Cooked mild for dinners; harissa is added at lunch.",
-       [("tvp", 60), ("oil", 4), ("onion", 50), ("garlic", 3), ("tomato_pulp", 100), ("tomato_paste", 15),
+       [("tvp", 60), ("oil", 3), ("onion", 50), ("garlic", 3), ("tomato_pulp", 100), ("tomato_paste", 15),
         ("cumin", 1), ("carvi", 1), ("paprika", 2), ("stock", 3)],
        ["Dissolve the stock cube in boiling water (130 ml per portion) and pour it over the TVP. Leave 10 min.",
         "Fry the chopped onion and garlic in the oil for 4 min.",
@@ -159,14 +162,14 @@ recipe("tvp_mince", "both", "base", "TVP mince (kefta-style)",
        time=25, keeps_days=4, freezes=True, storage="Fridge 4 days, freezer 3 months.")
 recipe("omek_houria", "winter", "base", "Omek houria",
        "Tunisian mashed carrot salad with caraway and a little harissa (kept light so it also works at dinner). Served cold.",
-       [("carrot", 170), ("garlic", 1.5), ("harissa", 3), ("carvi", 1), ("cumin", 0.5), ("oil", 3)],
+       [("carrot", 170), ("garlic", 1.5), ("harissa", 3), ("carvi", 1), ("cumin", 0.5), ("oil", 2), ("salt", 0.3)],
        ["Peel and slice the carrots. Steam or boil them 15 min until very soft.",
         "Drain well and mash roughly with a fork.",
         "Mix in crushed garlic, a little harissa, carvi, cumin and oil. Salt to taste. Add more harissa or lemon to your own bowl at lunch, not to the box."],
        time=20, keeps_days=4, freezes=True, storage="Fridge 4 days; freezes well.")
 recipe("roast_veg", "winter", "base", "Harissa roasted cauliflower & butternut",
        "One oven tray, used in the winter salads.",
-       [("cauliflower_frozen", 150), ("butternut", 100), ("harissa", 5), ("cumin", 1)],
+       [("cauliflower_frozen", 150), ("butternut", 100), ("harissa", 5), ("cumin", 1), ("salt", 0.3)],
        ["Heat the oven to 220 °C. Peel and dice the butternut.",
         "Toss the cauliflower florets (straight from frozen) and butternut with harissa, cumin and a pinch of salt.",
         "Spread on a lined tray and roast 30 min, turning once."],
@@ -174,7 +177,7 @@ recipe("roast_veg", "winter", "base", "Harissa roasted cauliflower & butternut",
 recipe("markat", "winter", "base", "Marqet sebnakh (spinach & chickpea stew)",
        "Tunisian spinach stew with chickpeas and soy, adapted to be lean, quick and mild enough for dinner.",
        [("spinach_frozen", 300), ("chickpea", 130), ("tvp", 30), ("tomato_pulp", 60), ("tomato_paste", 10),
-        ("onion", 40), ("oil", 4), ("paprika", 1), ("cumin", 0.5), ("garlic", 2), ("coriander", 1)],
+        ("onion", 40), ("oil", 3), ("paprika", 1), ("cumin", 0.5), ("garlic", 2), ("coriander", 1)],
        ["Soak the TVP in boiling water 10 min.",
         "Fry the onion and garlic in the oil 4 min. Add tomato paste, paprika, cumin and coriander (no harissa: it's eaten at dinner).",
         "Add the frozen spinach, diced tomatoes, chickpeas and TVP. Simmer 15 min, uncovered, until thick."],
@@ -186,15 +189,15 @@ recipe("markat", "winter", "base", "Marqet sebnakh (spinach & chickpea stew)",
 recipe("couscous_broth", "winter", "base", "Winter couscous broth",
        "Spicy vegetable and chickpea broth (marqa) for a quick couscous.",
        [("couscous_veg_frozen", 220), ("butternut", 100), ("onion", 30), ("tomato_paste", 15),
-        ("harissa", 5), ("ras", 2), ("chickpea", 80), ("oil", 2), ("stock", 3)],
+        ("harissa", 5), ("ras", 2), ("chickpea", 80), ("oil", 2), ("stock", 1.5)],
        ["Cut the butternut into large chunks.",
         "Fry the onion in the oil 3 min, add tomato paste, harissa and ras el hanout.",
-        "Add the frozen couscous vegetables, butternut, chickpeas, stock cube and 300 ml water per portion. Simmer 25 min."],
+        "Add the frozen couscous vegetables, butternut, chickpeas, the stock cube (half the usual amount, or a low-salt cube) and 300 ml water per portion. Simmer 25 min."],
        time=35, keeps_days=4, freezes=True, storage="Fridge 4 days, freezer 3 months.")
 recipe("tajine_spinach", "winter", "base", "Tajine tunisien with spinach",
        "Baked Tunisian egg-and-cheese 'tajine' (like a thick frittata), lightened with cottage cheese.",
        [("egg", 165), ("cottage", 180), ("spinach_frozen", 200), ("onion", 50), ("parsley", 10),
-        ("emmental", 10), ("oil", 3), ("carvi", 1)],
+        ("emmental", 10), ("oil", 3), ("carvi", 1), ("salt", 0.4)],
        ["Thaw the spinach (microwave 3 min) and squeeze out the water.",
         "Soften the chopped onion in the oil 4 min.",
         "Beat the eggs with cottage cheese, emmental, parsley, carvi, salt and pepper. Stir in onion and spinach.",
@@ -203,19 +206,19 @@ recipe("tajine_spinach", "winter", "base", "Tajine tunisien with spinach",
 recipe("tajine_courgette", "summer", "base", "Tajine tunisien with courgette",
        "The summer version of the baked egg tajine.",
        [("egg", 165), ("cottage", 180), ("courgette", 250), ("onion", 50), ("parsley", 10),
-        ("emmental", 10), ("oil", 3), ("carvi", 1)],
+        ("emmental", 10), ("oil", 3), ("carvi", 1), ("salt", 0.5)],
        ["Grate the courgette, salt it and squeeze out the water after 5 min.",
         "Soften the chopped onion in the oil 4 min.",
         "Beat the eggs with cottage cheese, emmental, parsley, carvi, salt and pepper. Stir in onion and courgette.",
         "Pour into a small oiled dish and bake 25 min at 180 °C (or cook covered in a pan on low heat 12 min)."],
        time=35, keeps_days=4, freezes=True, storage="Fridge 4 days; freezes by the slice.")
 recipe("bulgur", "both", "base", "Bulgur", "Plain bulgur for the bowls.",
-       [("bulgur", 50)],
+       [("bulgur", 35), ("salt", 0.4)],
        ["Pour boiling salted water over the bulgur (twice its volume). Cover and leave 15 min. Fluff with a fork."],
        time=15, keeps_days=4, freezes=True, storage="Fridge 4 days, freezer 3 months.")
 recipe("tofu_feta", "both", "base", "Tofu 'feta'",
        "Tofu cubes marinated like feta: salty, lemony, herby.",
-       [("tofu", 100), ("lemon", 10), ("mint_dried", 0.5), ("oregano", 0.3)],
+       [("tofu", 100), ("lemon", 10), ("mint_dried", 0.5), ("oregano", 0.3), ("salt", 0.5)],
        ["Pat the tofu dry and cut into small cubes.",
         "Toss with lemon juice, dried mint, oregano, a good pinch of salt and chilli flakes. Keep in a closed box."],
        time=5, keeps_days=5, freezes=False, storage="Fridge 5 days.")
@@ -225,23 +228,23 @@ recipe("boiled_egg", "both", "base", "Hard-boiled eggs", "For the salads.",
        time=12, keeps_days=7, freezes=False, storage="Fridge 7 days in the shell.")
 recipe("oat_jar", "both", "base", "Breakfast jar (dry mix)",
        "Pre-portioned oats, walnuts, fruit and cinnamon. Add fromage blanc the night before.",
-       [("oats", 30), ("walnut", 8), ("strawberry_frozen", 100), ("cinnamon", 1)],
+       [("oats", 24), ("walnut", 8), ("strawberry_frozen", 100), ("cinnamon", 1)],
        ["Put oats, chopped walnuts and cinnamon into a jar. Keep the frozen fruit in the freezer until the evening before."],
        time=2, keeps_days=30, freezes=False, storage="Dry mix keeps for weeks.")
 recipe("dip", "both", "base", "Spicy fromage blanc dip",
        "Garlic-cumin-harissa dip for vegetable sticks.",
-       [("fromage_blanc", 250), ("garlic", 2), ("cumin", 0.5), ("harissa", 3)],
+       [("fromage_blanc", 250), ("garlic", 2), ("cumin", 0.5), ("harissa", 3), ("salt", 0.4)],
        ["Mix the fromage blanc with crushed garlic, cumin, harissa and salt. Keep in a closed box."],
        time=3, keeps_days=5, freezes=False, storage="Fridge until the fromage blanc's date (max 5 days once mixed).")
 recipe("lentil_salad_base", "summer", "base", "Cooked lentils & bulgur (for the salad)",
        "Lentils cooked al dente with a little bulgur, cooled, for the cold Tunisian lentil salad.",
-       [("lentil", 85), ("bulgur", 15)],
+       [("lentil", 85), ("bulgur", 12), ("salt", 0.3)],
        ["Simmer the lentils 20 min in salted water until just tender. Add the bulgur for the last 8 min.",
         "Drain, spread out to cool quickly, then box."],
        time=25, keeps_days=4, freezes=True, storage="Fridge 4 days, freezer 3 months.")
 recipe("mechouia", "summer", "base", "Salade mechouia",
        "Grilled pepper, tomato and onion salad, smoky and spicy.",
-       [("pepper", 100), ("tomato", 80), ("onion", 20), ("garlic", 3), ("oil", 4), ("carvi", 1), ("coriander", 1),
+       [("pepper", 100), ("tomato", 80), ("onion", 20), ("garlic", 3), ("oil", 1), ("carvi", 1), ("coriander", 1),
         ("lemon", 5), ("harissa", 3)],
        ["Grill the peppers, tomatoes, onion and garlic under the oven grill (250 °C) for 25 min, turning once.",
         "Put the peppers in a closed box for 5 min, then peel the peppers and tomatoes roughly.",
@@ -249,15 +252,15 @@ recipe("mechouia", "summer", "base", "Salade mechouia",
        time=35, keeps_days=4, freezes=True, storage="Fridge 4 days; freezes fine.")
 recipe("chakchouka_base", "summer", "base", "Chakchouka sauce",
        "Pepper-tomato-onion stew; eggs and tofu are added when you eat it.",
-       [("pepper", 150), ("tomato", 200), ("onion", 50), ("garlic", 5), ("oil", 5), ("harissa", 8), ("carvi", 1)],
+       [("pepper", 150), ("tomato", 200), ("onion", 50), ("garlic", 5), ("oil", 2), ("harissa", 8), ("carvi", 1)],
        ["Slice the peppers and onion, dice the tomatoes.",
         "Fry onion and garlic in the oil 3 min, add peppers 5 min, then tomatoes, harissa and carvi.",
         "Simmer 15 min until soft and jammy."],
        time=25, keeps_days=4, freezes=True, storage="Fridge 4 days, freezer 3 months.")
 recipe("felfel_mahchi", "summer", "base", "Felfel mahchi (stuffed peppers)",
        "Tunisian stuffed peppers with spiced soy and bulgur, baked in a light tomato sauce. Mild (no harissa), so they suit dinner.",
-       [("pepper", 300), ("tvp", 40), ("bulgur", 25), ("egg", 55), ("tomato_pulp", 60), ("onion", 30),
-        ("parsley", 10), ("oil", 5), ("paprika", 1), ("cumin", 1)],
+       [("pepper", 300), ("tvp", 40), ("bulgur", 20), ("egg", 55), ("tomato_pulp", 60), ("onion", 30),
+        ("parsley", 10), ("oil", 5), ("paprika", 1), ("cumin", 1), ("salt", 0.3)],
        ["Soak the TVP and the bulgur together in boiling water for 10 min; drain.",
         "Mix with chopped onion, parsley, egg, paprika, cumin and salt.",
         "Cut the tops off the peppers, remove seeds, fill them.",
@@ -272,67 +275,73 @@ recipe("felfel_mahchi", "summer", "base", "Felfel mahchi (stuffed peppers)",
 # ---- breakfasts
 recipe("bf_jar", "both", "breakfast", "Overnight fromage blanc & oat jar",
        "High-protein breakfast prepared the night before in 1 minute.",
-       [("fromage_blanc", 350)], ["The evening before: add the fromage blanc and a handful of frozen fruit to the jar, stir, close, fridge.",
+       [("fromage_blanc", 350), ("flax", 10)], ["The evening before: add the fromage blanc, 1½ level tbsp ground flaxseed (kept in a closed jar in the fridge) and a handful of frozen fruit to the jar, stir, close, fridge.",
                                   "In the morning: stir and eat."],
        uses=[("oat_jar", 1)], time=1)
 recipe("bf_scramble_w", "winter", "breakfast", "Spinach & tomato tofu scramble",
        "Ojja-style scramble: tofu and egg in a spicy tomato-spinach sauce.",
-       [("egg", 55), ("tofu", 150), ("bread", 25), ("spinach_frozen", 100), ("tomato_pulp", 100), ("oil", 3),
-        ("harissa", 5), ("cumin", 0.5)],
+       [("egg", 55), ("tofu", 150), ("bread", 15), ("spinach_frozen", 100), ("tomato_pulp", 100), ("oil", 3),
+        ("harissa", 5), ("cumin", 0.5), ("flax", 10)],
        ["Heat the oil, add spinach, diced tomatoes, harissa and cumin; cook 3 min.",
         "Crumble in the tofu, crack in the egg and stir 2 min until just set.",
-        "Eat with the bread."], time=7, fresh_only=True)
+        "Off the heat, stir in 1½ level tbsp ground flaxseed (kept in the fridge); eat with the bread."], time=7, fresh_only=True)
 recipe("bf_scramble_s", "summer", "breakfast", "Pepper & tomato tofu scramble",
        "Summer version of the ojja-style scramble.",
-       [("egg", 55), ("tofu", 150), ("bread", 30), ("pepper", 80), ("tomato", 80), ("oil", 3), ("harissa", 5),
-        ("cumin", 0.5)],
+       [("egg", 55), ("tofu", 150), ("bread", 15), ("pepper", 80), ("tomato", 80), ("oil", 3), ("harissa", 5),
+        ("cumin", 0.5), ("flax", 10)],
        ["Dice the pepper and tomato; cook them in the oil with harissa and cumin 3 min.",
         "Crumble in the tofu, crack in the egg and stir 2 min until just set.",
-        "Eat with the bread."], time=7, fresh_only=True)
+        "Off the heat, stir in 1½ level tbsp ground flaxseed (kept in the fridge); eat with the bread."], time=7, fresh_only=True)
 
 # ---- lunches
 recipe("lu_chorba", "winter", "lunch", "Chorba + carrot-mint fromage blanc",
        "Reheated chorba with a cool, minty fromage blanc side.",
-       [("fromage_blanc", 250), ("carrot", 100), ("mint_dried", 0.5), ("harissa", 5), ("lemon", 10), ("parsley", 5)],
+       [("fromage_blanc", 250), ("carrot", 100), ("mint_dried", 0.5), ("harissa", 5), ("lemon", 10), ("parsley", 5), ("salt", 0.2), ("rapeseed_oil", 5), ("pepitas", 8)],
        ["Reheat the chorba until boiling; stir a teaspoon of harissa into your bowl and add lemon and parsley.",
-        "Grate the carrot into the fromage blanc with dried mint and a pinch of salt."],
+        "Grate the carrot into the fromage blanc with dried mint and a pinch of salt.",
+        "Before eating, drizzle 1 tsp rapeseed (colza) oil over it (raw, not cooked) and sprinkle 1 level tbsp toasted pumpkin seeds on top."],
        uses=[("chorba", 1)], time=5)
 recipe("lu_bowl_w", "winter", "lunch", "Bulgur, spicy mince & omek houria bowl",
        "Bulgur, kefta-style mince and carrot salad with a garlic fromage blanc sauce.",
-       [("fromage_blanc", 100), ("garlic", 1), ("lemon", 5), ("harissa", 5)],
+       [("fromage_blanc", 100), ("garlic", 1), ("lemon", 5), ("harissa", 5), ("salt", 0.2), ("rapeseed_oil", 5), ("pepitas", 8)],
        ["Reheat the bulgur and the mince (2 min microwave); stir the harissa into the mince.",
         "Add the cold omek houria.",
-        "Top with fromage blanc mixed with garlic, lemon and salt."],
+        "Top with fromage blanc mixed with garlic, lemon and salt.",
+        "Before eating, drizzle 1 tsp rapeseed (colza) oil over it (raw, not cooked) and sprinkle 1 level tbsp toasted pumpkin seeds on top."],
        uses=[("bulgur", 1), ("tvp_mince", 1), ("omek_houria", 1)], time=4)
 recipe("lu_winter_salad", "winter", "lunch", "Warm winter salad",
        "Chickpeas, roasted harissa vegetables, tofu feta and egg.",
-       [("chickpea", 160), ("lemon", 15), ("oil", 5), ("harissa", 5), ("parsley", 7)],
+       [("chickpea", 160), ("lemon", 15), ("rapeseed_oil", 5), ("harissa", 5), ("parsley", 7), ("pepitas", 8), ("salt", 0.3)],
        ["Rinse the chickpeas.",
         "Combine with roasted vegetables (warm them 1 min if you like), tofu feta and the sliced egg.",
-        "Dress with lemon, oil, harissa, parsley and salt."],
+        "Dress with lemon, oil, harissa, parsley and salt.",
+        "Use 1 tsp rapeseed (colza) oil, raw, for the dressing, and top with 1 level tbsp toasted pumpkin seeds."],
        uses=[("roast_veg", 1), ("tofu_feta", 1), ("boiled_egg", 1)], time=4)
 recipe("lu_lentil_salad", "summer", "lunch", "Cold Tunisian lentil salad + cucumber fromage blanc",
        "Lentils and bulgur with tomato, cucumber, herbs and harissa dressing.",
-       [("tomato", 100), ("cucumber", 100), ("onion", 20), ("parsley", 10), ("mint_fresh", 3), ("oil", 7),
-        ("lemon", 15), ("harissa", 5), ("fromage_blanc", 250)],
+       [("tomato", 100), ("cucumber", 100), ("onion", 20), ("parsley", 10), ("mint_fresh", 3), ("rapeseed_oil", 5),
+        ("lemon", 15), ("harissa", 5), ("fromage_blanc", 250), ("salt", 0.4), ("carrot", 50), ("pepitas", 8)],
        ["Dice tomato, half the cucumber and the onion; chop parsley and mint.",
         "Mix with the lentils, oil, lemon, harissa and salt.",
-        "Grate the rest of the cucumber into the fromage blanc with a little mint and salt."],
+        "Grate the rest of the cucumber into the fromage blanc with a little mint and salt.",
+        "Grate ½ carrot into the salad. Use 1 tsp rapeseed (colza) oil, raw, for the dressing, and top with 1 level tbsp toasted pumpkin seeds."],
        uses=[("lentil_salad_base", 1)], time=6)
 recipe("lu_bowl_s", "summer", "lunch", "Bulgur, spicy mince & mechouia bowl",
        "Bulgur, kefta-style mince and grilled pepper salad with garlic fromage blanc.",
-       [("fromage_blanc", 100), ("garlic", 1), ("lemon", 5), ("harissa", 5)],
+       [("fromage_blanc", 100), ("garlic", 1), ("lemon", 5), ("harissa", 5), ("salt", 0.2), ("carrot", 50), ("rapeseed_oil", 5), ("pepitas", 8)],
        ["Reheat the bulgur and the mince (2 min microwave); stir the harissa into the mince.",
         "Add the cold mechouia.",
-        "Top with fromage blanc mixed with garlic, lemon and salt."],
+        "Top with fromage blanc mixed with garlic, lemon and salt.",
+        "Grate ½ carrot on the side. Before eating, drizzle 1 tsp rapeseed (colza) oil over it (raw, not cooked) and sprinkle 1 level tbsp toasted pumpkin seeds on top."],
        uses=[("bulgur", 1), ("tvp_mince", 1), ("mechouia", 1)], time=4)
 recipe("lu_salade_tunisienne", "summer", "lunch", "Salade tunisienne",
        "Chickpeas, tomato, cucumber, pepper, tofu feta and egg with capers and harissa.",
        [("chickpea", 160), ("tomato", 120), ("cucumber", 100), ("pepper", 50), ("onion", 20), ("parsley", 10),
-        ("capers", 5), ("oil", 5), ("lemon", 15), ("harissa", 5)],
+        ("capers", 5), ("rapeseed_oil", 5), ("lemon", 15), ("harissa", 5), ("salt", 0.3), ("carrot", 50), ("pepitas", 8)],
        ["Dice the tomato, cucumber, pepper and onion very small (Tunisian style).",
         "Add the chickpeas, tofu feta, capers, parsley and the egg in quarters.",
-        "Dress with lemon, oil, harissa and salt."],
+        "Dress with lemon, oil, harissa and salt.",
+        "Grate ½ carrot into the salad. Use 1 tsp rapeseed (colza) oil, raw, for the dressing, and top with 1 level tbsp toasted pumpkin seeds."],
        uses=[("tofu_feta", 1), ("boiled_egg", 1)], time=6)
 
 # ---- snacks
@@ -357,23 +366,25 @@ recipe("sn_dip_s", "summer", "snack", "Spicy dip & summer crudités",
 recipe("di_ojja", "winter", "lunch", "Spinach ojja with tofu",
        "Eggs poached in a spicy tomato-spinach sauce with tofu cubes. Sunday lunch (too spicy and tomato-rich for dinner).",
        [("tomato_pulp", 400), ("spinach_frozen", 150), ("onion", 40), ("garlic", 5), ("oil", 5), ("harissa", 10),
-        ("carvi", 1), ("egg", 110), ("tofu", 150), ("bread", 20)],
+        ("carvi", 1), ("egg", 110), ("tofu", 150), ("bread", 15), ("rapeseed_oil", 5), ("pepitas", 8)],
        ["Fry onion and garlic in the oil 3 min, add harissa and carvi.",
         "Add the diced tomatoes and spinach; simmer 5 min.",
         "Add the tofu cubes, make 2 hollows, crack in the eggs, cover and cook 5 min.",
-        "Eat with the bread."], time=15, fresh_only=True, reflux=("spicy", "acidic"))
+        "Eat with the bread.",
+        "Before eating, drizzle 1 tsp rapeseed (colza) oil over it (raw, not cooked) and sprinkle 1 level tbsp toasted pumpkin seeds on top."], time=15, fresh_only=True, reflux=("spicy", "acidic"))
 recipe("lablabi_broth", "winter", "base", "Lablabi broth",
        "Chickpeas simmered with garlic, cumin and stock, ready for a 3-minute lablabi at lunch.",
-       [("chickpea", 220), ("garlic", 5), ("cumin", 2), ("stock", 3)],
-       ["Put the chickpeas in a small pan with crushed garlic, cumin, the stock cube and 400 ml water per portion.",
+       [("chickpea", 220), ("garlic", 5), ("cumin", 2), ("stock", 1.5)],
+       ["Put the chickpeas in a small pan with crushed garlic, cumin, the stock cube (half the usual amount, or a low-salt cube) and 400 ml water per portion.",
         "Simmer 10 min. Cool and box with its broth."],
        time=12, keeps_days=4, freezes=True, storage="Fridge 4 days, freezer 3 months.")
 recipe("di_lablabi", "winter", "lunch", "Light lablabi",
        "Tunisia's winter street-food chickpea soup: cumin, garlic, harissa, egg, a little bread. Monday lunch.",
-       [("oil", 5), ("bread", 20), ("harissa", 5), ("capers", 5), ("lemon", 10), ("cumin", 0.5), ("fromage_blanc", 150)],
+       [("rapeseed_oil", 5), ("pepitas", 8), ("bread", 15), ("harissa", 5), ("capers", 5), ("lemon", 10), ("cumin", 0.5), ("fromage_blanc", 150)],
        ["Reheat the chickpeas and broth until boiling (microwave 3 min).",
         "Tear the bread into the bowl, ladle chickpeas and broth over it.",
-        "Top with the halved egg, oil, harissa, capers, cumin and lemon. Fromage blanc with cumin on the side."],
+        "Top with the halved egg, oil, harissa, capers, cumin and lemon. Fromage blanc with cumin on the side.",
+        "The oil on top is 1 tsp rapeseed (colza) oil, used raw. Add 1 level tbsp toasted pumpkin seeds."],
        uses=[("lablabi_broth", 1), ("boiled_egg", 1)], time=5, reflux=("spicy", "acidic"))
 recipe("di_makarouna_w", "winter", "lunch", "Spicy makarouna with broccoli",
        "Wholewheat pasta with the kefta-style mince and broccoli. A weekend lunch idea (too spicy for dinner).",
@@ -393,30 +404,31 @@ recipe("di_brik_w", "winter", "lunch", "Oven briks + carrot-orange salad",
         "Dessert: fromage blanc with cinnamon."], time=15, fresh_only=True, reflux=("spicy", "acidic"))
 recipe("di_couscous_w", "winter", "lunch", "Express winter couscous with harissa tofu",
        "Couscous with the winter vegetable broth and browned harissa tofu. Saturday lunch.",
-       [("couscous", 30), ("tofu", 200), ("oil", 3), ("harissa", 5)],
+       [("couscous", 25), ("tofu", 200), ("oil", 2), ("harissa", 5), ("salt", 0.3), ("rapeseed_oil", 5), ("pepitas", 8)],
        ["Pour an equal volume of boiling salted water over the couscous; cover 5 min, fluff.",
         "Brown the tofu cubes in the oil with harissa, 5 min.",
-        "Reheat the broth; ladle it over the couscous and top with the tofu."],
+        "Reheat the broth; ladle it over the couscous and top with the tofu.",
+        "Before eating, drizzle 1 tsp rapeseed (colza) oil over it (raw, not cooked) and sprinkle 1 level tbsp toasted pumpkin seeds on top."],
        uses=[("couscous_broth", 1)], time=10, reflux=("spicy",))
 
 # ---- mild dinners winter (reflux: no harissa/chilli, little tomato/garlic/citrus, low fat)
 recipe("di_chorba_mild", "winter", "dinner", "Mild chorba + carrot-mint fromage blanc",
        "The Sunday chorba without harissa or lemon, with a cool, minty fromage blanc side.",
-       [("fromage_blanc", 250), ("carrot", 100), ("mint_dried", 0.5), ("parsley", 5)],
+       [("fromage_blanc", 250), ("carrot", 100), ("mint_dried", 0.5), ("parsley", 5), ("salt", 0.2)],
        ["Reheat the chorba until boiling and add the parsley (no harissa or lemon in the evening).",
         "Grate the carrot into the fromage blanc with dried mint and a pinch of salt."],
        uses=[("chorba", 1)], time=5)
 recipe("di_bowl_w", "winter", "dinner", "Mild bulgur, mince & omek houria bowl",
        "The Monday bowl moved to dinner: bulgur, kefta-style mince and carrot salad, no extra harissa, herb fromage blanc.",
-       [("fromage_blanc", 100), ("mint_dried", 0.5), ("cumin", 0.5)],
+       [("fromage_blanc", 100), ("mint_dried", 0.5), ("cumin", 0.5), ("salt", 0.2)],
        ["Reheat the bulgur and the mince (2 min microwave). No extra harissa tonight.",
         "Add the omek houria (it has only a little harissa).",
         "Top with fromage blanc mixed with dried mint, cumin and salt (no garlic or lemon)."],
        uses=[("bulgur", 1), ("tvp_mince", 1), ("omek_houria", 1)], time=4)
 recipe("di_tofu_broccoli", "winter", "dinner", "Cumin tofu, broccoli & bulgur + herb fromage blanc",
        "A quick, mild plate: browned cumin tofu, steamed broccoli and bulgur.",
-       [("tofu", 200), ("broccoli_frozen", 250), ("oil", 4), ("cumin", 1), ("fromage_blanc", 150), ("parsley", 5),
-        ("mint_dried", 0.5)],
+       [("tofu", 200), ("broccoli_frozen", 250), ("oil", 3), ("cumin", 1), ("fromage_blanc", 150), ("parsley", 5),
+        ("mint_dried", 0.5), ("salt", 0.3)],
        ["Steam or microwave the broccoli 5 min.",
         "Brown the tofu cubes in the oil with the cumin and a pinch of salt, 5 min on medium heat.",
         "Reheat the bulgur; serve with the tofu, the broccoli and the fromage blanc mixed with parsley and mint."],
@@ -436,18 +448,19 @@ recipe("di_markat", "winter", "dinner", "Marqet sebnakh",
 recipe("di_leek_chickpea", "winter", "dinner", "Leek, carrot & chickpea stew with tofu",
        "A gentle one-pan stew with cumin and coriander, no chilli or tomato.",
        [("leek", 200), ("carrot", 100), ("chickpea", 150), ("tofu", 150), ("oil", 4), ("cumin", 1),
-        ("coriander", 0.5), ("stock", 3), ("fromage_blanc", 120), ("parsley", 5)],
+        ("coriander", 0.5), ("stock", 1.5), ("fromage_blanc", 120), ("parsley", 5)],
        ["Soften the leeks (straight from frozen) and the sliced carrot in the oil with cumin and coriander, 5 min, covered.",
-        "Add the chickpeas, the tofu cubes, the stock cube and 150 ml water; simmer 8 min.",
+        "Add the chickpeas, the tofu cubes, the stock cube (half the usual amount, or a low-salt cube) and 150 ml water; simmer 8 min.",
         "Serve with parsley, and the fromage blanc on the side."], time=15, fresh_only=True)
 
 # ---- spicy summer mains: kept for LUNCH
 recipe("di_chakchouka", "summer", "lunch", "Chakchouka with tofu & eggs",
        "Summer pepper stew with eggs and tofu cooked in it. Sunday lunch (too spicy for dinner).",
-       [("tofu", 150), ("egg", 110), ("bread", 25)],
+       [("tofu", 150), ("egg", 110), ("bread", 20), ("carrot", 50), ("rapeseed_oil", 5), ("pepitas", 8)],
        ["Heat the chakchouka sauce in a pan.",
         "Add the tofu cubes, make 2 hollows, crack in the eggs, cover and cook 5 min.",
-        "Eat with the bread."], uses=[("chakchouka_base", 1)], time=8, reflux=("spicy", "acidic"))
+        "Eat with the bread.",
+        "Grate ½ carrot on the side. Before eating, drizzle 1 tsp rapeseed (colza) oil over it (raw, not cooked) and sprinkle 1 level tbsp toasted pumpkin seeds on top."], uses=[("chakchouka_base", 1)], time=8, reflux=("spicy", "acidic"))
 recipe("di_makarouna_s", "summer", "lunch", "Spicy makarouna with courgette",
        "Wholewheat pasta with the kefta-style mince and courgette. A weekend lunch idea (too spicy for dinner).",
        [("pasta", 50), ("courgette", 250), ("grana", 10), ("harissa", 8)],
@@ -467,11 +480,12 @@ recipe("di_brik_s", "summer", "lunch", "Oven briks + salade tunisienne",
 recipe("di_couscous_s", "summer", "lunch", "Cold couscous salad with grilled harissa tofu",
        "A Tunisian-style tabbouleh: couscous, chickpeas, tomato, cucumber, mint and grilled tofu. Saturday lunch.",
        [("couscous", 35), ("chickpea", 120), ("tofu", 200), ("tomato", 120), ("cucumber", 100), ("mint_fresh", 3),
-        ("parsley", 10), ("oil", 7), ("lemon", 15), ("harissa", 5)],
+        ("parsley", 10), ("oil", 2), ("lemon", 15), ("harissa", 5), ("salt", 0.4), ("carrot", 50), ("rapeseed_oil", 5), ("pepitas", 8)],
        ["Pour an equal volume of boiling salted water over the couscous; cover 5 min, fluff, let cool.",
         "Brown the tofu cubes with harissa in part of the oil, 5 min.",
         "Dice tomato and cucumber; chop the herbs.",
-        "Mix everything with chickpeas, the rest of the oil, lemon and salt."], time=12, fresh_only=True,
+        "Mix everything with chickpeas, the rest of the oil, lemon and salt.",
+        "Grate ½ carrot into the salad. Use 1 tsp rapeseed (colza) oil, raw, for the dressing, and top with 1 level tbsp toasted pumpkin seeds."], time=12, fresh_only=True,
        reflux=("spicy", "acidic"))
 
 # ---- mild dinners summer
@@ -491,7 +505,7 @@ recipe("di_felfel", "summer", "dinner", "Felfel mahchi + fromage blanc",
 recipe("di_tofu_courgette", "summer", "dinner", "Cumin tofu, courgette & bulgur + herb fromage blanc",
        "A quick, mild plate: browned cumin tofu, sautéed courgette and bulgur.",
        [("tofu", 200), ("courgette", 250), ("oil", 4), ("cumin", 1), ("oregano", 0.3), ("fromage_blanc", 150),
-        ("parsley", 5), ("mint_fresh", 2)],
+        ("parsley", 5), ("mint_fresh", 2), ("salt", 0.3)],
        ["Slice the courgette and cook it in half the oil with the oregano, 5 min.",
         "Brown the tofu cubes in the rest of the oil with the cumin and a pinch of salt, 5 min on medium heat.",
         "Reheat the bulgur; serve with the tofu, the courgette and the fromage blanc mixed with parsley and mint."],
@@ -768,6 +782,10 @@ CHICK_COOK = {"key": "chick.cook", "clock": "0:02", "requires": "chickpea:dry",
               "text": "Drain the chickpeas, cover with fresh water (no salt) and pressure-cook 25 min, or simmer 1 h 30 until tender. Drain, keep in boxes: fridge for Sunday-Wednesday, freezer for Thursday-Saturday. They give {cooked} cooked."}
 
 
+SEEDS_TXT = ("Toast the week's pumpkin seeds (about 60 g: 1 level tbsp per lunch) in a dry pan for 2-3 min until they pop; "
+             "cool and keep them in a jar. Keep the ground flaxseed in a closed jar in the fridge.")
+
+
 guide("winter", [
     CHICK_SOAK,
     ("0:00", "Get out: 2 pots, 1 small saucepan, 1 large frying pan, 1 baking tray, 1 small oven dish, boxes and freezer bags with labels. Heat the oven to 220 °C and boil a full kettle."),
@@ -788,6 +806,7 @@ guide("winter", [
     ("0:55", "Kettle again: bulgur in a bowl, covered, 15 min. Put the eggs on to boil 10 min.", ["bulgur", "boiled_egg"]),
     ("0:58", "Lablabi broth in the small saucepan: chickpeas, crushed garlic, cumin, stock cube and 400 ml water per portion; simmer 10 min.", ["lablabi_broth"]),
     ("1:05", "Tofu feta, breakfast jars, and the fromage blanc dip.", ["tofu_feta", "oat_jar", "dip"]),
+    {"key": "seeds.toast", "clock": "1:10", "text": SEEDS_TXT},
     ("1:15", "Turn off the chorba and broth. Let everything cool (max 2 hours out of the fridge), then portion and label each box with the day."),
     ("1:30", "Fridge: everything eaten Sunday to Wednesday. Freezer: everything for Thursday to Saturday (see the table below). The night before, move the next day's box from freezer to fridge."),
 ])
@@ -809,6 +828,7 @@ guide("summer", [
     ("0:55", "Courgette tajine: grate and squeeze the courgette, beat with eggs + cottage cheese + emmental + parsley; into the oven with the peppers for 25 min.", ["tajine_courgette"]),
     ("1:00", "Kettle: bulgur for the bowls, 15 min covered. Eggs on to boil 10 min.", ["bulgur", "boiled_egg"]),
     ("1:10", "Tofu feta, breakfast jars, and the fromage blanc dip.", ["tofu_feta", "oat_jar", "dip"]),
+    {"key": "seeds.toast", "clock": "1:15", "text": SEEDS_TXT},
     ("1:25", "Let everything cool (max 2 hours out of the fridge), portion and label with the day."),
     ("1:40", "Fridge: everything eaten Sunday to Wednesday. Freezer: everything for Thursday to Saturday (see the table below). The night before, move the next day's box from freezer to fridge."),
 ])
@@ -898,7 +918,7 @@ MEASURES = {
     "chickpea": (165, None), "kidney_bean": (175, None), "white_bean": (175, None),
     "tomato_pulp": (240, 15), "tomato_paste": (None, 16), "harissa": (None, 15), "mustard": (None, 15),
     "vinegar": (240, 15), "soy_sauce": (255, 16), "oil": (216, 13.5), "peanut_butter": (None, 16), "capers": (None, 9),
-    "pepitas": (130, 8.5), "walnut": (100, 6.5), "emmental": (100, 6.5), "grana": (90, 5.5),
+    "pepitas": (130, 8), "flax": (112, 7), "rapeseed_oil": (216, 13.5), "salt": (None, 18), "walnut": (100, 6.5), "emmental": (100, 6.5), "grana": (90, 5.5),
     "lemon": (None, 15), "parsley": (60, 3.8), "mint_fresh": (45, 2.8),
     "cumin": (None, 6.3), "carvi": (None, 6.3), "coriander": (None, 5.4), "paprika": (None, 6.9), "ras": (None, 6),
     "mint_dried": (None, 1.5), "cinnamon": (None, 7.8), "oregano": (None, 3), "curry": (None, 6.3), "ginger": (None, 5.4),
@@ -1218,6 +1238,76 @@ EXTRA["ar"].update({"world.swap": "استبدل هذه الوجبة",
 # tajine malsouqa rename
 EXTRA['fr'].update({"r.wb_quiche.name": "Tajine malsouqa aux épinards (batch)", "r.w_quiche.name": "Tajine malsouqa aux épinards et salade verte", "r.wb_quiche.desc": "Tajine malsouqa tunisien : une farce aux épinards, œufs et cottage cheese (ou crème de tofu) cuite dans des feuilles de brick croustillantes, avec des pousses d'épinard à côté.", "r.w_quiche.desc": "Tajine malsouqa tunisien : une farce aux épinards, œufs et cottage cheese (ou crème de tofu) cuite dans des feuilles de brick croustillantes, avec des pousses d'épinard à côté.", "r.wb_quiche.s3": "Tapissez un plat huilé de feuilles de brick qui se chevauchent en les laissant dépasser des bords, et badigeonnez-les avec le reste de l'huile.", "r.wb_quiche.s5": "Versez dans le plat, parsemez du reste de fromage, rabattez les feuilles de brick qui dépassent sur le dessus et enfournez 30-35 min jusqu'à ce que ce soit pris et doré. Coupez en portions une fois refroidi.", "home.how.5": "Lassé d'un plat ? Dans le menu, remplacez n'importe quel repas par un plat favori (mapo tofu, curry, dal, mafé, tajine malsouqa...). Le guide du batch et la liste de courses se mettent à jour automatiquement."})
 EXTRA['ar'].update({"r.wb_quiche.name": "طاجين ملسوقة بالسبانخ (تحضير مسبق)", "r.w_quiche.name": "طاجين ملسوقة بالسبانخ مع سلاطة خضراء", "r.wb_quiche.desc": "طاجين ملسوقة تونسي: حشوة من السبانخ والبيض وجبن الكوتاج (أو كريمة التوفو) مخبوزة في أوراق بريك مقرمشة، مع أوراق سبانخ صغيرة بجانبه.", "r.w_quiche.desc": "طاجين ملسوقة تونسي: حشوة من السبانخ والبيض وجبن الكوتاج (أو كريمة التوفو) مخبوزة في أوراق بريك مقرمشة، مع أوراق سبانخ صغيرة بجانبه.", "r.wb_quiche.s3": "افرش صحنًا مدهونًا بأوراق البريك متراكبة واتركها تتدلّى من الحواف، وادهنها ببقية الزيت.", "r.wb_quiche.s5": "اسكب الخليط في الصحن، ورشّ بقية الجبن، واطوِ أطراف البريك المتدلّية فوقه، واخبزه 30-35 دقيقة حتى يتماسك ويتحمّر. قطّعه حصصًا بعد أن يبرد.", "home.how.5": "مللت من طبق؟ في برنامج الوجبات، استبدل أي وجبة بطبق مفضّل (توفو مابو، كاري، دال، مافي، طاجين ملسوقة...). يتحدّث دليل الطبخ المسبق وقائمة التسوق تلقائيًا."})
+
+
+# ---------------------------------------------------------------- nutrient-gap fixes (flax, rapeseed oil, pumpkin seeds,
+# summer carrot, iodised salt / half stock cube) + "Nutrient coverage" card. FR/AR hand-written.
+_TPL = {  # English step text -> (fr, ar); applied to every recipe step with that exact text
+    "Use 1 tsp rapeseed (colza) oil, raw, for the dressing, and top with 1 level tbsp toasted pumpkin seeds.":
+        ("Utilisez 1 c. à c. d'huile de colza, crue, pour l'assaisonnement, et parsemez d'1 c. à s. rase de graines de courge grillées.",
+         "استعمل ملعقة صغيرة من زيت الكولزا (السلجم) نيئًا للتتبيلة، ورشّ فوقها ملعقة كبيرة مسطّحة من بذور القرع المحمّصة."),
+    "Before eating, drizzle 1 tsp rapeseed (colza) oil over it (raw, not cooked) and sprinkle 1 level tbsp toasted pumpkin seeds on top.":
+        ("Avant de manger, arrosez d'1 c. à c. d'huile de colza (crue, pas cuite) et parsemez d'1 c. à s. rase de graines de courge grillées.",
+         "قبل الأكل، رشّ فوقه ملعقة صغيرة من زيت الكولزا (السلجم) نيئًا (غير مطبوخ) وملعقة كبيرة مسطّحة من بذور القرع المحمّصة."),
+    "The oil on top is 1 tsp rapeseed (colza) oil, used raw. Add 1 level tbsp toasted pumpkin seeds.":
+        ("L'huile sur le dessus : 1 c. à c. d'huile de colza, crue. Ajoutez 1 c. à s. rase de graines de courge grillées.",
+         "الزيت فوق الطبق: ملعقة صغيرة من زيت الكولزا (السلجم) نيئًا. أضف ملعقة كبيرة مسطّحة من بذور القرع المحمّصة."),
+    "Off the heat, stir in 1½ level tbsp ground flaxseed (kept in the fridge); eat with the bread.":
+        ("Hors du feu, incorporez 1 c. à s. et demie rase de graines de lin moulues (gardées au réfrigérateur) ; dégustez avec le pain.",
+         "بعيدًا عن النار، أضف ملعقة كبيرة ونصف مسطّحة من بذور الكتان المطحونة (المحفوظة في الثلاجة) وحرّك؛ كُله مع الخبز."),
+}
+_PRE = {"Grate ½ carrot into the salad. ": ("Râpez ½ carotte dans la salade. ", "ابشر نصف جزرة في السلاطة. "),
+        "Grate ½ carrot on the side. ": ("Râpez ½ carotte en accompagnement. ", "ابشر نصف جزرة إلى جانب الطبق. ")}
+for _en, (_fr, _ar) in list(_TPL.items()):
+    for _p, (_pf, _pa) in _PRE.items():
+        _TPL[_p + _en] = (_pf + _fr, _pa + _ar)
+for _r in R:
+    for _k in _r["steps"]:
+        if S[_k] in _TPL:
+            EXTRA["fr"][_k], EXTRA["ar"][_k] = _TPL[S[_k]]
+_HALF_FR = " (moitié de la dose habituelle, ou un cube allégé en sel)"
+_HALF_AR = " (نصف الكمية المعتادة، أو مكعب قليل الملح)"
+NUTRI = {
+    "i.flax": (None, "Graines de lin moulues", "بذور الكتان المطحونة"),
+    "i.rapeseed_oil": (None, "Huile de colza", "زيت الكولزا (السلجم)"),
+    "i.salt": (None, "Sel iodé", "ملح مُيوَّد"),
+    "i.quinoa": (None, "Quinoa, sec", "كينوا جافة"),
+    "r.bf_jar.s1": (None, "La veille au soir : ajoutez le fromage blanc, 1 c. à s. et demie rase de graines de lin moulues (conservées en bocal fermé au réfrigérateur) et une poignée de fruits surgelés dans le bocal, mélangez, fermez, mettez au réfrigérateur.",
+                    "في المساء السابق: أضف الجبن الأبيض الطري، وملعقة كبيرة ونصف مسطّحة من بذور الكتان المطحونة (تُحفظ في برطمان مغلق في الثلاجة)، وحفنة من الفواكه المجمدة إلى البرطمان، حرّك، أغلق، وضعه في الثلاجة."),
+    "r.chorba.s4": (None, "Ajoutez les lentilles, le boulgour, le bouillon cube émietté" + _HALF_FR + " et 450 ml d'eau par portion. Laissez mijoter 30 min en remuant de temps en temps.",
+                    "أضف العدس والبرغل ومكعب المرق المفتت" + _HALF_AR + " و450 مل ماء لكل حصة. اتركها تغلي على نار هادئة 30 دقيقة مع التحريك من حين لآخر."),
+    "r.lablabi_broth.s1": (None, "Mettez les pois chiches dans une petite casserole avec l'ail écrasé, le cumin, le bouillon cube" + _HALF_FR + " et 400 ml d'eau par portion.",
+                           "ضع الحمص في قدر صغير مع الثوم المهروس والكمون ومكعب المرق" + _HALF_AR + " و400 مل ماء لكل حصة."),
+    "r.couscous_broth.s3": (None, "Ajoutez les légumes pour couscous surgelés, la butternut, les pois chiches, le bouillon cube" + _HALF_FR + " et 300 ml d'eau par portion. Laissez mijoter 25 min.",
+                            "أضف خضار الكسكسي المجمّدة والقرع والحمص ومكعب المرق" + _HALF_AR + " و300 مل ماء لكل حصة. اتركها على نار هادئة 25 دقيقة."),
+    "r.di_leek_chickpea.s2": (None, "Ajoutez les pois chiches, les dés de tofu, le bouillon cube" + _HALF_FR + " et 150 ml d'eau ; laissez mijoter 8 min.",
+                              "أضف الحمص ومكعبات التوفو ومكعب المرق" + _HALF_AR + " و150 مل ماء؛ اتركه على نار هادئة 8 دقائق."),
+    "g.seeds.toast": (None, "Faites griller les graines de courge de la semaine (environ 60 g : 1 c. à s. rase par déjeuner) à sec dans une poêle 2-3 min jusqu'à ce qu'elles éclatent ; laissez refroidir et gardez-les en bocal. Gardez les graines de lin moulues en bocal fermé au réfrigérateur.",
+                      "حمّص بذور القرع للأسبوع (حوالي 60 غ: ملعقة كبيرة مسطّحة لكل غداء) في مقلاة جافة 2-3 دقائق حتى تطقطق؛ اتركها تبرد واحفظها في برطمان. احفظ بذور الكتان المطحونة في برطمان مغلق في الثلاجة."),
+    "shop.tip.fridge": ("Once opened, keep it in a closed jar in the fridge (ground flax goes rancid at room temperature).",
+                        "Une fois ouvert, à garder en bocal fermé au réfrigérateur (le lin moulu rancit à température ambiante).",
+                        "بعد الفتح، احفظه في برطمان مغلق في الثلاجة (بذور الكتان المطحونة تتزنّخ في حرارة الغرفة)."),
+    "home.targets.text": ("About 1,750-1,800 kcal and ~140 g protein a day, low-glycaemic carbs (≈140-160 g net), 40 g+ fibre, eggs capped at ~14 a week.",
+                          "Environ 1 750-1 800 kcal et ~140 g de protéines par jour, glucides à index glycémique bas (≈140-160 g nets), 40 g+ de fibres, œufs limités à ~14 par semaine.",
+                          "حوالي 1750-1800 سعرة و~140 غ بروتين يوميًا، كربوهيدرات منخفضة المؤشر الغلايسيمي (≈140-160 غ صافية)، 40 غ ألياف أو أكثر، والبيض محدود بحوالي 14 بيضة في الأسبوع."),
+    "home.nutri": ("Nutrient coverage", "Couverture en nutriments", "التغطية الغذائية"),
+    "home.nutri.1": ("Protein and all 9 essential amino acids: fully covered (2.5 to 5 times the needs) by dairy, eggs, soy and legumes.",
+                     "Protéines et les 9 acides aminés essentiels : entièrement couverts (2,5 à 5 fois les besoins) grâce aux laitages, aux œufs, au soja et aux légumineuses.",
+                     "البروتين والأحماض الأمينية الأساسية التسعة: مغطّاة بالكامل (2.5 إلى 5 أضعاف الحاجة) بفضل الألبان والبيض والصويا والبقول."),
+    "home.nutri.2": ("Added to the plan: 1½ tbsp ground flaxseed at breakfast and 1 tsp rapeseed (colza) oil instead of olive oil at lunch (omega-3 ALA); 1 tbsp pumpkin seeds at lunch (zinc, magnesium); in summer, ½ grated carrot at lunch (vitamin A). Iodised salt for any salt you add, and half a stock cube (or a low-salt one) in winter soups, to stay under 2 g of sodium a day.",
+                     "Ajouté au menu : 1 c. à s. et demie de graines de lin moulues au petit-déjeuner et 1 c. à c. d'huile de colza à la place de l'huile d'olive au déjeuner (oméga-3 ALA) ; 1 c. à s. de graines de courge au déjeuner (zinc, magnésium) ; en été, ½ carotte râpée au déjeuner (vitamine A). Sel iodé pour tout sel ajouté, et un demi-cube de bouillon (ou un cube allégé en sel) dans les soupes d'hiver, pour rester sous 2 g de sodium par jour.",
+                     "أُضيف إلى البرنامج: ملعقة كبيرة ونصف من بذور الكتان المطحونة في الفطور، وملعقة صغيرة من زيت الكولزا بدل زيت الزيتون في الغداء (أوميغا 3 ALA)؛ وملعقة كبيرة من بذور القرع في الغداء (زنك، مغنيسيوم)؛ وفي الصيف نصف جزرة مبشورة في الغداء (فيتامين أ). ملح مُيوَّد لأي ملح تضيفه، ونصف مكعب مرق (أو مكعب قليل الملح) في شوربات الشتاء، لتبقى تحت 2 غ صوديوم يوميًا."),
+    "home.nutri.3": ("Ask your GP or pharmacist about: vitamin D (October-March; usually 10-25 µg a day or a prescribed vial, ideally after a 25(OH)D blood test); vitamin B12 (25-100 µg a day or 1,000 µg once or twice a week, or a blood test first); optionally, microalgae oil with 250-500 mg EPA+DHA a day.",
+                     "À demander à votre médecin ou pharmacien : vitamine D (d'octobre à mars ; souvent 10-25 µg par jour ou une ampoule prescrite, idéalement après un dosage de 25(OH)D) ; vitamine B12 (25-100 µg par jour ou 1 000 µg une à deux fois par semaine, ou une prise de sang d'abord) ; en option, huile de microalgues apportant 250-500 mg d'EPA+DHA par jour.",
+                     "اسأل طبيبك أو الصيدلي عن: فيتامين د (من أكتوبر إلى مارس؛ عادةً 10-25 ميكروغرام يوميًا أو أمبولة بوصفة، ويُفضّل بعد تحليل 25(OH)D)؛ فيتامين ب12 (25-100 ميكروغرام يوميًا أو 1000 ميكروغرام مرة أو مرتين في الأسبوع، أو تحليل دم أولًا)؛ واختياريًا زيت الطحالب الدقيقة بـ250-500 ملغ EPA+DHA يوميًا."),
+    "home.nutri.4": ("Iron: have lemon or peppers with meals, and keep tea and coffee at least an hour away from meals.",
+                     "Fer : du citron ou des poivrons aux repas, et pas de thé ni de café dans l'heure autour des repas.",
+                     "الحديد: تناول الليمون أو الفلفل مع الوجبات، وأبعد الشاي والقهوة ساعة على الأقل عن الوجبات."),
+}
+for k, (en, fr, ar) in NUTRI.items():
+    if en:
+        t(k, en)
+    EXTRA["fr"][k] = fr; EXTRA["ar"][k] = ar
 
 # ---------------------------------------------------------------- write
 os.makedirs(os.path.join(ROOT, "data", "i18n"), exist_ok=True)
